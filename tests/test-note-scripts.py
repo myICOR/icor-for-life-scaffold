@@ -87,41 +87,41 @@ def findings_for(vault, rel):
 def set_property_cases(tmp):
     print("set-property.py")
     v = fresh(tmp, "sp")
-    note = write(v, "02 My Life/Habits/Walk.md", "---\ntype: habit\n---\n\nBody\n")
-    link = "[[07 Planner/Habits/Morning walk]]"
-    r = run(v, "set-property.py", note, "planner_habit", link, "--root", v)
+    note = write(v, "02 My Life/Projects/Walk.md", "---\ntype: project\n---\n\nBody\n")
+    link = "[[02 My Life/Goals/Ride 4,000 miles]]"
+    r = run(v, "set-property.py", note, "goal", link, "--root", v)
     check("a wikilink value lands double-quoted",
-          frontmatter_line(note, "planner_habit") == 'planner_habit: "%s"' % link,
-          repr(frontmatter_line(note, "planner_habit")) + r.stderr)
+          frontmatter_line(note, "goal") == 'goal: "%s"' % link,
+          repr(frontmatter_line(note, "goal")) + r.stderr)
     CQ = load("cq_sp", v / SCRIPTS / "check-quality.py")
     front = CQ.split_front(note.read_text(encoding="utf-8"))[0]
     check("the reader gets a string equal to the wikilink",
-          CQ.parse_front(front).get("planner_habit") == link)
+          CQ.parse_front(front).get("goal") == link)
     try:
         import yaml
     except ImportError:
         print("  skip a YAML library agrees: no PyYAML here")
     else:
-        check("a YAML library agrees", yaml.safe_load(front).get("planner_habit") == link)
-    r = run(v, "set-property.py", note, "planner_habit", link, "--root", v)
+        check("a YAML library agrees", yaml.safe_load(front).get("goal") == link)
+    r = run(v, "set-property.py", note, "goal", link, "--root", v)
     check("the same value again is already there", "already" in r.stdout, r.stdout)
 
-    note = write(v, "02 My Life/Habits/Old.md",
-                 "---\ntype: habit\nplanner_habit: %s\n---\n" % link)
-    run(v, "set-property.py", note, "planner_habit", link, "--root", v)
+    note = write(v, "02 My Life/Projects/Old.md",
+                 "---\ntype: project\ngoal: %s\n---\n" % link)
+    run(v, "set-property.py", note, "goal", link, "--root", v)
     check("a bare link an older version wrote is repaired",
-          frontmatter_line(note, "planner_habit") == 'planner_habit: "%s"' % link,
-          repr(frontmatter_line(note, "planner_habit")))
+          frontmatter_line(note, "goal") == 'goal: "%s"' % link,
+          repr(frontmatter_line(note, "goal")))
 
-    note = write(v, "02 My Life/Habits/Embed.md", "---\ntype: habit\n---\n")
-    run(v, "set-property.py", note, "planner_habit", "![[x.png]]", "--root", v)
+    note = write(v, "02 My Life/Projects/Embed.md", "---\ntype: project\n---\n")
+    run(v, "set-property.py", note, "goal", "![[x.png]]", "--root", v)
     check("an embed is quoted too",
-          frontmatter_line(note, "planner_habit") == 'planner_habit: "![[x.png]]"')
+          frontmatter_line(note, "goal") == 'goal: "![[x.png]]"')
 
-    note = write(v, "02 My Life/Habits/Crlf.md", "---\r\ntype: habit\r\n---\r\nBody\r\n")
-    run(v, "set-property.py", note, "planner_habit", link, "--root", v)
+    note = write(v, "02 My Life/Projects/Crlf.md", "---\r\ntype: project\r\n---\r\nBody\r\n")
+    run(v, "set-property.py", note, "goal", link, "--root", v)
     check("a CRLF note keeps its line endings",
-          note.read_bytes() == ('---\r\ntype: habit\r\nplanner_habit: "%s"\r\n---\r\nBody\r\n'
+          note.read_bytes() == ('---\r\ntype: project\r\ngoal: "%s"\r\n---\r\nBody\r\n'
                                 % link).encode("utf-8"), repr(note.read_bytes()))
 
     note = write(v, "02 My Life/Habits/Plain.md", "---\ntype: habit\n---\n")

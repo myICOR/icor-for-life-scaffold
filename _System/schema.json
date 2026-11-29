@@ -193,7 +193,7 @@
     },
     "goal": {
       "label": "Goal",
-      "description": "An outcome you want, in one of your Key Elements.",
+      "description": "An outcome you want, anchored in one of your Key Elements and carried by Projects and Habits.",
       "folder": "02 My Life/Goals",
       "template": "goal.md",
       "icon": "target",
@@ -223,16 +223,21 @@
     },
     "habit": {
       "label": "Habit",
-      "description": "A habit you keep.",
+      "description": "A recurring rhythm with a cadence that carries your Goals. What you know about it lives here: why it matters, what counts as done, how it is going. The Planner tracks its check-ins.",
       "folder": "02 My Life/Habits",
       "template": "habit.md",
       "icon": "repeat",
       "owner": "you",
       "required": [],
       "fields": [
+        "cadence",
+        "cadence_days",
         "created",
+        "goals",
+        "key_elements",
+        "month_day",
         "name",
-        "planner_habit",
+        "started_on",
         "status",
         "tags"
       ],
@@ -241,12 +246,22 @@
           "active",
           "paused",
           "abandoned"
+        ],
+        "cadence": [
+          "daily",
+          "weekdays",
+          "weekly",
+          "monthly"
         ]
       },
       "links": {
-        "planner_habit": {
-          "to": "planner-habit",
-          "many": false
+        "goals": {
+          "to": "goal",
+          "many": true
+        },
+        "key_elements": {
+          "to": "key-element",
+          "many": true
         }
       }
     },

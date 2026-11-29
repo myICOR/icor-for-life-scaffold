@@ -11,15 +11,24 @@ properties:
     displayName: Name
   note.status:
     displayName: Status
-  note.planner_habit:
-    displayName: Planner
+  note.cadence:
+    displayName: Cadence
+  note.goals:
+    displayName: Goals
+  note.key_elements:
+    displayName: Key Elements
+  note.started_on:
+    displayName: Started
 views:
   - type: table
     name: Habits
     order:
       - file.name
       - note.status
-      - note.planner_habit
+      - note.cadence
+      - note.goals
+      - note.key_elements
+      - note.started_on
     sort:
       - property: file.name
         direction: ASC

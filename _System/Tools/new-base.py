@@ -205,11 +205,13 @@ REGISTRY = {
         "view": "Habits",
         "type_value": "habit",
         "columns": [
+            # One object per habit (Tom, 2026-11-29): its cadence and the Goals
+            # it carries live on it; the Planner tracks its check-ins from here.
             ("status", "Status"),
-            # The link to the Planner note that carries the cadence and the
-            # log. The meaning lives here, the tracking lives there, and
-            # this column is the one place you can see which is which.
-            ("planner_habit", "Planner"),
+            ("cadence", "Cadence"),
+            ("goals", "Goals"),
+            ("key_elements", "Key Elements"),
+            ("started_on", "Started"),
         ],
         "sort": ("file.name", "ASC"),
         "cards_image": None,

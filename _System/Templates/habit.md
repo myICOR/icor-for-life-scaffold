@@ -1,14 +1,16 @@
 ---
 type: habit
-created: {{date}}
 name: {{title}}
 status: active
-planner_habit: 
+cadence: 
+goals: []
+key_elements: []
+started_on: {{date}}
+created: {{date}}
 tags: []
 ---
-## Why this habit
+## Why it matters
 
-## What it looks like
+## What counts as done
 
-## Reflection
-
+## How it's going

@@ -112,7 +112,7 @@ LINK_FIELDS = {
     "topic":       {"topic": "related_topics"},
     "person":      {"company": "companies"},
     "company":     {"person": "people"},
-    "habit":       {"planner-habit": "planner_habit"},
+    "habit":       {"goal": "goals", "key-element": "key_elements"},
     "source":      {"project": "projects", "key-element": "key_elements",
                     "topic": "topics", "person": "people",
                     "company": "companies"},
