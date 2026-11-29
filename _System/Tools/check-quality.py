@@ -539,13 +539,17 @@ def run(root):
 
         # --- enums ---------------------------------------------------------
         for field, allowed in enums.get(t, {}).items():
-            v = str(front.get(field, "")).strip()
-            if v and v not in allowed:
-                values["enum_violations"] += 1
-                add("enum_violations", posix,
-                    "`%s` is `%s`, which is not one of %s."
-                    % (field, v, ", ".join(allowed)),
-                    "Set `%s` to one of %s." % (field, ", ".join(allowed)))
+            raw = front.get(field, "")
+            # a list of options (a habit's days: [tue, thu, sat]) is fine
+            # when every item in it is one of them
+            items = raw if isinstance(raw, list) else [raw]
+            for v in (str(x).strip() for x in items):
+                if v and v not in allowed:
+                    values["enum_violations"] += 1
+                    add("enum_violations", posix,
+                        "`%s` is `%s`, which is not one of %s."
+                        % (field, v, ", ".join(allowed)),
+                        "Set `%s` to one of %s." % (field, ", ".join(allowed)))
 
         # --- required fields ------------------------------------------------
         # A scratchpad is exempt: GL-1007 ships the daily note blank on

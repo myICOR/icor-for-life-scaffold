@@ -338,6 +338,19 @@ def quality_cases(tmp):
     check("an inline comment is no enum violation and hides no list",
           not findings_for(v, note), str(findings_for(v, note)))
 
+    enum = lambda rel: [f for f in findings_for(v, rel) if f.get("metric") == "enum_violations"]
+    days = "02 My Life/Habits/Ride three times a week.md"
+    write(v, days, "---\ntype: habit\nname: Ride three times a week\nstatus: active\n"
+                   "cadence: weekly\ncadence_days: [tue, thu, sat]\n---\n\nSee [[Ideas]].\n")
+    check("a list of options is no enum violation when every item is one",
+          not enum(days), str(enum(days)))
+    odd = days.replace("Ride", "Run")
+    write(v, odd, "---\ntype: habit\nname: Run\nstatus: active\n"
+                  "cadence: weekly\ncadence_days: [tue, someday]\n---\n\nSee [[Ideas]].\n")
+    got = enum(odd)
+    check("an item outside the options is still reported, by itself",
+          len(got) == 1 and "`someday`" in got[0]["message"], str(got))
+
     chat = "00 Daily Notes/2026/11/202611021215.md"
     write(v, chat, '---\ntype: scratchpad\ndate: 2026-11-02\nsource: icor-chat\n'
                    'session_ids: ["abc"]\nprocessed: true\nprocessed_summary: "s"\n'
