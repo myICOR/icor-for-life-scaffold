@@ -26,13 +26,13 @@
     },
     {
       "id": "icor-for-life-chat",
-      "version": "0.18.2",
+      "version": "0.18.3",
       "source": {
         "local": "/Users/tom/projects/icor-for-life-vault-build/plugins-staging/icor-for-life-chat"
       },
       "files": {
-        "main.js": "943fb8ab76c17aa4568b83323d758952732dbb5cf4ec681c861e4b02ef971cd3",
-        "manifest.json": "e8fb6f5c3ec3964b57f119d1b42a98a11669c4484c88bcf741e0c533d25b9a1d",
+        "main.js": "01b58447a955d313994d131666a8b90807d4bf071e78730d95bd4c06fb1a225c",
+        "manifest.json": "d94b315e82da9f7348a7bef4cb3f9b035003f7da4d4a0293f967910f1f24dc2f",
         "styles.css": "e95604b22965ecc0cf4d2c35f8d1213054f0efb2b88c6d4c4f1826b7e4b04fc6"
       }
     },
