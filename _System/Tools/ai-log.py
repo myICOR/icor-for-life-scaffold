@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ai-log.py: adds one entry to today's AI log, 09 AI/Log/YYYY/MM/YYYY-MM-DD.md.
+"""ai-log.py: adds one entry to today's AI log, 09 AI/Log/YYYY/MM/YYYY-MM-DD AI log.md.
 
     python3 _System/Tools/ai-log.py --who Claude --where "08 Workbench/2026-11-28 Webinar outline" \
         "Drafted outline.md from the brief" "Changed nothing outside the Workbench"
@@ -7,6 +7,10 @@
 Every AI that changes something in this folder logs it here: when, who, where, and one line per change. The file is
 made on the first entry of the day; later entries are appended under their own heading. Earlier entries are never
 touched. Prints OK <path> or FAIL <why>.
+
+The file is named "YYYY-MM-DD AI log.md", not "YYYY-MM-DD.md": that name is the daily note's, and a second note of
+the same name takes the day's links ([[2026-11-28]]) away from it (Tom, 2026-11-29). A log of today still under the
+old name is renamed first, its text untouched.
 """
 import argparse, datetime, sys
 from pathlib import Path
@@ -38,7 +42,10 @@ def main():
     if not who:
         sys.exit("FAIL --who is empty")
     day = at.date().isoformat()
-    path = root / LOG / f"{at:%Y}" / f"{at:%m}" / f"{day}.md"
+    path = root / LOG / f"{at:%Y}" / f"{at:%m}" / f"{day} AI log.md"
+    old = path.with_name(f"{day}.md")
+    if old.is_file() and not path.exists():
+        old.rename(path)
     head = f"## {at:%H:%M} · {who}" + (f" · {' '.join(a.where.split())}" if a.where.strip() else "")
     entry = head + "\n" + "".join(f"- {l}\n" for l in lines)
     if path.exists():

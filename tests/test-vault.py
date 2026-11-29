@@ -62,6 +62,9 @@ for st, (colour, folders) in want.items():
 check("every folder is in exactly one stage", sorted(f for st in stages.values() for f in st.get("folders", [])) == sorted(NEW))
 check("schema: new types of your own go in 04 Notes (inner) or 06 Sources (outer)",
       schema.get("worlds") == {"inner": "04 Notes", "outer": "06 Sources"}, schema.get("worlds"))
+check("only the daily note is named YYYY-MM-DD.md: another note of that name takes the day's links",
+      [t for t, s in schema["types"].items() if str(s.get("path", "")).endswith("YYYY-MM-DD.md")] == ["scratchpad"],
+      [t for t, s in schema["types"].items() if str(s.get("path", "")).endswith("YYYY-MM-DD.md")])
 check("the AI log and the reviews are types in 09 AI", schema["types"].get("log", {}).get("folder") == "09 AI/Log"
       and schema["types"].get("review", {}).get("folder") == "09 AI/Reviews")
 for f in ["08 Workbench/README.md", "08 Workbench/Done", "09 AI/README.md", "09 AI/Memory.md", "09 AI/Log", "09 AI/Reviews"]:
