@@ -8,9 +8,9 @@ Who you are, for any AI that works in this folder. It reads this page right afte
 
 *Your work and for whom, your business or role, what you are building, and the people you work with most.*
 
-## How I write
+## Tone of voice
 
-*Your tone of voice: formal or casual, short or long, the words you use and the ones you never use. Paste a paragraph you wrote that sounds like you.*
+*How you sound when you speak and write, so any AI that drafts for you sounds like you: the words and phrases you use, how long your sentences are, how you open and close, what you never say, and one or two short examples in your own words.*
 
 ## What I believe
 

@@ -5,7 +5,7 @@ You are an AI working in a person's **ICOR for Life** folder: their life and wor
 | Where | What it is |
 | --- | --- |
 | this page | the principles, the folders by ICOR stage, and where to look |
-| `AboutMe.md` | **the person**: who they are, what they do, their tone of voice, their beliefs, what they want now. Write in their voice and decide by their beliefs. **Read-only**: never change it; suggest a change to the person instead |
+| `AboutMe.md` | **the person**: who they are, what they do, their tone of voice, their beliefs, what they want now. Write in their voice (its **Tone of voice** section) and decide by their beliefs. **Read-only**: never change it; suggest a change to the person instead |
 | `_System/schema.json` | **the structure**: every type of note, its folder, its fields, the values a field allows, and which type each link points to |
 | `11 Databases/Objects.base` | every object in one table, a view per type; each type's folder has its own `.base` with all its fields |
 | `09 AI/Skills/` (copies in `.agents/skills/` and `.claude/skills/`) | **the skills**: how to do the work here, step by step |
