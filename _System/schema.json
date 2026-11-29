@@ -546,44 +546,28 @@
         }
       }
     },
-    "planner-habit": {
-      "label": "Planner habit",
-      "description": "",
+    "habit-log": {
+      "label": "Habit log",
+      "description": "A habit's check-ins, one row per day, kept by the Planner in 07 Planner/Habits.",
       "folder": null,
       "template": null,
       "icon": null,
       "owner": "plugin",
       "required": [
-        "cadence",
-        "name",
-        "status"
+        "habit"
       ],
       "fields": [
-        "cadence",
-        "cadence_days",
         "created",
-        "created_at",
-        "linked_note",
-        "month_day",
-        "name",
-        "started_on",
-        "status",
+        "habit",
         "tags"
       ],
-      "values": {
-        "cadence": [
-          "daily",
-          "weekdays",
-          "weekly",
-          "monthly"
-        ],
-        "status": [
-          "active",
-          "paused",
-          "archived"
-        ]
-      },
-      "links": {}
+      "values": {},
+      "links": {
+        "habit": {
+          "to": "habit",
+          "many": false
+        }
+      }
     },
     "planner-item": {
       "label": "Planner item",

@@ -122,13 +122,13 @@
     },
     {
       "id": "icor-for-life-planner",
-      "version": "0.20.0",
+      "version": "0.21.0",
       "source": {
         "local": "/Users/tom/projects/icor-for-life-vault-build/plugins-staging/icor-for-life-planner"
       },
       "files": {
-        "main.js": "3d00b0729c2b9ecc61a4241a2f7ca050eff98e6d619aedc11e1f94ec9bba8779",
-        "manifest.json": "66cc273a7db69829e4c5e00117ad12c364d0ffe371a3c4d41492d9789697db28",
+        "main.js": "1030c54cc5adbc118233e1760429a033f27780de38a255f57ef02e3e4fc59af2",
+        "manifest.json": "7fcfa91772e2e916e2ad8b252f2871972f5f29536cfb1915f868862fb92c18c3",
         "styles.css": "ff402bd737dc0efaecf5e6b258f1f20357ecb6fc5c732d586441ee20904481d2"
       }
     },
