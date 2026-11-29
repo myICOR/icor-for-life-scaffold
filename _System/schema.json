@@ -551,7 +551,7 @@
       "description": "A habit's check-ins, one row per day, kept by the Planner in 07 Planner/Habits.",
       "folder": null,
       "template": null,
-      "icon": null,
+      "icon": "repeat",
       "owner": "plugin",
       "required": [
         "habit"
@@ -619,11 +619,11 @@
       "links": {}
     },
     "planner-routine": {
-      "label": "Planner routine",
-      "description": "",
+      "label": "Routine",
+      "description": "A block of steps you do on set days at a set time, like a morning start. The Planner puts it on your days, ticks its steps and shows each routine as a page with a calendar of how it went.",
       "folder": null,
       "template": null,
-      "icon": null,
+      "icon": "list-checks",
       "owner": "plugin",
       "required": [
         "active",
