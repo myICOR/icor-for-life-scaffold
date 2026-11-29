@@ -11,7 +11,7 @@ preinstalled and turned on again. The AI team's room is gone: agents live outsid
 
 ### Badges that lead somewhere (2026-11-29)
 
-- **The hand on everything you can click.** Ribbon icons, tabs, menu items, file rows and buttons show the pointing hand on hover, not the arrow. INKLINE 1.14.6.
+- **The hand on everything you can click.** Ribbon icons, tabs, menu items, file rows and buttons show the pointing hand on hover, not the arrow. INKLINE 1.14.7.
 - **Task pages read like objects.** A Planner task note shows the task's title (not the file name with `(todoist-…)`) and a row of badges: *Todoist task ↗* opens the task in Todoist, *Due* and *Planned* open the Planner on that day, then priority, the week pin, the note it is for and the task it is part of. ICOR Objects 0.12.0.
 - **Journal badges click through.** On a journal entry, the type opens the Journal and the date shows that day's entries there. ICOR Objects 0.12.0 and ICOR Journal 0.6.0.
 - **The ribbon in ICOR colours.** In the left ribbon, each ICOR for Life app takes its stage colour, the colour of its folder: today's daily note in Input blue; the Journal, New object, the dashboards and the PDF highlights in Control green; the Planner in Output pink; AI chat, Terminal, the myICOR dashboard and the Focus map in Refine orange. Obsidian's own tools stay grey, so the apps stand out. INKLINE 1.12.0.
