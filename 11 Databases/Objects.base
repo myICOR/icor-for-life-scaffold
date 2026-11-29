@@ -24,6 +24,7 @@ views:
       and:
         - note.type != "journal"
         - note.type != "capture"
+        - note.type != "conversation"
     order:
       - file.name
       - note.type
@@ -153,3 +154,27 @@ views:
     sort:
       - property: file.name
         direction: ASC
+  - type: table
+    name: "Bots"
+    filters:
+      and:
+        - note.type == "bot"
+    order:
+      - file.name
+      - note.created
+      - note.tags
+    sort:
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: "Conversations"
+    filters:
+      and:
+        - note.type == "conversation"
+    order:
+      - file.name
+      - note.created
+      - note.tags
+    sort:
+      - property: file.name
+        direction: DESC

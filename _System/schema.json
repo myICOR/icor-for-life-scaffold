@@ -16,7 +16,7 @@
     "06 Sources": "what others made: one source note per book, article, video, podcast, post or paper, with your highlights",
     "07 Planner": "tasks synced from your task apps by the Planner plugin",
     "08 Workbench": "work in progress: one dated folder per piece of work, anything goes inside; finished work moves to Done/",
-    "09 AI": "your AI's own folder: how it works here (Skills/), what it learned (Memory.md), what it did (Log/) and the weekly reviews (Reviews/)",
+    "09 AI": "your AI's own folder: how it works here (Skills/), what it learned (Memory.md), what it did (Log/), the weekly reviews (Reviews/), your bots (Bots/) and every conversation (Conversations/)",
     "10 Files": "files only (Images/, Audio/, Documents/), embedded from notes",
     "11 Databases": "Objects.base (every object, a view per type), and data too large or row-shaped for notes; no notes"
   },
@@ -907,6 +907,69 @@
       "values": {},
       "links": {},
       "path": "YYYY/YYYY-Www.md"
+    },
+    "bot": {
+      "label": "Bot",
+      "description": "One of your bots: who it is, its face, its voice and its model, with its role in plain words as the body. Its memory is the note beside it; its conversations link to it. Made by the lead bot or ICOR AI Chat.",
+      "folder": "09 AI/Bots",
+      "template": null,
+      "icon": "bot",
+      "owner": "ai",
+      "required": [
+        "name"
+      ],
+      "fields": [
+        "created",
+        "name",
+        "description",
+        "face",
+        "eyes",
+        "avatar",
+        "section",
+        "pinned",
+        "order",
+        "lead",
+        "hidden",
+        "model",
+        "codex_model",
+        "gemini_model",
+        "tools",
+        "skills",
+        "voice",
+        "voice_id",
+        "voice_speed",
+        "voice_language"
+      ],
+      "values": {},
+      "links": {},
+      "path": "<Name>/<Name>.md"
+    },
+    "conversation": {
+      "label": "Conversation",
+      "description": "One conversation with the AI: a bot's day (one note a day, linked to the bot) or a saved chat. The bot, the notes it was asked about and the notes it worked on are links. Written by ICOR AI Chat as the conversation goes.",
+      "folder": "09 AI/Conversations",
+      "template": null,
+      "icon": "messages-square",
+      "owner": "ai",
+      "required": [
+        "date"
+      ],
+      "fields": [
+        "created",
+        "date",
+        "bot",
+        "provider",
+        "source",
+        "session_ids"
+      ],
+      "values": {},
+      "links": {
+        "bot": {
+          "to": "bot",
+          "many": false
+        }
+      },
+      "path": "YYYY/MM/YYYY-MM-DD <name>.md"
     }
   }
 }

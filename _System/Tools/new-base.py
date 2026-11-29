@@ -4,6 +4,7 @@
 Usage:
   new-base.py <entity>            entity: person | company | document | note
                                   | goal | project | key-element | topic | habit
+                                  | source | bot | conversation
   new-base.py --list              show the registry
   new-base.py <entity> --root X   operate on another scaffold root
 
@@ -174,6 +175,46 @@ REGISTRY = {
             {"name": "Active", "filters": ['note.status == "active"'],
              "order": ["focus_rank", "goal", "start_date", "key_elements"],
              "sort": ("note.focus_rank", "ASC")},
+        ],
+    },
+    # The AI's own two collections (ICOR AI Chat 0.22, 2026-11-29): the bots,
+    # one note each, and every conversation with the AI, a bot's day or a
+    # saved chat. Both are written by the AI, never by hand, so a Base is how
+    # the person sees them as rows.
+    "bot": {
+        "folder": "09 AI/Bots",
+        "base": "Bots.base",
+        "view": "Bots",
+        "type_value": "bot",
+        "columns": [
+            ("description", "What it does"),
+            ("face", "Face"),
+            ("section", "Section"),
+            ("lead", "Lead"),
+            ("model", "Model"),
+            ("voice", "Voice"),
+            ("voice_language", "Language"),
+        ],
+        "sort": ("file.name", "ASC"),
+        "cards_image": None,
+    },
+    "conversation": {
+        "folder": "09 AI/Conversations",
+        "base": "Conversations.base",
+        "view": "Conversations",
+        "type_value": "conversation",
+        "columns": [
+            ("date", "Date"),
+            ("bot", "Bot"),
+            ("provider", "Engine"),
+        ],
+        "sort": ("note.date", "DESC"),
+        "cards_image": None,
+        "extra_views": [
+            {"name": "With a bot", "filters": ['file.hasProperty("bot")'],
+             "order": ["date", "bot"], "sort": ("note.date", "DESC")},
+            {"name": "Saved chats", "filters": ['note.source == "icor-chat"'],
+             "order": ["date", "provider"], "sort": ("note.date", "DESC")},
         ],
     },
     "key-element": {

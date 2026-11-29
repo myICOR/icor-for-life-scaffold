@@ -47,7 +47,7 @@ The numbered folders follow the ICOR stages (`stages` in `_System/schema.json`):
 | Control | `06 Sources/` | **what others made**: one `source` note per book, article, video, podcast, post or paper, with highlights |
 | Output | `07 Planner/` | tasks synced from their task apps by the Planner plugin; not yours to edit |
 | Output | `08 Workbench/` | work in progress: one dated folder per piece of work, anything goes inside; finished work in `Done/` |
-| Refine | `09 AI/` | the AI's own folder: `README.md`, `Skills/` (how to work here), `Routines/` (the recurring jobs), `Bots/` (your bots, one folder each), `Conversations/` (saved chats), `Memory.md`, `Decisions.md`, `Log/` (what was done, by day), `Reviews/` (the weekly reviews) |
+| Refine | `09 AI/` | the AI's own folder: `README.md`, `Skills/` (how to work here), `Routines/` (the recurring jobs), `Bots/` (your bots, one folder each), `Conversations/` (every conversation with the AI, by month), `Memory.md`, `Decisions.md`, `Log/` (what was done, by day), `Reviews/` (the weekly reviews) |
 | | `10 Files/` | files only (`Images/`, `Audio/`, `Documents/`), embedded from notes |
 | | `11 Databases/` | `Objects.base` (every object, a view per type), and data too large or row-shaped for notes |
 | | `_System/` | the schema, templates and tools. Read it; change it only when asked |
@@ -93,7 +93,7 @@ Never make a new folder next to the numbered folders. In Obsidian the Objects pl
 
 ## Bots
 
-A bot is a folder in `09 AI/Bots/`: `BOT.md` (name, description, face; the body is its role), `Memory.md` (what only it keeps) and `Conversation/` (its one ongoing conversation, one note a day, `YYYY-MM-DD <Bot> conversation.md`). One bot is the lead (`lead: true`): the person talks to it first, and it is the only one that makes new bots. ICOR AI Chat shows the bots in its Bots tab. Without it, any AI can be a bot: read its `BOT.md`, its `Memory.md` and the end of its last conversation note, then answer as that bot. `09 AI/Bots/README.md` has the rest.
+A bot is an object: a folder in `09 AI/Bots/` with its note `<Name>.md` (`type: bot`: name, description, face, voice and model as properties; the body is its role) and `<Name> memory.md` (what only it keeps). Its one ongoing conversation is in `09 AI/Conversations/YYYY/MM/`, one note a day, `YYYY-MM-DD <Name> conversation.md`, `type: conversation` with a `bot` property that links to the bot. One bot is the lead (`lead: true`): the person talks to it first, and it is the only one that makes new bots. ICOR AI Chat shows the bots in its Bots tab. Without it, any AI can be a bot: read its note, its memory and the end of its last conversation note, then answer as that bot. Write a bot's name as a wikilink to its note. `09 AI/Bots/README.md` has the rest.
 
 ## Skills
 

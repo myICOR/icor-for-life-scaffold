@@ -2,12 +2,13 @@ Your bots, one folder each. A bot is a chat with a name, a face, a role and a me
 
 | In a bot's folder | What it holds |
 | --- | --- |
-| `BOT.md` | who it is: `name`, `description` (one line), `face` (its shape), `section`, `pinned`, `lead`; the body is its role in plain words. It reads like a Claude Code subagent file, so other tools can use the same bot. |
-| `Memory.md` | what only this bot keeps: facts that stay true across conversations. `09 AI/Memory.md` is shared by every bot. |
-| `Conversation/YYYY/MM/YYYY-MM-DD <Bot> conversation.md` | its conversation, one note a day, written as you talk and never rewritten. |
+| `<Name>.md` | the bot itself, `type: bot`: `name`, `description` (one line), `face` (its shape), `section`, `pinned`, `lead`, `model`, `voice`, `voice_speed`, `voice_language`; the body is its role in plain words. Because the note is named after the bot, `[[Larry]]` anywhere is a link to it. It reads like a Claude Code subagent file, so other tools can use the same bot. |
+| `<Name> memory.md` | what only this bot keeps: facts that stay true across conversations. `09 AI/Memory.md` is shared by every bot. |
+
+**Its conversation** is in `09 AI/Conversations/YYYY/MM/`, one note a day, `YYYY-MM-DD <Name> conversation.md`, `type: conversation` with a `bot` property that links to the bot (`bot: "[[Larry]]"` for Larry), written as you talk and never rewritten. The notes you named with `@` and the notes it worked on are links in it. `Bots.base` here shows every bot; `09 AI/Conversations/Conversations.base` every conversation.
 
 **One bot is the lead** (`lead: true`): you talk to it first, it knows the other bots, and it is the only one that makes new ones. Yours is **Larry**, ready in `Larry/`: rename him, change his face or rewrite his role any time. To get a new bot, ask Larry (the **+** in the Bots tab opens his chat).
 
-**Any AI can be a bot.** Read its `BOT.md`, its `Memory.md` and the end of its last conversation note, then answer as that bot, and add to its conversation note what was said.
+**Any AI can be a bot.** Read its note, its memory and the end of its last conversation note, then answer as that bot, add to its conversation note what was said, and write a bot's name and the notes you mean as wikilinks.
 
 The order of your sections is kept in this note's `sections` property.
