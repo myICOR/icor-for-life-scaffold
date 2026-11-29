@@ -405,7 +405,7 @@ with tempfile.TemporaryDirectory() as td:
           "## Daily highlights\n%s\n"
           "| Date | Highlight | Done |\n|---|---|---|\n"
           "| %s | Record episode 3 | _ |\n"
-          "| %s | Paco review call | Y |\n"
+          "| %s | Venue review call | Y |\n"
           % (week_id, LS.PRIORITIES_SENTINEL, LS.HIGHLIGHTS_SENTINEL,
              TODAY.isoformat(), day(1)))
     rep, r = snap(V)
@@ -755,10 +755,10 @@ with tempfile.TemporaryDirectory() as td:
     other = monday if monday != TODAY else monday + datetime.timedelta(days=1)
     other_day = other.isoformat()
     pw(V, "set-highlight", "Record episode 3")
-    pw(V, "set-highlight", "Paco review call", "--date", other_day)
+    pw(V, "set-highlight", "Venue review call", "--date", other_day)
     txt = note.read_text(encoding="utf-8")
-    newer, older = (("Paco review call", "Record episode 3") if other > TODAY
-                    else ("Record episode 3", "Paco review call"))
+    newer, older = (("Venue review call", "Record episode 3") if other > TODAY
+                    else ("Record episode 3", "Venue review call"))
     check("set-highlight writes one row per date, newest on top",
           txt.count("| %s |" % TODAY.isoformat()) == 1
           and txt.count("| %s |" % other_day) == 1
@@ -770,7 +770,7 @@ with tempfile.TemporaryDirectory() as td:
           txt.count("| %s |" % TODAY.isoformat()) == 1
           and "Record episode 3" not in txt and "Record episode 4" in txt, txt)
     check("mark-highlight writes the habit-log marker set",
-          ("| %s | Paco review call | Y |" % other_day) in txt, txt)
+          ("| %s | Venue review call | Y |" % other_day) in txt, txt)
     r = pw(V, "mark-highlight", "Q")
     check("an unknown marker is refused", r.returncode == 1, r.stderr)
     r = pw(V, "set-highlight", "out of range", "--date", day(40),
