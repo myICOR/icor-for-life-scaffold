@@ -9,6 +9,12 @@ where it went.
 preinstalled and turned on again. The AI team's room is gone: agents live outside the folder and learn it from
 `AGENTS.md`, the skills and the schema.
 
+### Badges that lead somewhere (2026-11-29)
+
+- **Task pages read like objects.** A Planner task note shows the task's title (not the file name with `(todoist-…)`) and a row of badges: *Todoist task ↗* opens the task in Todoist, *Due* and *Planned* open the Planner on that day, then priority, the week pin, the note it is for and the task it is part of. ICOR Objects 0.12.0.
+- **Journal badges click through.** On a journal entry, the type opens the Journal and the date shows that day's entries there. ICOR Objects 0.12.0 and ICOR Journal 0.6.0.
+- `LICENSE.md`: Paperless Movement, S.L. holds the copyright. The examples in the docs, tools and tests use invented names.
+
 ### The Workbench layout (2026-11-28)
 Inspired by Stephen Anderson's sidebar: every place you use daily is one click away, there is a place to work, and
 your AI keeps its record in the folder.
