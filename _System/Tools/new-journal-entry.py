@@ -2,7 +2,7 @@
 """Create a journal entry skeleton in the right place with the right name.
 
 Usage:
-  new-journal-entry.py --date 2026-08-27 --slug best-business-partner \
+  new-journal-entry.py --date 2026-08-27 --slug morning-run-in-the-rain \
       --journal-type thought --original "the user's exact words"
 
 Deterministic parts owned here: path (YYYY/MM/), filename, frontmatter

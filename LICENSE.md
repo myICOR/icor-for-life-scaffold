@@ -17,7 +17,7 @@ Earlier versions keep the licence they were published with.
 ```
 MIT License
 
-Copyright (c) 2026 Thomas Roedl (Tom), Paperless Movement, S.L.
+Copyright (c) 2026 Paperless Movement, S.L.
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
