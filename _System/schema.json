@@ -252,6 +252,15 @@
           "weekdays",
           "weekly",
           "monthly"
+        ],
+        "cadence_days": [
+          "mon",
+          "tue",
+          "wed",
+          "thu",
+          "fri",
+          "sat",
+          "sun"
         ]
       },
       "links": {
