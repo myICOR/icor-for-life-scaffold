@@ -36,3 +36,5 @@ A file goes in its folder, never in the top folder: pictures, screenshots and vi
 ## 3. Tell the person
 
 One line: what you created or changed, where, and what it links to, as a `[[wikilink]]`.
+
+**In their voice:** before you write anything in the person's name (a title, a summary they will read as theirs, a draft), read the **Tone of voice** section of `AboutMe.md`, and for anything longer the Voice note it points to (skill **tone-of-voice**). When it is still empty, write plainly and offer to learn their voice.

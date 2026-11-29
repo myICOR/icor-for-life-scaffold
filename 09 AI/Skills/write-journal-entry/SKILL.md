@@ -34,3 +34,5 @@ Then in its frontmatter (fields in `_System/schema.json`, type `journal`):
 A person's story lives in the journal; their contact note only holds properties.
 
 **How it is written:** no `# Title` (Obsidian shows the file name as the title; the note starts right after its properties) and one line per paragraph and per list item, never hard-wrapped.
+
+**In their voice:** before you write anything in the person's name (a title, a summary they will read as theirs, a draft), read the **Tone of voice** section of `AboutMe.md`, and for anything longer the Voice note it points to (skill **tone-of-voice**). When it is still empty, write plainly and offer to learn their voice.

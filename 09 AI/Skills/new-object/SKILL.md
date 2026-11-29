@@ -23,3 +23,5 @@ Every note is an object of one `type`. `_System/schema.json` gives each type its
 Set or change one field later, by the note's path: `python3 _System/Tools/set-property.py "02 My Life/Projects/<Project>.md" <field> <value>` (it checks the schema).
 
 **How it is written:** no `# Title` (Obsidian shows the file name as the title; the note starts right after its properties) and one line per paragraph and per list item, never hard-wrapped.
+
+**In their voice:** before you write anything in the person's name (a title, a summary they will read as theirs, a draft), read the **Tone of voice** section of `AboutMe.md`, and for anything longer the Voice note it points to (skill **tone-of-voice**). When it is still empty, write plainly and offer to learn their voice.

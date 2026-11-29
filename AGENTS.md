@@ -106,6 +106,7 @@ In `09 AI/Skills/`, one folder per skill.
 | `life-snapshot` | "where do I stand?", "what are my goals and focus?" |
 | `weekly-review` | "weekly review", "plan my week" |
 | `check-quality` | "check my notes", "is my folder in order?" |
+| `tone-of-voice` | "learn my voice", "how do I sound?", "write like me" |
 
 ## Tools
 
