@@ -570,11 +570,11 @@
       }
     },
     "planner-item": {
-      "label": "Planner item",
-      "description": "",
+      "label": "Task",
+      "description": "One thing to do, as a note: your own tasks and the ones from your task apps. The Planner plans them on your week, shows each as a task page, and keeps the ones from other apps in step.",
       "folder": null,
       "template": null,
-      "icon": null,
+      "icon": "square-check",
       "owner": "plugin",
       "required": [
         "external_id",
