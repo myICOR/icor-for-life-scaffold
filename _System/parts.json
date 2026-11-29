@@ -54,9 +54,9 @@
       "name": "ICOR AI Chat",
       "kind": "plugin",
       "id": "icor-for-life-chat",
-      "what": "a chat with your AI inside the vault",
+      "what": "a chat with your AI inside the vault, and your bots: a Bots tab, a chat per bot, their faces",
       "remove": "Settings, Community plugins: turn off ICOR AI Chat, then delete its folder .obsidian/plugins/icor-for-life-chat/.",
-      "stops": "the chat panel; your AI still works with the folder from outside"
+      "stops": "the chat panel and the Bots tab; your bots stay as files in 09 AI/Bots, and your AI still works with the folder from outside"
     },
     {
       "name": "ICOR Connect",

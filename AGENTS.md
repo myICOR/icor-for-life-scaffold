@@ -47,7 +47,7 @@ The numbered folders follow the ICOR stages (`stages` in `_System/schema.json`):
 | Control | `06 Sources/` | **what others made**: one `source` note per book, article, video, podcast, post or paper, with highlights |
 | Output | `07 Planner/` | tasks synced from their task apps by the Planner plugin; not yours to edit |
 | Output | `08 Workbench/` | work in progress: one dated folder per piece of work, anything goes inside; finished work in `Done/` |
-| Refine | `09 AI/` | the AI's own folder: `README.md`, `Skills/` (how to work here), `Routines/` (the recurring jobs), `Memory.md`, `Decisions.md`, `Log/` (what was done, by day), `Reviews/` (the weekly reviews) |
+| Refine | `09 AI/` | the AI's own folder: `README.md`, `Skills/` (how to work here), `Routines/` (the recurring jobs), `Bots/` (your bots, one folder each), `Conversations/` (saved chats), `Memory.md`, `Decisions.md`, `Log/` (what was done, by day), `Reviews/` (the weekly reviews) |
 | | `10 Files/` | files only (`Images/`, `Audio/`, `Documents/`), embedded from notes |
 | | `11 Databases/` | `Objects.base` (every object, a view per type), and data too large or row-shaped for notes |
 | | `_System/` | the schema, templates and tools. Read it; change it only when asked |
@@ -90,6 +90,10 @@ Never make a new folder next to the numbered folders. In Obsidian the Objects pl
 `_System/parts.json` lists every piece that ships. **Core**, needed for the folder to work: the numbered folders, this page and `_System`; Obsidian's Daily notes, Templates, Properties and Bases; ICOR Objects, ICOR Journal, ICOR Planner and ICOR Interface (the ICOR for Life - INKLINE theme only changes the look). **Optional**, each removable on its own with nothing depending on it: ICOR Scratchpad, ICOR AI Chat, ICOR Connect, ICOR Focus, ICOR Canvases, ICOR Outliner, ICOR PDF Annotation, ICOR Terminal, ICOR SQLite Viewer, and the databases `11 Databases/Health.sqlite` and `11 Databases/Finance.sqlite`. Never assume an optional piece is there: check the plugin's folder in `.obsidian/plugins/` or the file before you use it, and say so when it is missing. Never remove a piece yourself unless the person asks.
 
 **Health and money stay in their databases.** A person's health data and finances live in `11 Databases/Health.sqlite` and `11 Databases/Finance.sqlite`, on their computer. Read them through SQL (`sqlite3 -readonly`, or your own SQLite access) when they ask, and answer in your words. Never copy rows into a note, a journal entry or anywhere outside the folder, and never send them anywhere unless the person asks for exactly that. Write to them only when the person asks, and only in the tables `11 Databases/README.md` describes. The schemas are in `_System/Databases/`.
+
+## Bots
+
+A bot is a folder in `09 AI/Bots/`: `BOT.md` (name, description, face; the body is its role), `Memory.md` (what only it keeps) and `Conversation/` (its one ongoing conversation, one note a day, `YYYY-MM-DD <Bot> conversation.md`). One bot is the lead (`lead: true`): the person talks to it first, and it is the only one that makes new bots. ICOR AI Chat shows the bots in its Bots tab. Without it, any AI can be a bot: read its `BOT.md`, its `Memory.md` and the end of its last conversation note, then answer as that bot. `09 AI/Bots/README.md` has the rest.
 
 ## Skills
 
