@@ -2,13 +2,13 @@
   "$comment": "What the ICOR for Life download bundles. release/build-zip.py copies exactly these files and refuses any whose sha256 differs. A local source is a build on the maintainer's computer (local testing); a release uses GitHub releases only.",
   "theme": {
     "name": "ICOR for Life - INKLINE",
-    "version": "1.13.1",
+    "version": "1.14.0",
     "source": {
       "local": "/Users/tom/projects/icor-for-life-vault-build/plugins-staging/icor-for-life-inkline"
     },
     "files": {
-      "theme.css": "7b15cd3f0b34edc3a4a4970e949e98f686833028e05cc1ecd57bd3810493d73f",
-      "manifest.json": "6eda3f40572f4d996bd798f863b0b563a9650cd3292f9b1a04c3693e42e15b5b"
+      "theme.css": "2ebfd2d9bcc4e04a25f1a9b603cb013747ca0f1d58c28f6b26e7ae00f5db429a",
+      "manifest.json": "6e531ec8db1ce980cd2fbbd0901b49f299402a7beb11c1cb4a798b45c4431d98"
     }
   },
   "plugins": [
@@ -86,14 +86,14 @@
     },
     {
       "id": "icor-for-life-objects",
-      "version": "0.14.0",
+      "version": "0.15.0",
       "source": {
         "local": "/Users/tom/projects/icor-for-life-vault-build/plugins-staging/icor-for-life-objects"
       },
       "files": {
-        "main.js": "ac3292c132e1e25dbd000c283c03c14c00a13de7fd3f2e5ba2839086351ea6f0",
-        "manifest.json": "eb2a4e6265f10860930f553c6b92c842eea3ea4cd80e85891b82af5468955ab6",
-        "styles.css": "6b514220edb604500a00171b98e8aab8e3356796e8ac30f1cc43381a8e27383b"
+        "main.js": "42ddaec5a8bd2de50d413c66276a0e13459e3c2bf14b4d12eb0a6d84c6051bb8",
+        "manifest.json": "348f55ea3f2cefa712871b814c6aa99638e52ff4b9c40d47ded02befe9e0c4d3",
+        "styles.css": "a79a082cc723875bb6a199a14ede4bd60951f22af6b619bddc8c4cb1803597fd"
       }
     },
     {
