@@ -211,6 +211,19 @@ def new_entity_cases(tmp):
     check("an artifact: --list shows its folder", "04 Notes/Artifacts" in r.stdout, r.stdout)
 
 
+    # a video: the file in 10 Files/Videos, its note in 04 Notes/Videos (Tom, 2026-11-30)
+    write(v, "10 Files/Videos/Demo walk-through.mp4", "mp4")
+    r = run(v, "new-entity.py", "video", "Demo walk-through", "--set", "video_type=screen-recording",
+            "--set", "source_file=[[Demo walk-through.mp4]]", "--link", "[[Launch page]]", "--root", v)
+    vid = v / "04 Notes/Videos/Demo walk-through.md"
+    check("a video: new-entity.py files its note in 04 Notes/Videos", vid.is_file(), r.stdout + r.stderr)
+    check("a video: type, kind, file and project", vid.is_file() and frontmatter_line(vid, "type") == "type: video"
+          and frontmatter_line(vid, "video_type") == "video_type: screen-recording" and "Demo walk-through.mp4" in frontmatter_line(vid, "source_file")
+          and "[[Launch page]]" in frontmatter_line(vid, "projects"), vid.read_text(encoding="utf-8")[:400] if vid.is_file() else "")
+    r = run(v, "new-entity.py", "video", "No kind", "--set", "source_file=[[Demo walk-through.mp4]]", "--root", v)
+    check("a video: video_type is required", r.returncode != 0 and "video_type" in r.stdout + r.stderr, r.stdout + r.stderr)
+
+
 def journal_cases(tmp):
     print("new-journal-entry.py")
     v = fresh(tmp, "nj")

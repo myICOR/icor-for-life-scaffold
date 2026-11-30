@@ -73,6 +73,7 @@ THRESHOLDS = {
     "dangling_links": {"attention": 1, "broken": 50},
     # a document whose file is gone is the one failure that loses data
     "documents_without_file": {"attention": 1, "broken": 10},
+    "videos_without_file": {"attention": 1, "broken": 10},
     # the inbox is a queue that empties; anything sitting in it is waiting
     "unprocessed_captures": {"attention": 1, "broken": 30},
     # a capture older than three days has stopped being a capture
@@ -92,6 +93,7 @@ METRIC_ORDER = [
     ("orphans", "Orphans", "notes"),
     ("dangling_links", "Dangling links", "links"),
     ("documents_without_file", "Documents without a file", "notes"),
+    ("videos_without_file", "Videos without a file", "notes"),
     ("unprocessed_captures", "Unprocessed captures", "notes"),
     ("unprocessed_capture_oldest_days", "Oldest unprocessed capture", "days"),
     ("unconsumed_references", "Unread sources", "notes"),
@@ -598,6 +600,21 @@ def run(root):
                     % link_name(sf[0]),
                     "Move the file onto the shelf in 10 Files/Documents, "
                     "or fix the link.")
+
+        # --- videos without their file -----------------------------------------
+        if t == "video":
+            sf = as_list(front.get("source_file", ""))
+            if not sf:
+                values["videos_without_file"] += 1
+                add("videos_without_file", posix,
+                    "A video note with no `source_file`.",
+                    "Link the video in 10 Files/Videos with `source_file`.")
+            elif resolve(link_name(sf[0])) is None:
+                values["videos_without_file"] += 1
+                add("videos_without_file", posix,
+                    "`source_file` points at `%s`, which is not in the vault."
+                    % link_name(sf[0]),
+                    "Move the video into 10 Files/Videos, or fix the link.")
 
         # --- the queues ---------------------------------------------------------
         # The scratchpad is not one (3.0, Tom 2026-11-23): what was written there

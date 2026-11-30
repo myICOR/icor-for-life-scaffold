@@ -74,6 +74,11 @@ dn = json.loads((ROOT / ".obsidian/daily-notes.json").read_text())
 check("Daily notes opens 00 Daily Notes", dn.get("folder") == "00 Daily Notes", dn)
 app = json.loads((ROOT / ".obsidian/app.json").read_text())
 check("attachments go to 10 Files/Images", app.get("attachmentFolderPath") == "10 Files/Images", app)
+for f in ["10 Files/Images", "10 Files/Videos", "10 Files/Audio", "10 Files/Documents", "04 Notes/Videos/Videos.base"]:
+    check(f"ships {f}", (ROOT / f).exists())
+schema_files = json.loads((ROOT / "_System/schema.json").read_text()).get("files", {})
+check("the schema says which extension goes where in 10 Files", {"Images", "Videos", "Audio", "Documents"} <= set(schema_files), list(schema_files))
+check("a video never goes in Images", not {"mp4", "mov", "m4v", "webm"} & set(schema_files.get("Images", {}).get("extensions", [])))
 OLD = re.compile(r"00 Daily Scratchpad|02 Planner|04 Inner World|05 Assets|06 Outer World|07 Databases")
 tracked = subprocess.check_output(["git", "-C", str(ROOT), "ls-files"], text=True).splitlines()
 stale = []

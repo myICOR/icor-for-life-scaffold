@@ -5,6 +5,7 @@ Usage:
   new-base.py <entity>            entity: person | company | document | note
                                   | goal | project | key-element | topic | habit
                                   | source | bot | conversation | artifact
+                                  | video
   new-base.py --list              show the registry
   new-base.py <entity> --root X   operate on another scaffold root
 
@@ -121,6 +122,23 @@ REGISTRY = {
             ("source_file", "File"),
         ],
         "sort": ("note.issued_on", "DESC"),
+        "cards_image": "note.preview_image",
+    },
+    # The videos you keep (2026-11-30): the file in 10 Files/Videos, a note each in 04 Notes/Videos.
+    "video": {
+        "folder": "04 Notes/Videos",
+        "base": "Videos.base",
+        "view": "Videos",
+        "type_value": "video",
+        "columns": [
+            ("video_type", "Kind"),
+            ("recorded_on", "Recorded"),
+            ("duration", "Length"),
+            ("people", "People"),
+            ("projects", "Projects"),
+            ("source_file", "File"),
+        ],
+        "sort": ("note.recorded_on", "DESC"),
         "cards_image": "note.preview_image",
     },
     # The pages the bots make on request (2026-11-30): one note each in its own folder, with the page beside it.

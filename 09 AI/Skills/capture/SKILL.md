@@ -24,6 +24,7 @@ Find the existing note before you link: `python3 _System/Tools/find-entity.py "<
 | their knowledge with a subject that keeps changing (outline, meeting notes, idea, draft) | `04 Notes/` | `python3 _System/Tools/new-entity.py note "<Title>" --set note_type=<idea|outline|meeting|draft|other> --link "[[<Project/Key Element/Topic>]]"` |
 | a fact about a person or company (phone, job, birthday) | their note in `05 Contacts/` | `python3 _System/Tools/set-property.py "05 Contacts/People/<Name>.md" <field> "<value>"` (fields: see schema `person`) |
 | a file to keep | file in `10 Files/Documents/`, a `document` note | skill **new-object**, type `document` |
+| a video to keep: a screen recording, a clip, a call | file in `10 Files/Videos/`, a `video` note in `04 Notes/Videos/` | skill **new-object**, type `video` |
 | a new goal, project, topic, habit, Key Element, person, company | `02 My Life/` or `05 Contacts/` | skill **new-object** |
 | someone else's work (a book, an article, a video, a podcast, a post) | a `source` in `06 Sources/` | `python3 _System/Tools/new-entity.py source "<Title>" --set source_type=<book|article|video|podcast|post|paper|other> --set source_url=<url> --link "[[<Project/Key Element/Topic>]]"` |
 | work not done yet: a draft in several files, a sketch, research for a decision | a dated folder in `08 Workbench/` | make `08 Workbench/<YYYY-MM-DD> <name>/brief.md` (what it is, the My Life item it serves as a link, the next step); what the person reads goes in beside it, and heavy or generated files (frames, renders, audio or video work files, captures, caches, dependencies) in its hidden `.work/` folder |
@@ -31,7 +32,7 @@ Find the existing note before you link: `python3 _System/Tools/find-entity.py "<
 
 Date or subject? Date: Journal. Subject: Notes.
 
-A file goes in its folder, never in the top folder: pictures, screenshots and videos in `10 Files/Images/`, recordings in `10 Files/Audio/`, PDFs and office files in `10 Files/Documents/`, a scan to file later in `01 Inbox/Scanner Inbox/`. Nothing sorted yet: `01 Inbox/`. Never make a new folder next to the numbered folders.
+A file goes in its folder, never in the top folder: pictures and screenshots in `10 Files/Images/`, videos and screen recordings in `10 Files/Videos/` (never in Images), voice memos and sounds in `10 Files/Audio/`, PDFs and office files in `10 Files/Documents/` (`files` in `_System/schema.json` lists the extensions), a scan to file later in `01 Inbox/Scanner Inbox/`. Nothing sorted yet: `01 Inbox/`. Never make a new folder next to the numbered folders.
 
 ## 3. Tell the person
 

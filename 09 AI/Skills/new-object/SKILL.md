@@ -1,13 +1,13 @@
 ---
 name: new-object
-description: Create one object in the ICOR for Life folder - a project, goal, key element, topic, habit, person, company, note, document, source or a type the person added - in the right folder, from its template, with its required fields filled and linked. Use when the person says "new project", "add a goal", "add Anna as a contact", "make a note about…".
+description: Create one object in the ICOR for Life folder - a project, goal, key element, topic, habit, person, company, note, document, video, source or a type the person added - in the right folder, from its template, with its required fields filled and linked. Use when the person says "new project", "add a goal", "add Anna as a contact", "make a note about…".
 ---
 # Create an object
 
 Every note is an object of one `type`. `_System/schema.json` gives each type its folder, template, required fields, allowed values (`values`) and the types its links point to (`links`). Read the type there first.
 
 1. **One thing, one note**: `python3 _System/Tools/find-entity.py "<name>"`. If it exists, update it instead.
-2. **Required links first**: a **project** needs its `goal` (make the goal first if none fits); a **note** needs at least one of `projects`, `key_elements`, `topics`; a **document** needs `source_file`, the file already in `10 Files/Documents/`.
+2. **Required links first**: a **project** needs its `goal` (make the goal first if none fits); a **note** needs at least one of `projects`, `key_elements`, `topics`; a **document** needs `source_file`, the file already in `10 Files/Documents/`; a **video** needs `source_file`, the file already in `10 Files/Videos/`, and its `video_type`.
 3. **Create it**: `python3 _System/Tools/new-entity.py <type> "<Title>" --link "[[<target>]]" --set <field>=<value>` (`python3 _System/Tools/new-entity.py --list` shows the types and their folders). It picks the folder and template, puts each link in the field the schema gives that pair, and refuses a value the schema does not allow. Never write an object, or its file, in the top folder or in a folder you made up: the type's folder is its home; a document's file goes in `10 Files/Documents/`, a picture in `10 Files/Images/`, a recording in `10 Files/Audio/`.
 4. **Name** it by its natural title: `Spain Holidays`, `Alex Rivera`, `Health`. Journal entries are the exception: use skill **write-journal-entry**.
 5. **Keep My Life notes short**: what it is, why it matters, its status. Material about it lives in Notes and links to it.

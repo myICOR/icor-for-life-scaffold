@@ -42,13 +42,13 @@ The numbered folders follow the ICOR stages (`stages` in `_System/schema.json`):
 | Input | `01 Inbox/` | scans (`Scanner Inbox/`) and anything not yet sorted |
 | Control | `02 My Life/` | the map of the person's life: `Key Elements/`, `Goals/`, `Projects/`, `Topics/`, `Habits/` |
 | Control | `03 Journal/YYYY/MM/` | their journal entries, by date |
-| Control | `04 Notes/` | their knowledge: ideas, outlines, drafts, documents, `Meetings/`, `Highlights/`, `ICOR Journey Notes/`, `Artifacts/` |
+| Control | `04 Notes/` | their knowledge: ideas, outlines, drafts, documents, `Meetings/`, `Highlights/`, `ICOR Journey Notes/`, `Artifacts/`, `Videos/` |
 | Control | `05 Contacts/` | `People/` and `Companies/` |
 | Control | `06 Sources/` | **what others made**: one `source` note per book, article, video, podcast, post or paper, with highlights |
 | Output | `07 Planner/` | tasks synced from their task apps by the Planner plugin; not yours to edit |
 | Output | `08 Workbench/` | work in progress: one dated folder per piece of work, anything goes inside; finished work in `Done/` |
 | Refine | `09 AI/` | the AI's own folder: `README.md`, `Skills/` (how to work here), `Routines/` (the recurring jobs), `Bots/` (your bots, one folder each), `Conversations/` (every conversation with the AI, by month), `Memory.md`, `Decisions.md`, `Log/` (what was done, by day), `Reviews/` (the weekly reviews) |
-| | `10 Files/` | files only (`Images/`, `Audio/`, `Documents/`), embedded from notes |
+| | `10 Files/` | files only (`Images/`, `Videos/`, `Audio/`, `Documents/`), embedded from notes; `files` in `_System/schema.json` says which extension goes where |
 | | `11 Databases/` | `Objects.base` (every object, a view per type), and data too large or row-shaped for notes |
 | | `_System/` | the schema, templates and tools. Read it; change it only when asked |
 
@@ -63,6 +63,7 @@ The numbered folders follow the ICOR stages (`stages` in `_System/schema.json`):
 - **Someone else made it** (a book, an article, a video, a podcast, a post): a `source` in `06 Sources/`, linked to what it serves. The person's own thought about it is a journal entry or note that links to the source.
 - **A fact about a person or company**: a property on their note in `05 Contacts/`. The conversation itself is a journal entry of type `interaction` that links to them.
 - **A file you keep**: the file in `10 Files/Documents/`, a `document` note in `04 Notes/` pointing at it.
+- **A video you keep** (a screen recording, a clip you filmed, a call or a talk): the file in `10 Files/Videos/`, a `video` note in `04 Notes/Videos/` that points at it with `source_file` and links to who and what it is about. A video someone else published is a `source`. Never put a video in `10 Files/Images/`.
 - **A page you ask the AI to build** (a dashboard, a small website, a mockup, an explainer, a chart): one self-contained page, an `artifact` note in `04 Notes/Artifacts/<Title>/` with `index.html` beside it, linked to what it serves. A throwaway mockup stays in the Workbench. No rows from the health or finance databases inside it.
 - **A goal, project, topic, habit or area of life**: one note in `02 My Life/`, short; the material links to it.
 - **Work not done yet** (a draft in several files, a sketch, research for a decision): a dated folder in `08 Workbench/`, with a `brief.md` first (what it is, the My Life item it serves as a link, the next step). Anything goes inside; nothing in it is checked. Heavy and generated files go in its hidden `.work/` folder, so they stay off the phone.
@@ -73,11 +74,14 @@ The numbered folders follow the ICOR stages (`stages` in `_System/schema.json`):
 
 | A file that is | Goes in |
 | --- | --- |
-| a picture, a screenshot, a photo or a video | `10 Files/Images/` |
+| a picture, a screenshot, a photo, a drawing | `10 Files/Images/` |
+| a video, a screen recording, a clip (`.mp4`, `.mov`, `.m4v`, `.webm`) | `10 Files/Videos/` (and a `video` note in `04 Notes/Videos/`) |
 | a recording, a voice memo, a sound | `10 Files/Audio/` |
 | a PDF, an office file, an e-book, a spreadsheet you keep | `10 Files/Documents/` (and a `document` note in `04 Notes/`) |
 | a scan still to be filed | `01 Inbox/Scanner Inbox/` |
 | a note | the folder of its type in `_System/schema.json` (made with `new-entity.py`); unsorted: `01 Inbox/` |
+
+The full list of extensions per folder is `files` in `_System/schema.json`. A file whose extension is not there goes to `01 Inbox/`.
 
 Never make a new folder next to the numbered folders. In Obsidian the Objects plugin moves anything that lands in the top folder to its place; in Claude Code a hook (`_System/Tools/guard-paths.py`) refuses the write and says where it belongs; the tools in `_System/Tools/` refuse a top-level path too.
 
@@ -107,7 +111,7 @@ In `09 AI/Skills/`, one folder per skill.
 | `process-handwriting` | "read my handwriting", "process my handwritten notes" |
 | `process-outer-world` | "process my sources", "connect my clips", "what is in my reading queue?" |
 | `write-journal-entry` | "journal this", "write an entry about…" |
-| `new-object` | "new project / goal / person / topic / habit / key element / note / document / source" |
+| `new-object` | "new project / goal / person / topic / habit / key element / note / document / video / source" |
 | `make-artifact` | "make me a dashboard", "build a small page for…", "a mockup of…" |
 | `find-everything-about` | "what do I have about…", "show me everything on…" |
 | `life-snapshot` | "where do I stand?", "what are my goals and focus?" |

@@ -21,9 +21,15 @@ sys.dont_write_bytecode = True
 KEEP = {"readme.md", "agents.md", "aboutme.md", "claude.md", "license.md", "security.md"}
 REPO_ONLY = {"release", "tests"}   # the scaffold repository's own folders; build-zip.py leaves them out of the zip
 LEGACY = {"06 AI Team"}       # a 2.x room a migrated folder may still hold (a myPKA team lives there); 03 WiP is gone in 3.0
-IMAGE = {"png", "jpg", "jpeg", "gif", "webp", "heic", "heif", "avif", "svg", "bmp", "tif", "tiff", "mp4", "mov", "m4v", "webm"}
-AUDIO = {"mp3", "m4a", "wav", "aac", "flac", "ogg", "opus", "aif", "aiff", "caf"}
-DOCUMENT = {"pdf", "doc", "docx", "xls", "xlsx", "ppt", "pptx", "odt", "ods", "odp", "rtf", "pages", "numbers", "key", "epub", "txt", "csv"}
+# Which file goes in which folder of 10 Files, by extension: `files` in _System/schema.json; this is the fallback for a
+# schema from before it (2026-11-30, when videos got their own folder).
+FILES = {
+    "Images": {"png", "jpg", "jpeg", "gif", "webp", "heic", "heif", "avif", "svg", "bmp", "tif", "tiff"},
+    "Videos": {"mp4", "mov", "m4v", "webm", "mkv", "avi"},
+    "Audio": {"mp3", "m4a", "wav", "aac", "flac", "ogg", "opus", "aif", "aiff", "caf"},
+    "Documents": {"pdf", "doc", "docx", "xls", "xlsx", "ppt", "pptx", "odt", "ods", "odp", "rtf", "pages", "numbers", "key",
+                  "epub", "txt", "csv"},
+}
 
 
 def vault_of(start: Path):
@@ -34,22 +40,41 @@ def vault_of(start: Path):
     return None
 
 
-def rooms_of(vault: Path):
+def schema_of(vault: Path):
     try:
-        s = json.loads((vault / "_System/schema.json").read_text(encoding="utf-8"))
-        return list(s.get("folders") or s.get("rooms") or {})      # `rooms` in a schema from before the ICOR stages
+        return json.loads((vault / "_System/schema.json").read_text(encoding="utf-8"))
     except (OSError, ValueError):
-        return []
+        return {}
 
 
-def home_for(name: str, rooms):
+def rooms_of(vault: Path):
+    s = schema_of(vault)
+    return list(s.get("folders") or s.get("rooms") or {})      # `rooms` in a schema from before the ICOR stages
+
+
+def files_of(vault: Path):
+    """folder in 10 Files → its extensions, from the schema's `files` map, else the fallback."""
+    m = schema_of(vault).get("files") or {}
+    got = {k: {e.lower() for e in v.get("extensions", [])} for k, v in m.items() if isinstance(v, dict)}
+    return got or FILES
+
+
+def kind_of(name: str, files):
+    ext = name.rsplit(".", 1)[-1].lower() if "." in name else ""
+    return next((k for k, exts in files.items() if ext in exts), None)
+
+
+def assets_of(rooms):
+    return next((r for r in rooms if r.lower().endswith((" files", " assets"))), "10 Files")
+
+
+def home_for(name: str, rooms, files=None):
     """Where a file of this kind belongs (the same rule as the Objects plugin's top-folder guard)."""
     inbox = next((r for r in rooms if "inbox" in r.lower()), "01 Inbox")
-    assets = next((r for r in rooms if r.lower().endswith((" files", " assets"))), "10 Files")
+    assets = assets_of(rooms)
     ext = name.rsplit(".", 1)[-1].lower() if "." in name else ""
-    if ext in IMAGE: return f"{assets}/Images/"
-    if ext in AUDIO: return f"{assets}/Audio/"
-    if ext in DOCUMENT: return f"{assets}/Documents/"
+    kind = kind_of(name, files or FILES)
+    if kind: return f"{assets}/{kind}/"
     if ext == "md": return f"the folder the note belongs in (a typed note: its type's folder in _System/schema.json; unsorted: {inbox}/)"
     return f"{inbox}/"
 
@@ -68,6 +93,13 @@ def verdict(path_text: str, cwd: str):
     if not parts:
         return None
     rooms = rooms_of(vault)
+    files = files_of(vault)
+    # a file in the wrong folder of 10 Files: a video in Images/, a PDF in Audio/ … (subfolders like Images/Handwriting count too)
+    if len(parts) >= 3 and parts[0] == assets_of(rooms) and parts[1] in files:
+        kind = kind_of(parts[-1], files)
+        if kind and kind != parts[1]:
+            return (f"Refused: {parts[-1]} is not for {parts[0]}/{parts[1]}/. Put it in {parts[0]}/{kind}/ instead "
+                    f"(`files` in _System/schema.json says which extension goes where; AGENTS.md, \"Where files go\").")
     if len(parts) == 1:
         name = parts[0]
         if name.lower() == "aboutme.md" and (vault / name).exists():
@@ -77,14 +109,14 @@ def verdict(path_text: str, cwd: str):
         if name.startswith(".") or name.lower() in KEEP:
             return None
         return (f"Refused: {name} would land in the top folder of this ICOR for Life folder, which holds only README.md, "
-                f"AGENTS.md and the numbered folders. Put it in {home_for(name, rooms)} instead. AGENTS.md (\"Where files go\") has the rule.")
+                f"AGENTS.md and the numbered folders. Put it in {home_for(name, rooms, files)} instead. AGENTS.md (\"Where files go\") has the rule.")
     top = parts[0]
     if top.startswith(".") or top == "_System" or top in rooms or top in LEGACY:
         return None
     if top in REPO_ONLY and (vault / "release" / "build-zip.py").is_file():
         return None                       # the scaffold repository itself, never a member's folder
     return (f"Refused: {top}/ is not one of this vault's folders ({', '.join(rooms)}). Put {parts[-1]} in "
-            f"{home_for(parts[-1], rooms)} instead. AGENTS.md (\"Where files go\") has the rule.")
+            f"{home_for(parts[-1], rooms, files)} instead. AGENTS.md (\"Where files go\") has the rule.")
 
 
 def main():

@@ -9,6 +9,13 @@ where it went.
 preinstalled and turned on again. The AI team's room is gone: agents live outside the folder and learn it from
 `AGENTS.md`, the skills and the schema.
 
+### Videos have their own folder (2026-11-30)
+
+- **`10 Files/Videos/`** holds screen recordings, clips you filmed and recordings of calls and talks. Before, the rules sent videos to `10 Files/Images/`.
+- **A new type, `video`.** A video you keep gets a note in `04 Notes/Videos/` that points at its file with `source_file` and links to who and what it is about, like a `document` for a PDF. `Videos.base` lists them, and `Objects.base` has a Videos view. A video someone else published is still a `source`.
+- **`files` in `_System/schema.json`** says which extension goes in which folder of `10 Files`. AGENTS.md, the capture skill, the guard and ICOR Objects all follow it.
+- **The guard refuses a misfiled file.** An AI that writes a video into `10 Files/Images/`, or a PDF into `Audio/`, is told where it belongs. `check-quality.py` counts video notes whose file is missing.
+
 ### Artifacts: pages your AI builds for you (2026-11-30)
 
 - **A new type, `artifact`.** A dashboard, a small website, a mockup, an explainer or a chart your AI builds on request is kept as an object: a note in `04 Notes/Artifacts/<Title>/` with its page, `index.html`, beside it. The note says what the page is for, links to the project, Key Element or topic it serves, names the bot that made it, and keeps a version and a short history. `Artifacts.base` and an Artifacts view in `Objects.base` list them.

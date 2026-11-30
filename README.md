@@ -25,7 +25,7 @@ Your life and your work in one folder of plain markdown files, organised by ICOR
 | Output | `07 Planner` | your tasks, synced by the Planner plugin |
 | Output | `08 Workbench` | where you work: one folder per piece of work, messy on purpose |
 | Refine | `09 AI` | your AI's folder: its skills, what it did, what it learned about you, your weekly reviews |
-| | `10 Files` | images, audio and documents |
+| | `10 Files` | images, videos, audio and documents |
 | | `11 Databases` | the tables: `Objects.base` (every object), and data your notes cannot hold |
 
 **My Life** is the map of your life. Everything you write connects to something on it, so you can find it again.
