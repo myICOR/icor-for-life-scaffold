@@ -18,6 +18,7 @@ preinstalled and turned on again. The AI team's room is gone: agents live outsid
 
 ### Source available (2026-11-30)
 
+- **Canvases, Connect, Focus, Interface, Outliner, PDF Annotation, Scratchpad, SQLite Viewer and Terminal 1.0.0.** Published fresh like Planner: each listed repository now holds one public release under PolyForm Shield, the same plugin as before with only the version changed, and development continues in a private repository.
 - **ICOR Planner 1.0.0.** The first plugin published fresh: one public release under PolyForm Shield, the same plugin as 0.25.5. Its development continues in a private repository.
 - **A new licence.** From 3.0.0 this folder and every ICOR for Life plugin are under the PolyForm Shield License 1.0.0, held by Paperless Movement, S.L.: use it for anything, change it for your own use, but don't build a competing product or service on it. Versions published before stay under the licence they came with (MIT, and for the earliest plugin releases the ICOR for Life Source-Available License). Changes contributed from outside keep their MIT notice in `NOTICE-mit.md` in each plugin that took such changes. `LICENSE.md` has the full terms and the plain-words summary. The plugins: AI Chat 0.32.0, Canvases 0.4.4, Connect 0.19.1, Focus 0.9.1, Ink 0.2.1, Interface 0.15.1, Journal 0.7.2, Objects 0.26.1, Outliner 0.2.3, PDF Annotation 0.4.1, Planner 0.25.4, Scratchpad 0.3.2, SQLite Viewer 0.7.1, Terminal 0.3.4.
 
