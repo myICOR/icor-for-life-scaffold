@@ -55,7 +55,7 @@ check("schema: no rooms key any more", "rooms" not in schema)
 stages = schema.get("stages", {})
 check("schema: four stages, Input Control Output Refine", list(stages) == ["input", "control", "output", "refine"], list(stages))
 want = {"input": ("#5271FC", NEW[:2]), "control": ("#52F49A", NEW[2:7] + NEW[10:]), "output": ("#FD63FF", NEW[7:9]),
-        "refine": ("#FFB547", ["09 AI"])}
+        "refine": ("#F8A73E", ["09 AI"])}
 for st, (colour, folders) in want.items():
     check(f"stage {st}: colour {colour}", stages.get(st, {}).get("color") == colour, stages.get(st))
     check(f"stage {st}: its folders", stages.get(st, {}).get("folders") == folders, stages.get(st))
