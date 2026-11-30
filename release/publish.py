@@ -292,9 +292,20 @@ def release(pid, version, checkout, skip_tests):
     body = f"{m['name']} {version}, published from the private source repository with release/publish.py."
     run(["gh", "pr", "create", "-R", repo, "--base", "main", "--head", branch, "--title", f"{m['name']} {version}",
          "--body", body])
-    run(["gh", "pr", "merge", branch, "-R", repo, "--squash", "--delete-branch",
-         "--subject", f"{m['name']} {version}", "--body", "Signed-off-by: Tom Solid <123960606+TomSolid@users.noreply.github.com>"])
+    merge(repo, branch, f"{m['name']} {version}")
     finish(repo, version, m, wt, notes)
+
+
+def merge(repo, branch, subject):
+    """Squash-merge the release pull request. GitHub needs a moment to work out mergeability, so try a few times."""
+    for attempt in range(6):
+        r = subprocess.run(["gh", "pr", "merge", branch, "-R", repo, "--squash", "--delete-branch", "--subject", subject,
+                            "--body", "Signed-off-by: Tom Solid <123960606+TomSolid@users.noreply.github.com>"],
+                           capture_output=True, text=True)
+        if r.returncode == 0:
+            return
+        time.sleep(5 * (attempt + 1))
+    die(f"could not merge the release pull request {branch} on {repo}: {r.stderr[-500:]}")
 
 
 def init(pid, version, checkout, skip_tests, intro_file):
