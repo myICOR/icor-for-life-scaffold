@@ -2,13 +2,13 @@
   "$comment": "What the ICOR for Life download bundles. release/build-zip.py copies exactly these files and refuses any whose sha256 differs. A local source is a build on the maintainer's computer (local testing); a release uses GitHub releases only.",
   "theme": {
     "name": "ICOR for Life - INKLINE",
-    "version": "2.2.0",
+    "version": "2.2.1",
     "source": {
       "local": "/Users/tom/projects/icor-for-life-vault-build/plugins-staging/icor-for-life-inkline"
     },
     "files": {
-      "theme.css": "7ddb7e0a18d773373472ea5d4dc83668386469d54234ff2b2cfa8fda25f38459",
-      "manifest.json": "4ff821fa55fa5c1d48e5c026c27946cb306f8069c1c0ff58d02419caeb08858d"
+      "theme.css": "d98826fd208741a2952737632d11f9d392691d22a7f718576ccf84cee7a96d38",
+      "manifest.json": "75b7e2ece0892e75749a7dd1cd7c7ae541a8230fcf3c03e114232ac10de256f9"
     }
   },
   "plugins": [
@@ -98,14 +98,14 @@
     },
     {
       "id": "icor-for-life-objects",
-      "version": "0.26.1",
+      "version": "0.26.2",
       "source": {
         "local": "/Users/tom/projects/icor-for-life-vault-build/plugins-staging/icor-for-life-objects"
       },
       "files": {
         "main.js": "e5daa69794f8759ff13f35be73913ad743b5613e21f698f3d004a8c0badeb2f2",
-        "manifest.json": "9f4ff4725f71085fe07a7970178091bedb994559049996b8f99dd49aad7521cb",
-        "styles.css": "e4b4d920273ae7baf827049d4d8d6be222fc01c90b665a95b0f482bf7101d7dc"
+        "manifest.json": "974f18a1b8e6f6da960dce74a4dbfff7fe1bdb8b4506bbfe7329b0d071235d7a",
+        "styles.css": "a5b21bd021b8e35459b0c0e07e0ae45c0fc54c3a1aa89fa360df4b4fccfc51f0"
       }
     },
     {
@@ -134,13 +134,13 @@
     },
     {
       "id": "icor-for-life-planner",
-      "version": "0.25.4",
+      "version": "0.25.5",
       "source": {
         "local": "/Users/tom/projects/icor-for-life-vault-build/plugins-staging/icor-for-life-planner"
       },
       "files": {
-        "main.js": "e7fc1e7c00f94b54427b43cca6a65fdef26545cfdf7c08a85b248b81b3196d52",
-        "manifest.json": "56d57ba9582417b47ef3252a9a96770b8d91f2aa624757678b560c47ad671f14",
+        "main.js": "88679360985d2c9cfe09af2e4dca2a5840464da14170700a51082e643341b04d",
+        "manifest.json": "59fb7825540603f875ad88a5c5ffc1ac83b9bf77d83062f1d5d24f7e131bd724",
         "styles.css": "3ec7eaaefeaf1cabf2cb4f14b1be3646a7109a9de0dc9b2188e6c46346fd4399"
       }
     },
