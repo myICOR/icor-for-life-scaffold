@@ -47,6 +47,7 @@ DROP = [".github", "test", "tests"]
 INTRO = ("This repository holds each release of {name} as published: the source as it ships, one snapshot per "
          "release. The plugin is developed in a private repository, so a pull request here is read as a suggestion "
          "and, if taken, carried over by us with credit. Bugs and ideas are welcome as issues.")
+UNPUBLISHED = {"icor-for-life-ink"}       # in the lock, not published yet: audit says so instead of failing
 NAME_FORBIDDEN = re.compile(r"obsidian|obsi-|-sidian|\bplugin\b", re.I)
 
 
@@ -376,6 +377,9 @@ def main():
         ids = [p["id"] for p in lock["plugins"]] if args.plugin == "all" else [plugin_id(args.plugin)]
         bad = 0
         for pid in ids:
+            if args.plugin == "all" and pid in UNPUBLISHED:
+                print(f"-- {pid}: not published yet (UNPUBLISHED in publish.py)")
+                continue
             problems, notes = audit(pid)
             print(("FAIL " if problems else "OK ") + pid)
             for x in problems:
