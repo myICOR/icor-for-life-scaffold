@@ -7,7 +7,7 @@ description: Run the ICOR weekly review in the person's ICOR for Life folder - l
 Fifteen minutes. Six looks back, one forward, and one page to keep it. Ask, do not decide for them.
 
 1. **Leftovers**: new sources in `06 Sources` that link to nothing yet (skill **process-outer-world**). Ask whether anything from the week's scratchpad days is worth carrying on (skill **process-scratchpad**); leaving it is fine.
-2. **The Workbench**: each folder in `08 Workbench/` (not `Done/`). Read its `brief.md`: is it done, waiting, or still going? For finished work, file what lasts as objects (skill **new-object**: a note, a project update, a source) and move the folder to `08 Workbench/Done/`. Update the "Next" line of the rest.
+2. **The Workbench**: each folder in `08 Workbench/` (not `Done/`). Read its `brief.md`: is it done, waiting, or still going? For finished work, file what lasts as objects (skill **new-object**: a note, a project update, a source) and move the folder, its hidden `.work/` with it, to `08 Workbench/Done/`. Update the "Next" line of the rest.
 3. **What your AI did**: the week's files in `09 AI/Log/`, as a few lines: what got done, what was left half way. Anything the person wants done differently goes into `09 AI/Memory.md`.
 4. **Quality**: skill **check-quality** over the week's notes.
 5. **Reading queue**: sources in `06 Sources` with `consumed: false`. One line each: read it this week, mark it consumed, or let it wait.

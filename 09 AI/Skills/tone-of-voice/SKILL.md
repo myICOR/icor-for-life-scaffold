@@ -29,7 +29,7 @@ Count, in each register:
 - **Punctuation**: dashes, "!", "?", "...", parentheses, emoji, capitals or bold for emphasis.
 - **How they give an opinion, explain and tell a story**: two or three short verbatim quotes for each, with their source (`[[note]]` and date).
 
-A small script over the files is fine for the counting; put it in the Workbench, not in `_System/Tools/`.
+A small script over the files is fine for the counting; put it in the work folder's hidden `.work/` in the Workbench, not in `_System/Tools/`.
 
 When the person writes in a language that is not their first, sort what you find into three lists: **keep** (rhythm and turns that are their voice, even if unusual), **clean** (word-for-word translations, word order, false friends that an editor would fix) and **always fix** (typos).
 
@@ -43,7 +43,7 @@ When the person writes in a language that is not their first, sort what you find
 - **Never put in their mouth**: phrases with zero hits that people or older notes attribute to them, AI cadence (the signs in step 1), numbers or facts they never said.
 - **Where the evidence is thin**: registers or topics with too little text, and what would fill the gap.
 
-Quotes stay verbatim, with their source. One paragraph per line, no `# Title`. Keep the counting, the samples and any script in `08 Workbench/<YYYY-MM-DD> <Name>'s Voice/`.
+Quotes stay verbatim, with their source. One paragraph per line, no `# Title`. Keep the counting, the samples and any script in `08 Workbench/<YYYY-MM-DD> <Name>'s Voice/.work/`; what the person reads stays beside `brief.md`.
 
 ## 4. Draft the Tone of voice section, for them to paste
 

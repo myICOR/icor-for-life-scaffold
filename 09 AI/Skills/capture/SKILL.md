@@ -26,7 +26,7 @@ Find the existing note before you link: `python3 _System/Tools/find-entity.py "<
 | a file to keep | file in `10 Files/Documents/`, a `document` note | skill **new-object**, type `document` |
 | a new goal, project, topic, habit, Key Element, person, company | `02 My Life/` or `05 Contacts/` | skill **new-object** |
 | someone else's work (a book, an article, a video, a podcast, a post) | a `source` in `06 Sources/` | `python3 _System/Tools/new-entity.py source "<Title>" --set source_type=<book|article|video|podcast|post|paper|other> --set source_url=<url> --link "[[<Project/Key Element/Topic>]]"` |
-| work not done yet: a draft in several files, a sketch, research for a decision | a dated folder in `08 Workbench/` | make `08 Workbench/<YYYY-MM-DD> <name>/brief.md` (what it is, the My Life item it serves as a link, the next step); anything else goes in beside it |
+| work not done yet: a draft in several files, a sketch, research for a decision | a dated folder in `08 Workbench/` | make `08 Workbench/<YYYY-MM-DD> <name>/brief.md` (what it is, the My Life item it serves as a link, the next step); what the person reads goes in beside it, and heavy or generated files (frames, renders, audio or video work files, captures, caches, dependencies) in its hidden `.work/` folder |
 | you are not sure, or the person is busy | today's scratchpad, `00 Daily Notes/YYYY/MM/YYYY-MM-DD.md` | append one line; it can be carried on later, or stay |
 
 Date or subject? Date: Journal. Subject: Notes.
