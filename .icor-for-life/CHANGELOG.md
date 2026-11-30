@@ -11,6 +11,7 @@ preinstalled and turned on again. The AI team's room is gone: agents live outsid
 
 ### Badges that lead somewhere (2026-11-29)
 
+- **A long journal scrolls without upsetting the window.** The Journal draws only the cards near the screen, so scrolling a thousand entries no longer runs the graphics memory out and turns the left sidebar black. ICOR Journal 0.6.1.
 - **The hand on everything you can click.** Ribbon icons, tabs, menu items, file rows and buttons show the pointing hand on hover, not the arrow. INKLINE 1.14.7.
 - **Task pages read like objects.** A Planner task note shows the task's title (not the file name with `(todoist-…)`) and a row of badges: *Todoist task ↗* opens the task in Todoist, *Due* and *Planned* open the Planner on that day, then priority, the week pin, the note it is for and the task it is part of. ICOR Objects 0.12.0.
 - **Journal badges click through.** On a journal entry, the type opens the Journal and the date shows that day's entries there. ICOR Objects 0.12.0 and ICOR Journal 0.6.0.
