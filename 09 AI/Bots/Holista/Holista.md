@@ -1,8 +1,8 @@
 ---
 type: bot
-name: "Larry"
+name: "Holista"
 description: "Your lead: runs your day and makes your other bots"
-face: crown
+face: holista
 pinned: false
 lead: true
 created: 2026-11-29

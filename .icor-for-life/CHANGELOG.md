@@ -11,6 +11,7 @@ preinstalled and turned on again. The AI team's room is gone: agents live outsid
 
 ### The phone stays calm (2026-11-30)
 
+- **Holista leads.** The lead bot every vault starts with is Holista, myICOR's guide, in `09 AI/Bots/Holista/` with her own face; it was Larry. Rename her, re-face her or rewrite her role as you like.
 - **No dialogs from Sync.** ICOR Objects only guards a note's type when you edit it yourself in the open note. Notes arriving through Obsidian Sync, a phone building its index, or an AI writing a file no longer open a Change type dialog (a phone stacked one per synced note), and nothing is written back into them. The Workbench, `09 AI` and the Planner's tasks are never checked. ICOR Objects 0.26.0.
 - **Heavy work stays off the phone.** `AGENTS.md` and the Workbench README now say: frames, renders, audio and video work files, raw captures, caches and dependencies go in a hidden `.work/` folder inside the work folder, which Obsidian does not index and Sync does not copy. The README also shows how to leave the whole Workbench out of Sync on a phone.
 
