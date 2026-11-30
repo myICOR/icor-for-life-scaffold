@@ -924,6 +924,7 @@
         "description",
         "face",
         "eyes",
+        "color",
         "avatar",
         "section",
         "pinned",
