@@ -26,6 +26,7 @@ preinstalled and turned on again. The AI team's room is gone: agents live outsid
 
 ### Source available (2026-11-30)
 
+- **ICOR Ink 1.1.1.** On the iPad the colour picker opens, and pen, pencil and ink look clearly different.
 - **ICOR Ink 1.1.0.** To text: your own AI reads the page through ICOR AI Chat and Ink shows it as typed text. Pen, pencil and ink with a colour picker, and shapes that snap when you hold the pen still.
 - **ICOR Ink 1.0.0.** Handwritten notes are public too: a notebook or an infinite canvas, with a pen that feels pressure, made for the iPad and the Apple Pencil first.
 - **Every plugin 1.0.1.** Each README now has a section on the ICOR for Life suite: what each plugin does, where to get it, and that they work best together. Descriptions start with what you do with them, and an older Obsidian is only offered versions that can still be downloaded. Releases now go out with `release/publish.py`.

@@ -72,16 +72,16 @@
     },
     {
       "id": "icor-for-life-ink",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "source": {
         "local": "/Users/tom/projects/icor-for-life-vault-build/plugins-staging/icor-for-life-ink",
         "github": "myICOR/icor-for-life-ink",
-        "tag": "1.1.0"
+        "tag": "1.1.1"
       },
       "files": {
-        "main.js": "7f3940d6095e768348296d73cf057c192e1def92defb66f3ef6d85fc2c6431d6",
-        "manifest.json": "785921bcd51896fd9a339086da4c0c7419a8f9feb61d60faf7cf3bfbf6e11117",
-        "styles.css": "5e5ef41f906ad6aa5ce0b76e86004bef713e3384394379aa25d8c88b74fbad5e"
+        "main.js": "5f8324af28a331001aa183f33d552a66cae45732290198ab60cca03f9285d3e8",
+        "manifest.json": "1c63ceb706426b27bb492d1d4d60970d46e6c892b8189a1492db45f7708d67b2",
+        "styles.css": "b712d9a285dca84c6cdd4ed9aded659c4dacbac16f8d42c430e253d0c7a13a45"
       }
     },
     {
