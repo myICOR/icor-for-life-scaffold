@@ -971,6 +971,31 @@
         }
       },
       "path": "YYYY/MM/YYYY-MM-DD <name>.md"
+    },
+    "bot-journal": {
+      "label": "Bot journal",
+      "description": "One bot's journal for one day: the insights it wrote down from its own area of work after a conversation went quiet, each linked to the conversation it came from. Written by ICOR AI Chat; the person's own journal is never written by a bot.",
+      "folder": "09 AI/Bots",
+      "template": null,
+      "icon": "notebook-pen",
+      "owner": "ai",
+      "required": [
+        "date",
+        "bot"
+      ],
+      "fields": [
+        "created",
+        "date",
+        "bot"
+      ],
+      "values": {},
+      "links": {
+        "bot": {
+          "to": "bot",
+          "many": false
+        }
+      },
+      "path": "<Name>/Journal/YYYY-MM-DD <Name> journal.md"
     }
   }
 }
