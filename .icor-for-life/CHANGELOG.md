@@ -9,6 +9,10 @@ where it went.
 preinstalled and turned on again. The AI team's room is gone: agents live outside the folder and learn it from
 `AGENTS.md`, the skills and the schema.
 
+### Source available (2026-11-30)
+
+- **A new licence.** From 3.0.0 this folder and every ICOR for Life plugin are under the PolyForm Shield License 1.0.0, held by Paperless Movement, S.L.: use it for anything, change it for your own use, but don't build a competing product or service on it. Versions published before stay under the licence they came with (MIT, and for the earliest plugin releases the ICOR for Life Source-Available License). Changes contributed from outside keep their MIT notice in `NOTICE-mit.md` (AI Chat, Connect, Planner, SQLite Viewer, Terminal). `LICENSE.md` has the full terms and the plain-words summary. The plugins: AI Chat 0.32.0, Canvases 0.4.4, Connect 0.19.1, Focus 0.9.1, Ink 0.2.1, Interface 0.15.1, Journal 0.7.2, Objects 0.26.1, Outliner 0.2.3, PDF Annotation 0.4.1, Planner 0.25.4, Scratchpad 0.3.2, SQLite Viewer 0.7.1, Terminal 0.3.4.
+
 ### The phone stays calm (2026-11-30)
 
 - **Holista leads.** The lead bot every vault starts with is Holista, myICOR's guide, in `09 AI/Bots/Holista/` with her own face; it was Larry. Rename her, re-face her or rewrite her role as you like.

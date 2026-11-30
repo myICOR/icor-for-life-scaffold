@@ -14,13 +14,13 @@
   "plugins": [
     {
       "id": "icor-for-life-canvases",
-      "version": "0.4.3",
+      "version": "0.4.4",
       "source": {
         "local": "/Users/tom/projects/icor-for-life-vault-build/plugins-staging/icor-for-life-canvases"
       },
       "files": {
         "main.js": "6fc7da4003da931afe100b0d54933660400b15b4cae63544fa7854ed6cd64958",
-        "manifest.json": "0b01c46bacaf4c4cd73f5393255993ac1626631ebb225eb14cbfc146563a6c52",
+        "manifest.json": "87c998c20a77d9b7a806e91569ec5d9c069204e62bac61740b92bfd12241f284",
         "styles.css": "1dd1ab14e5556ab20e1e2036748b4adf44674b1c46828f444bfb532ea7159afd"
       }
     },
@@ -38,133 +38,133 @@
     },
     {
       "id": "icor-for-life-connect",
-      "version": "0.19.0",
+      "version": "0.19.1",
       "source": {
         "local": "/Users/tom/projects/icor-for-life-vault-build/plugins-staging/icor-for-life-connect"
       },
       "files": {
         "main.js": "075e76a7b5fa545fb05ae86c2f9e43daa7e7db666b923d623ca031bf57eb421f",
-        "manifest.json": "d8b66996c766c2e73d694a73496ee80bbf343171be5e7aa34ec8b31fa551aca5",
+        "manifest.json": "14f88886e4dc7a54d6e0978f6c830bdd4c7a5818ab0339d792bc91e85bfc0535",
         "styles.css": "cd0f72021829881761392f7ef7e35ca3b1586d54200dbea94926839dae22e13d"
       }
     },
     {
       "id": "icor-for-life-focus",
-      "version": "0.9.0",
+      "version": "0.9.1",
       "source": {
         "local": "/Users/tom/projects/icor-for-life-vault-build/plugins-staging/icor-for-life-focus"
       },
       "files": {
         "main.js": "27ce54ab1112dfd61b189976252f267a88edd467606f93a9dc99ca591a7c54e3",
-        "manifest.json": "532a154d95a94e7633741e0f826b61f8571b7fbf9ee49fd7b5db1bcdeda85eac",
+        "manifest.json": "7f58f5aa2d5e96d0bb66881574c9b0a50f76d9fc25c33d84ab57cbc8150ab411",
         "styles.css": "e92d0ca3466a855b4c374c98e1b71e3431477e92c2ee48ee34bd4fc32ec76363"
       }
     },
     {
       "id": "icor-for-life-ink",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "source": {
         "local": "/Users/tom/projects/icor-for-life-vault-build/plugins-staging/icor-for-life-ink"
       },
       "files": {
         "main.js": "67c4ee9d06381a080b43fd0d14087719cda93609795dfde5847e482baec1a43e",
-        "manifest.json": "38fcc740f3e9ccb2e0aebaf719a3cad7b06170e855e5f519e0d1c713eb4df8fc",
+        "manifest.json": "a9c63cb72f90695761b0adcc5c45443edb223e2a6afc71343a724df072ba495b",
         "styles.css": "f87710f3901923fbe2340350bab74167310c6f3980afc31417f400309a782246"
       }
     },
     {
       "id": "icor-for-life-interface",
-      "version": "0.15.0",
+      "version": "0.15.1",
       "source": {
         "local": "/Users/tom/projects/icor-for-life-vault-build/plugins-staging/icor-for-life-interface"
       },
       "files": {
         "main.js": "db0991c9d2554c55c417b332b381673f3c6b42234ad2ae19215ff1dd1b59da04",
-        "manifest.json": "4f0a00ce7461ef9809a877b094981f358b9d355f7147478dc33e53732d357871",
+        "manifest.json": "26ed81ad071d0c46b937a30937293c0b93b3794bd4aacc9e35d52c3d15516bc2",
         "styles.css": "c37e237e6cc22f76880a84527086e6ad21976e5f88e840868d9e329a5b245785"
       }
     },
     {
       "id": "icor-for-life-journal",
-      "version": "0.7.1",
+      "version": "0.7.2",
       "source": {
         "local": "/Users/tom/projects/icor-for-life-vault-build/plugins-staging/icor-for-life-journal"
       },
       "files": {
         "main.js": "66c138e331a203812789baa8f57363fdc56cf918c547c62cdf5abb3d2ca20cab",
-        "manifest.json": "1517860d146887766f39fb810d92c21a2b814a5d7ae3ce328bc6b3f6e1078923",
+        "manifest.json": "4d8e2fc652603be89c36fc5b2b1bad3e0884568d35aeb08e42c7dd74b0fe1970",
         "styles.css": "7a6e5151c0a785914f68c586eab53d5a4e0daf6f02e637a4ecf985df4825e3d3"
       }
     },
     {
       "id": "icor-for-life-objects",
-      "version": "0.26.0",
+      "version": "0.26.1",
       "source": {
         "local": "/Users/tom/projects/icor-for-life-vault-build/plugins-staging/icor-for-life-objects"
       },
       "files": {
         "main.js": "e5daa69794f8759ff13f35be73913ad743b5613e21f698f3d004a8c0badeb2f2",
-        "manifest.json": "2c93692548d0b706906c17f8b86138e1923331a3af291e20057a460335fc1e4d",
+        "manifest.json": "9f4ff4725f71085fe07a7970178091bedb994559049996b8f99dd49aad7521cb",
         "styles.css": "e4b4d920273ae7baf827049d4d8d6be222fc01c90b665a95b0f482bf7101d7dc"
       }
     },
     {
       "id": "icor-for-life-outliner",
-      "version": "0.2.2",
+      "version": "0.2.3",
       "source": {
         "local": "/Users/tom/projects/icor-for-life-vault-build/plugins-staging/icor-for-life-outliner"
       },
       "files": {
         "main.js": "5f9e79b7a343ff795ad5025dd63b5a6e7788bf7e3c186395718e84affcd4791e",
-        "manifest.json": "dd3021cafe620d189a51d018bfd6fbcc9d1e7ab9240031a9006f4852c00f0dfa",
+        "manifest.json": "9c80164a8c09012eb6b458c5fcc756db191262f3a31b2c5b61240b85b8596ed4",
         "styles.css": "87240ff7ddba80af9e643b8912e2274454bc3e5d974262573a0c533018c792a6"
       }
     },
     {
       "id": "icor-for-life-pdf-annotation",
-      "version": "0.4.0",
+      "version": "0.4.1",
       "source": {
         "local": "/Users/tom/projects/icor-for-life-vault-build/plugins-staging/icor-for-life-pdf-annotation"
       },
       "files": {
         "main.js": "1e6b00ee06c3d2f51ad9fce05fc3870350625dac9f2a25862594ff41b5b7f127",
-        "manifest.json": "f8d13d9d197413dbcfecca113c058ac6ce21d7116e2ddba7b587ad428b80d96c",
+        "manifest.json": "b2d261ec662b4548e69d153b4fbad24300f922386fc54182defad9da86513875",
         "styles.css": "7cb2ad3a3d7c630657c439c0a525f53178f0405bc14d15070ad9391c5b182fd2"
       }
     },
     {
       "id": "icor-for-life-planner",
-      "version": "0.25.3",
+      "version": "0.25.4",
       "source": {
         "local": "/Users/tom/projects/icor-for-life-vault-build/plugins-staging/icor-for-life-planner"
       },
       "files": {
         "main.js": "e7fc1e7c00f94b54427b43cca6a65fdef26545cfdf7c08a85b248b81b3196d52",
-        "manifest.json": "111d7632b1b205de445476853f3881734f8a42a25feae0dc772cfc270e0fa7c8",
+        "manifest.json": "56d57ba9582417b47ef3252a9a96770b8d91f2aa624757678b560c47ad671f14",
         "styles.css": "3ec7eaaefeaf1cabf2cb4f14b1be3646a7109a9de0dc9b2188e6c46346fd4399"
       }
     },
     {
       "id": "icor-for-life-scratchpad",
-      "version": "0.3.1",
+      "version": "0.3.2",
       "source": {
         "local": "/Users/tom/projects/icor-for-life-vault-build/plugins-staging/icor-for-life-scratchpad"
       },
       "files": {
         "main.js": "823109038f19aa3e79a9c53e7d1a06581fad7b5a7e96c1a041dbc39898912933",
-        "manifest.json": "67f490b322ed96949503e6df185af6767244640ad8b1a064b4f7e08adbe5c63f",
+        "manifest.json": "db72c45ead74196132446140866b332f39eed09788fbbf4a5837df2a1b87e373",
         "styles.css": "b03b9f23debc40d6a37615b271118e5108dd537674bd361417f6cafc74fc0bc0"
       }
     },
     {
       "id": "icor-for-life-sqlite-viewer",
-      "version": "0.7.0",
+      "version": "0.7.1",
       "source": {
         "local": "/Users/tom/projects/icor-for-life-vault-build/plugins-staging/icor-for-life-sqlite-viewer"
       },
       "files": {
         "main.js": "184d3ddf55bcc5a54d1bddb08d13fc2a9ba6b704cfafe17786cb342d42b222c8",
-        "manifest.json": "415ec77edc09718f1372188b9d34eeffcd34651a9cc7c7f851e15f880485f2c0",
+        "manifest.json": "971579aab72536fec6087c0d6af399f378e74c3ebc490f5a987116ba5616e37f",
         "styles.css": "05c8528db2e07f820e03f77bfc2883c5a66e18e19418c1fa07ce4dffc9e4808f",
         "sql-wasm.js": "694ca5b36aa3e6e71f417819d7df390b65343665fcfa5c69015ca33d93d291b3",
         "sql-wasm.wasm": "0734155c83e493983d1f2ff5b09a4fab6e35a32e9449c7e4e545756439f62d73"
@@ -172,13 +172,13 @@
     },
     {
       "id": "icor-for-life-terminal",
-      "version": "0.3.3",
+      "version": "0.3.4",
       "source": {
         "local": "/Users/tom/projects/icor-for-life-vault-build/plugins-staging/icor-for-life-terminal"
       },
       "files": {
         "main.js": "90f9f02e7eb41d2f73f79a3a746919b6a6673431bbe773ece397baf2938cb228",
-        "manifest.json": "703bf7b585c5839a1a7f45c6c11f1e33e51e3f1eaf2d1f5f27f4a216c26c2121",
+        "manifest.json": "8b8033433f6d561bdf3af4cdbf071afe86b1a16fd28eb4253f8d67aa75ee289d",
         "styles.css": "3952b11d6e34e8b4c66f99361bf1b2f557b8fc2d79672172b4e635f855d59a11"
       }
     }

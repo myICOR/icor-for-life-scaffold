@@ -76,4 +76,4 @@ Keeping your health or your finances here? The two databases stay on this comput
 
 [The ICOR Journey](https://app.myicor.com/journey) on myICOR: the courses this folder puts into practice.
 
-ICOR for Life is an experiment from Tom's Tool Lab: it may change from one release to the next. MIT licence, see `LICENSE.md`.
+ICOR for Life is an experiment from Tom's Tool Lab: it may change from one release to the next. Source available under the PolyForm Shield License 1.0.0 from 3.0.0 (earlier versions stay MIT), see `LICENSE.md`.

@@ -4,7 +4,7 @@ This repository does not take pull requests. Bugs and ideas go to the ICOR for L
 
 ## License
 
-Since 2.2.0 (myPKA 7.0.0) this folder is MIT, as `LICENSE.md` says; the INKLINE theme keeps CC BY-NC-ND 4.0 and the libraries some plugins bundle keep their own licences. You may use, change and share it on those terms.
+From 3.0.0 this folder and its plugins are under the PolyForm Shield License 1.0.0 (the INKLINE theme keeps CC BY-NC-ND 4.0), as `LICENSE.md` says (2.2.0 to 2.3.x were MIT, and stay so); the libraries some plugins bundle keep their own licences. You may use and change it on those terms; you may not build a competing product or service on it.
 
 ## Security problems
 
