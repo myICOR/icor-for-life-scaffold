@@ -74,14 +74,14 @@
     },
     {
       "id": "icor-for-life-journal",
-      "version": "0.7.0",
+      "version": "0.7.1",
       "source": {
         "local": "/Users/tom/projects/icor-for-life-vault-build/plugins-staging/icor-for-life-journal"
       },
       "files": {
         "main.js": "66c138e331a203812789baa8f57363fdc56cf918c547c62cdf5abb3d2ca20cab",
-        "manifest.json": "f1ea550f249410ff8828f67a5da93c086900596af7f0248f4194f447076889f6",
-        "styles.css": "0c12cdff2bfe0fdfbd6920376ac4f149b1dfebdb9bc7e705fdb4692776f89d84"
+        "manifest.json": "1517860d146887766f39fb810d92c21a2b814a5d7ae3ce328bc6b3f6e1078923",
+        "styles.css": "7a6e5151c0a785914f68c586eab53d5a4e0daf6f02e637a4ecf985df4825e3d3"
       }
     },
     {
