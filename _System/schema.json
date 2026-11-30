@@ -1053,6 +1053,42 @@
         }
       },
       "path": "<Name>/Journal/YYYY-MM-DD <Name> journal.md"
+    },
+    "ai-routine": {
+      "label": "AI routine",
+      "description": "A job your AI does again and again, scheduled in ICOR AI Chat: which bot does it, when, and whether it is on. The steps are the body of the note, in plain words. A routine note without these properties only describes the job and never runs on its own. Not the Planner's routine (planner-routine), which is a block of steps for your day.",
+      "folder": "09 AI/Routines",
+      "template": null,
+      "icon": "calendar-clock",
+      "owner": "ai",
+      "required": [
+        "bot",
+        "schedule",
+        "enabled"
+      ],
+      "fields": [
+        "created",
+        "bot",
+        "schedule",
+        "enabled",
+        "permission"
+      ],
+      "values": {
+        "enabled": [
+          "true",
+          "false"
+        ],
+        "permission": [
+          "ask",
+          "accept-edits"
+        ]
+      },
+      "links": {
+        "bot": {
+          "to": "bot",
+          "many": false
+        }
+      }
     }
   }
 }
