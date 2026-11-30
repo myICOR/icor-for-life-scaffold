@@ -98,11 +98,26 @@ def pin(args):
     was = entry["version"]
     entry["version"] = manifest["version"]
     entry["source"] = {"local": str(target)}
+    repo = public_repo(entry)
+    if released(repo, entry["version"]):
+        entry["source"].update({"github": repo, "tag": entry["version"]})   # what build-zip.py takes for a release
     entry["files"] = {f: sha(target / f) for f in names}
     save_lock(args.lock, lock)
     name = entry.get("id", entry.get("name"))
     print(f"OK pinned {name} {was} -> {entry['version']} ({', '.join(names)}); commit and push the lock, then rollout")
     return 0
+
+
+def public_repo(entry):
+    """The public GitHub repository a plugin or the theme is released from."""
+    return f"myICOR/{entry['id']}" if "id" in entry else f"myICOR/{THEME_FOLDER}"
+
+
+def released(repo, version):
+    """Is there a published (not draft) GitHub release `version` on `repo`?"""
+    r = subprocess.run(["gh", "release", "view", version, "-R", repo, "--json", "isDraft", "-q", ".isDraft"],
+                       capture_output=True, text=True)
+    return r.returncode == 0 and r.stdout.strip() == "false"
 
 
 # -------------------------------------------------------------- compare --

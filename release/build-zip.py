@@ -38,7 +38,7 @@ def git(*args):
 def fetch(entry, kind, local_ok, cache):
     """The files of one plugin or the theme, checked against the lock."""
     src, out = entry["source"], {}
-    if "local" in src:
+    if "local" in src and (local_ok or "github" not in src):
         if not local_ok:
             raise SystemExit(f"BLOCKED {entry.get('id', entry.get('name'))} comes from a local build; a release takes GitHub releases only (or pass --local)")
         d = Path(src["local"])

@@ -257,8 +257,9 @@ def snapshot(wt, version, name, published, public_dir, intro=None):
 
 def publish_assets(wt):
     files = [str(wt / a) for a in ASSETS if (wt / a).is_file()]
-    tracked = run(["git", "ls-files", "*.wasm"], cwd=wt).split()
-    files += [str(wt / f) for f in tracked if "/" not in f]
+    # extra runtime files at the root that the plugin loads beside main.js (SQLite Viewer's sql-wasm.js and .wasm)
+    tracked = run(["git", "ls-files", "*.wasm", "*.js"], cwd=wt).split()
+    files += [str(wt / f) for f in tracked if "/" not in f and f != "main.js"]
     return files
 
 
