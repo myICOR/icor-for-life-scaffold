@@ -15,6 +15,7 @@ preinstalled and turned on again. The AI team's room is gone: agents live outsid
 - **A new type, `video`.** A video you keep gets a note in `04 Notes/Videos/` that points at its file with `source_file` and links to who and what it is about, like a `document` for a PDF. `Videos.base` lists them, and `Objects.base` has a Videos view. A video someone else published is still a `source`.
 - **`files` in `_System/schema.json`** says which extension goes in which folder of `10 Files`. AGENTS.md, the capture skill, the guard and ICOR Objects all follow it.
 - **The guard refuses a misfiled file.** An AI that writes a video into `10 Files/Images/`, or a PDF into `Audio/`, is told where it belongs. `check-quality.py` counts video notes whose file is missing.
+- **ICOR Objects 1.0.2** moves a video that lands in the top folder to `10 Files/Videos`, and a new video or document that Obsidian drops among the images to its own folder; files already there stay.
 
 ### Artifacts: pages your AI builds for you (2026-11-30)
 
