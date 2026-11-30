@@ -8,4 +8,6 @@ Every work folder starts with `brief.md`:
 - **For** the My Life item it serves, as a link: `[[Spain Holidays]]`.
 - **Next** the next step, for you or for your AI. Write it before you stop, and your AI can carry on while you are away.
 
+Heavy and generated files (frames, renders, audio and video work files, raw captures, caches, `node_modules`, build output) go in a hidden folder inside the work folder, `.work/`. Obsidian does not show a folder whose name starts with a dot, and Obsidian Sync does not copy it, so your phone only gets the brief and what you read. On a phone you can also leave the whole Workbench out: Settings, Sync, Excluded folders, `08 Workbench`.
+
 When the work is done, what lasts leaves as objects (a note, a journal entry, a project update, a source) and the folder moves to `Done/`. Nothing is deleted. Tasks stay in `07 Planner`.
