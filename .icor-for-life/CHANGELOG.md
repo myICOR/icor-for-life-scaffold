@@ -11,6 +11,7 @@ preinstalled and turned on again. The AI team's room is gone: agents live outsid
 
 ### INKLINER: one orange thing (2026-11-30)
 
+- **The Connections pane is an inspector.** The note's head, its actions, then each section under a hairline with a quiet head and its count, in compact rows: no cards inside the sidebar. Synced tasks show their own title, not the file name with its id. ICOR Objects 0.24.0.
 - **One set of components for every plugin.** INKLINE 2.1.0 ships the plugin kit: buttons with one orange action, keys, chips, a segmented control, fields, rows, cards, an action bar, empty states, skeletons and meters, drawn the INKLINER way. The plugins move onto it one by one, each losing its own copies.
 - **The Journal on the kit.** Its buttons, search, filters (a segmented control), On this day modes and empty state are the shared kit's; the prompt's Write is its one orange button; it is lit in Control's green, the stage of `03 Journal`; a 22 px title, 15 px card titles and 14 px cards with a lit edge. ICOR Journal 0.7.0.
 - **Interface without the marker.** The marker is no longer a folder colour (Teams, Gold and ICOR AI join the choices); the diagram viewer's label is a quiet chip and its controls one floating toolbar; keyboard rings are INKLINE's 1.5 px. ICOR Interface 0.15.0.
