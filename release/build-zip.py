@@ -35,10 +35,15 @@ def git(*args):
     return subprocess.run(["git", "-C", str(REPO), *args], capture_output=True, check=True).stdout
 
 
+def from_local(src, local_ok):
+    """A local build is used for --local, or when the entry has no GitHub release (then a release build stops)."""
+    return "local" in src and (local_ok or "github" not in src)
+
+
 def fetch(entry, kind, local_ok, cache):
     """The files of one plugin or the theme, checked against the lock."""
     src, out = entry["source"], {}
-    if "local" in src and (local_ok or "github" not in src):
+    if from_local(src, local_ok):
         if not local_ok:
             raise SystemExit(f"BLOCKED {entry.get('id', entry.get('name'))} comes from a local build; a release takes GitHub releases only (or pass --local)")
         d = Path(src["local"])
@@ -98,13 +103,13 @@ def main():
             d.mkdir(parents=True)
             for f, b in fetch(p, "plugin", a.local, cache).items():
                 (d / f).write_bytes(b)
-            print(f"    plugin {p['id']} {p['version']} ({'local' if 'local' in p['source'] else 'GitHub release'})")
+            print(f"    plugin {p['id']} {p['version']} ({'local' if from_local(p['source'], a.local) else 'GitHub release'})")
         th = lock["theme"]
         d = stage / ".obsidian/themes" / th["name"]
         d.mkdir(parents=True)
         for f, b in fetch(th, "theme", a.local, cache).items():
             (d / f).write_bytes(b)
-        print(f"    theme {th['name']} {th['version']} ({'local' if 'local' in th['source'] else 'GitHub release'})")
+        print(f"    theme {th['name']} {th['version']} ({'local' if from_local(th['source'], a.local) else 'GitHub release'})")
 
         # 6. the gates
         fail = []
