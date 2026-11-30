@@ -11,6 +11,7 @@ preinstalled and turned on again. The AI team's room is gone: agents live outsid
 
 ### INKLINER: one orange thing (2026-11-30)
 
+- **Near-black ink, lit a step at a time.** The dark room's ground is INKLINER's ink (#090a0c), with sidebars, cards and menus each a small step of light above it, instead of graphite greys. Graphite stays under Style Settings. INKLINE 2.2.0.
 - **A quiet Today and a compact month.** The daily note's Today is a ghost button with a chevron beside it, and its month is a small float: two-letter weekdays, only the weeks the month needs, today ringed, the open day lifted. ICOR Objects 0.25.0.
 - **The Connections pane is an inspector.** The note's head, its actions, then each section under a hairline with a quiet head and its count, in compact rows: no cards inside the sidebar. Synced tasks show their own title, not the file name with its id. ICOR Objects 0.24.0.
 - **One set of components for every plugin.** INKLINE 2.1.0 ships the plugin kit: buttons with one orange action, keys, chips, a segmented control, fields, rows, cards, an action bar, empty states, skeletons and meters, drawn the INKLINER way. The plugins move onto it one by one, each losing its own copies.

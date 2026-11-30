@@ -2,13 +2,13 @@
   "$comment": "What the ICOR for Life download bundles. release/build-zip.py copies exactly these files and refuses any whose sha256 differs. A local source is a build on the maintainer's computer (local testing); a release uses GitHub releases only.",
   "theme": {
     "name": "ICOR for Life - INKLINE",
-    "version": "2.1.2",
+    "version": "2.2.0",
     "source": {
       "local": "/Users/tom/projects/icor-for-life-vault-build/plugins-staging/icor-for-life-inkline"
     },
     "files": {
-      "theme.css": "10acec5e27df6e0518c562eae3057eea5bab6219b3a5b3d6b1e09ca11b022ae7",
-      "manifest.json": "7da42dd432ecae1de1c9864eb8622cb9df29279e04f9fd55fb36f79b99dfa697"
+      "theme.css": "7ddb7e0a18d773373472ea5d4dc83668386469d54234ff2b2cfa8fda25f38459",
+      "manifest.json": "4ff821fa55fa5c1d48e5c026c27946cb306f8069c1c0ff58d02419caeb08858d"
     }
   },
   "plugins": [
