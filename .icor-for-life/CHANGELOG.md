@@ -18,6 +18,7 @@ preinstalled and turned on again. The AI team's room is gone: agents live outsid
 
 ### Source available (2026-11-30)
 
+- **ICOR Journal and ICOR Objects 1.0.0.** Their first public releases: the same plugins as Journal 0.7.2 and Objects 0.26.2, now in public repositories (development stays private), ready to be listed in the Obsidian directory.
 - **ICOR AI Chat 1.0.0.** Published fresh like the others: the same plugin as 0.45.3 (the faces' fixed lamp, and no call outlives its chat), now one public release under PolyForm Shield, with development in a private repository.
 - **Canvases, Connect, Focus, Interface, Outliner, PDF Annotation, Scratchpad, SQLite Viewer and Terminal 1.0.0.** Published fresh like Planner: each listed repository now holds one public release under PolyForm Shield, the same plugin as before with only the version changed, and development continues in a private repository.
 - **ICOR Planner 1.0.0.** The first plugin published fresh: one public release under PolyForm Shield, the same plugin as 0.25.5. Its development continues in a private repository.
