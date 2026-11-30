@@ -8,17 +8,15 @@ A handwritten note is a note of type `handwriting` (`_System/schema.json`): new 
 
 1. **Find the notes.** The one they name or the one handed over; else list the unprocessed ones (`type: handwriting`, `processed` not true) and ask which. Never read further than they asked.
 2. **Look at the ink.** Read the PNG beside the SVG (`<ink file name>.png`). No PNG: ask them to press Process, Read with AI in ICOR Ink, or read the SVG as an image if your tools can.
-3. **Write under `## AI Expansion`**, in this order, and nothing above the heading:
+3. **Write under `## AI Expansion`**, in this order, and nothing above the heading. If it already has text, add below it with today's date; never replace what is there.
    - **Text**: the handwriting word for word, in its language and order, lines kept. A word you cannot read is `[?]`, a guess `[word?]`. Never smooth it into your own wording.
    - **Drawings**: each sketch, diagram, chart or picture in one or two plain lines: what it shows, what is connected to what, any labels in it.
    - **What it connects to**: the Key Element, Goal, Project, Topic, Habit or person it is about (skill **capture** decides), as suggestions with `[[wikilinks]]` only to notes that exist (`find-entity.py`).
-   If `## AI Expansion` already has text, add below it with today's date; never replace what is there.
-4. **Ask, then carry it on** (one question, their choice):
+4. **Ask, then carry it on** (one question, their choice), and fill the note's own `projects`, `key_elements`, `topics`, `people` with the links they agreed to:
    - **link as context**: the note or running Workbench project it serves (`08 Workbench/<date> <name>/brief.md`) gets `![[<handwritten note>]]` at its end, and the handwritten note's `processed_into` gets that note's link;
    - **turn it into objects**: a journal entry (skill **write-journal-entry**), a note, a task (tell them; it belongs in their task app), a new project or topic (skill **new-object**, ask first);
    - **archive**: `processed: true`, a one-line `processed_summary`, and the note moved to `04 Notes/Handwriting/` (in Obsidian, Process, Archive in ICOR Ink does exactly this);
    - or it stays in the inbox for later, and that is fine.
-   Fill the note's own `projects`, `key_elements`, `topics`, `people` with the links they agreed to.
 5. **Report** in a short list: what you read (how many words, how many drawings, what you could not read), what you linked or created, and any question last. Log it with `_System/Tools/ai-log.py`.
 
 By hand, without AI, the person does the same in Obsidian: Process, Open beside a note puts the ink on the left and the note they type into on the right.
