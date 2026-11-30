@@ -86,14 +86,14 @@
     },
     {
       "id": "icor-for-life-objects",
-      "version": "0.24.0",
+      "version": "0.24.1",
       "source": {
         "local": "/Users/tom/projects/icor-for-life-vault-build/plugins-staging/icor-for-life-objects"
       },
       "files": {
         "main.js": "4855602a3cbca75c8bd8fe5bf2684f3e2dc374bb16e715fba6dcbeb600a7cd55",
-        "manifest.json": "26df51e20c67418743db59b3b875c2068fbf4c6d854dc0881fc536cf5efc5efb",
-        "styles.css": "91a4303be6c36f98613882bb1574ab0a2994265a26d64ec6bae5d65b1a80a5c7"
+        "manifest.json": "0972833f1404028ab4af2f228f0474ee2feea5347e845559808e29e84e1cf519",
+        "styles.css": "81eb31e13d7591e962c055c233d6ed47d7840743b8120d422e27640e63fdac11"
       }
     },
     {
