@@ -191,6 +191,65 @@
         }
       }
     },
+    "artifact": {
+      "label": "Artifact",
+      "description": "A page a bot made on request: a dashboard, a small website, a mockup, an explainer or a chart. One self-contained page (CSS and JavaScript inline, nothing from the web) in a folder with its note; the note says what it is for and links to what it serves. It opens in the system browser. Only the pieces worth keeping are filed here; a throwaway mockup stays in the Workbench.",
+      "folder": "04 Notes/Artifacts",
+      "template": "artifact.md",
+      "icon": "app-window",
+      "owner": "ai",
+      "required": [
+        "artifact_type",
+        "entry"
+      ],
+      "fields": [
+        "created",
+        "artifact_type",
+        "entry",
+        "made_by",
+        "version",
+        "status",
+        "projects",
+        "key_elements",
+        "topics",
+        "preview_image",
+        "tags"
+      ],
+      "values": {
+        "artifact_type": [
+          "dashboard",
+          "website",
+          "mockup",
+          "explainer",
+          "chart",
+          "other"
+        ],
+        "status": [
+          "draft",
+          "final",
+          "retired"
+        ]
+      },
+      "links": {
+        "made_by": {
+          "to": "bot",
+          "many": false
+        },
+        "projects": {
+          "to": "project",
+          "many": true
+        },
+        "key_elements": {
+          "to": "key-element",
+          "many": true
+        },
+        "topics": {
+          "to": "topic",
+          "many": true
+        }
+      },
+      "path": "<Title>/<Title>.md"
+    },
     "handwriting": {
       "label": "Handwritten note",
       "description": "Something you wrote or drew by hand in ICOR Ink: a notebook page or a canvas. It lands in 01 Inbox and waits to be processed, by hand or by your AI (the text goes under ## AI Expansion, your strokes stay as they are), then it is linked as context or archived here. The strokes are an SVG in 10 Files/Images/Handwriting.",

@@ -9,6 +9,13 @@ where it went.
 preinstalled and turned on again. The AI team's room is gone: agents live outside the folder and learn it from
 `AGENTS.md`, the skills and the schema.
 
+### Artifacts: pages your AI builds for you (2026-11-30)
+
+- **A new type, `artifact`.** A dashboard, a small website, a mockup, an explainer or a chart your AI builds on request is kept as an object: a note in `04 Notes/Artifacts/<Title>/` with its page, `index.html`, beside it. The note says what the page is for, links to the project, Key Element or topic it serves, names the bot that made it, and keeps a version and a short history. `Artifacts.base` and an Artifacts view in `Objects.base` list them.
+- **One self-contained page, nothing from the web.** CSS and JavaScript inline, images inside the file, no CDN and no outside requests, no build step. It opens in your browser. A mockup you only look at once stays in the Workbench; only the pages worth keeping are filed.
+- **No health or money in a page.** A page is a file you might send, so nothing from `Health.sqlite` or `Finance.sqlite` goes in. A dashboard on those two is the SQLite Viewer's job.
+- **The tools and the skill.** `new-entity.py artifact "<Title>" --set artifact_type=dashboard --link "[[Project]]"` makes the folder and the note; the new skill `make-artifact` tells your AI how. `guard-paths.py` lets the page be written next to its note.
+
 ### Source available (2026-11-30)
 
 - **A new licence.** From 3.0.0 this folder and every ICOR for Life plugin are under the PolyForm Shield License 1.0.0, held by Paperless Movement, S.L.: use it for anything, change it for your own use, but don't build a competing product or service on it. Versions published before stay under the licence they came with (MIT, and for the earliest plugin releases the ICOR for Life Source-Available License). Changes contributed from outside keep their MIT notice in `NOTICE-mit.md` in each plugin that took such changes. `LICENSE.md` has the full terms and the plain-words summary. The plugins: AI Chat 0.32.0, Canvases 0.4.4, Connect 0.19.1, Focus 0.9.1, Ink 0.2.1, Interface 0.15.1, Journal 0.7.2, Objects 0.26.1, Outliner 0.2.3, PDF Annotation 0.4.1, Planner 0.25.4, Scratchpad 0.3.2, SQLite Viewer 0.7.1, Terminal 0.3.4.

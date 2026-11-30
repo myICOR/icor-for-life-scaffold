@@ -95,6 +95,10 @@ ROOMS = {
 
 BUILT_IN = frozenset(ROOMS)
 
+# Types whose schema `path` is "<Title>/<Title>.md": each note has a folder of its own, with its files beside it
+# (an artifact and its page). Filled from the schema by add_schema_types.
+NESTED = set()
+
 # Which frontmatter field carries a link to a target of a given type,
 # per GL-1002. {new note's type: {target's type: field}}. A pair missing
 # here is refused rather than guessed: putting a person in `topics` would
@@ -151,9 +155,13 @@ def add_schema_types(root):
         p = HERE.parent / "schema.json"
     schema = json.loads(p.read_text(encoding="utf-8"))
     for t, spec in sorted(schema.get("types", {}).items()):
-        if t in ROOMS or spec.get("owner") != "you" or not spec.get("folder") or t in ("scratchpad", "capture"):
+        # a type of the person's, or a type the AI makes that has a template and a folder per note (the artifact)
+        nested = spec.get("path") == "<Title>/<Title>.md" and bool(spec.get("template"))
+        if t in ROOMS or (spec.get("owner") != "you" and not nested) or not spec.get("folder") or t in ("scratchpad", "capture"):
             continue
         ROOMS[t] = spec["folder"]
+        if nested:
+            NESTED.add(t)
         fields = {}
         for field, link in (spec.get("links") or {}).items():
             fields.setdefault(link.get("to"), field)
@@ -434,10 +442,12 @@ def main():
         if a.type in BUILT_IN:
             fail("folder missing: %s" % ROOMS[a.type])
         folder.mkdir(parents=True)   # an added type's folder appears with its first note
-    dest = folder / (title + ".md")
-    if dest.exists():
+    # a type with its own folder per note (the artifact): <room>/<Title>/<Title>.md, its files go beside it
+    home = folder / title if a.type in NESTED else folder
+    dest = home / (title + ".md")
+    if dest.exists() or (a.type in NESTED and home.exists()):
         fail("%s already exists; one thing, one note (open it instead)"
-             % dest.relative_to(root))
+             % (home if a.type in NESTED else dest).relative_to(root))
 
     template = root / TEMPLATES / ("%s.md" % a.type)
     if not template.is_file():
@@ -543,6 +553,7 @@ def main():
              % (", ".join(empty), a.type,
                 " ".join("--set %s=<value>" % f for f in empty)))
 
+    home.mkdir(parents=True, exist_ok=True)
     noteio.write_note(dest, text)
     print("OK created %s" % dest.relative_to(root))
     return 0

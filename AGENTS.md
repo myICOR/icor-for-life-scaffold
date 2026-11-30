@@ -42,7 +42,7 @@ The numbered folders follow the ICOR stages (`stages` in `_System/schema.json`):
 | Input | `01 Inbox/` | scans (`Scanner Inbox/`) and anything not yet sorted |
 | Control | `02 My Life/` | the map of the person's life: `Key Elements/`, `Goals/`, `Projects/`, `Topics/`, `Habits/` |
 | Control | `03 Journal/YYYY/MM/` | their journal entries, by date |
-| Control | `04 Notes/` | their knowledge: ideas, outlines, drafts, documents, `Meetings/`, `Highlights/`, `ICOR Journey Notes/` |
+| Control | `04 Notes/` | their knowledge: ideas, outlines, drafts, documents, `Meetings/`, `Highlights/`, `ICOR Journey Notes/`, `Artifacts/` |
 | Control | `05 Contacts/` | `People/` and `Companies/` |
 | Control | `06 Sources/` | **what others made**: one `source` note per book, article, video, podcast, post or paper, with highlights |
 | Output | `07 Planner/` | tasks synced from their task apps by the Planner plugin; not yours to edit |
@@ -63,6 +63,7 @@ The numbered folders follow the ICOR stages (`stages` in `_System/schema.json`):
 - **Someone else made it** (a book, an article, a video, a podcast, a post): a `source` in `06 Sources/`, linked to what it serves. The person's own thought about it is a journal entry or note that links to the source.
 - **A fact about a person or company**: a property on their note in `05 Contacts/`. The conversation itself is a journal entry of type `interaction` that links to them.
 - **A file you keep**: the file in `10 Files/Documents/`, a `document` note in `04 Notes/` pointing at it.
+- **A page you ask the AI to build** (a dashboard, a small website, a mockup, an explainer, a chart): one self-contained page, an `artifact` note in `04 Notes/Artifacts/<Title>/` with `index.html` beside it, linked to what it serves. A throwaway mockup stays in the Workbench. No rows from the health or finance databases inside it.
 - **A goal, project, topic, habit or area of life**: one note in `02 My Life/`, short; the material links to it.
 - **Work not done yet** (a draft in several files, a sketch, research for a decision): a dated folder in `08 Workbench/`, with a `brief.md` first (what it is, the My Life item it serves as a link, the next step). Anything goes inside; nothing in it is checked. Heavy and generated files go in its hidden `.work/` folder, so they stay off the phone.
 
@@ -107,6 +108,7 @@ In `09 AI/Skills/`, one folder per skill.
 | `process-outer-world` | "process my sources", "connect my clips", "what is in my reading queue?" |
 | `write-journal-entry` | "journal this", "write an entry about…" |
 | `new-object` | "new project / goal / person / topic / habit / key element / note / document / source" |
+| `make-artifact` | "make me a dashboard", "build a small page for…", "a mockup of…" |
 | `find-everything-about` | "what do I have about…", "show me everything on…" |
 | `life-snapshot` | "where do I stand?", "what are my goals and focus?" |
 | `weekly-review` | "weekly review", "plan my week" |

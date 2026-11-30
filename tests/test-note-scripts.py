@@ -188,6 +188,29 @@ def new_entity_cases(tmp):
     check("a kind of company: a person's companies can hold a restaurant", guest.is_file() and "[[Luv]]" in frontmatter_line(guest, "companies"), r.stdout + r.stderr)
 
 
+    # an artifact: a note in its own folder, <room>/<Title>/<Title>.md, with its page beside it; made by a bot
+    write(v, "02 My Life/Projects/Launch page.md", "---\ntype: project\nstatus: active\ngoal: \"[[Health]]\"\n---\n")
+    write(v, "09 AI/Bots/Scout/Scout.md", "---\ntype: bot\nname: Scout\n---\nRole.\n")
+    r = run(v, "new-entity.py", "artifact", "Launch dashboard", "--set", "artifact_type=dashboard", "--link", "[[Launch page]]", "--link", "[[Scout]]", "--root", v)
+    art = v / "04 Notes/Artifacts/Launch dashboard/Launch dashboard.md"
+    check("an artifact: new-entity.py files it in a folder of its own", art.is_file(), r.stdout + r.stderr)
+    check("an artifact: type, entry, version and status come from the template",
+          art.is_file() and frontmatter_line(art, "type") == "type: artifact" and frontmatter_line(art, "entry") == "entry: index.html"
+          and frontmatter_line(art, "version") == "version: 1" and frontmatter_line(art, "status") == "status: draft")
+    check("an artifact: the project and the bot are linked",
+          art.is_file() and "[[Launch page]]" in frontmatter_line(art, "projects") and frontmatter_line(art, "made_by") == 'made_by: "[[Scout]]"',
+          art.read_text(encoding="utf-8")[:400] if art.is_file() else "")
+    check("an artifact: the history starts with its first version", art.is_file() and "version 1: first version." in art.read_text(encoding="utf-8"))
+    r = run(v, "new-entity.py", "artifact", "Launch dashboard", "--set", "artifact_type=chart", "--root", v)
+    check("an artifact: a second one with the same title is refused", r.returncode != 0 and "already exists" in r.stdout + r.stderr, r.stdout + r.stderr)
+    r = run(v, "new-entity.py", "artifact", "No kind", "--root", v)
+    check("an artifact: artifact_type is required", r.returncode != 0 and "artifact_type" in r.stdout + r.stderr, r.stdout + r.stderr)
+    r = run(v, "new-entity.py", "artifact", "Odd kind", "--set", "artifact_type=app", "--root", v)
+    check("an artifact: a kind outside the schema is refused", r.returncode != 0 and "must be one of" in r.stdout + r.stderr, r.stdout + r.stderr)
+    r = run(v, "new-entity.py", "--list", "--root", v)
+    check("an artifact: --list shows its folder", "04 Notes/Artifacts" in r.stdout, r.stdout)
+
+
 def journal_cases(tmp):
     print("new-journal-entry.py")
     v = fresh(tmp, "nj")

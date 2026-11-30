@@ -143,6 +143,18 @@ views:
       - property: file.name
         direction: ASC
   - type: table
+    name: "Artifacts"
+    filters:
+      and:
+        - note.type == "artifact"
+    order:
+      - file.name
+      - note.created
+      - note.tags
+    sort:
+      - property: file.name
+        direction: ASC
+  - type: table
     name: "Handwritten notes"
     filters:
       and:

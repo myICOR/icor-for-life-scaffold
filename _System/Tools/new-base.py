@@ -4,7 +4,7 @@
 Usage:
   new-base.py <entity>            entity: person | company | document | note
                                   | goal | project | key-element | topic | habit
-                                  | source | bot | conversation
+                                  | source | bot | conversation | artifact
   new-base.py --list              show the registry
   new-base.py <entity> --root X   operate on another scaffold root
 
@@ -121,6 +121,24 @@ REGISTRY = {
             ("source_file", "File"),
         ],
         "sort": ("note.issued_on", "DESC"),
+        "cards_image": "note.preview_image",
+    },
+    # The pages the bots make on request (2026-11-30): one note each in its own folder, with the page beside it.
+    "artifact": {
+        "folder": "04 Notes/Artifacts",
+        "base": "Artifacts.base",
+        "view": "Artifacts",
+        "type_value": "artifact",
+        "columns": [
+            ("artifact_type", "Kind"),
+            ("status", "Status"),
+            ("version", "Version"),
+            ("made_by", "Made by"),
+            ("projects", "Projects"),
+            ("key_elements", "Key Elements"),
+            ("topics", "Topics"),
+        ],
+        "sort": ("file.name", "ASC"),
         "cards_image": "note.preview_image",
     },
     # The five My Life rooms. Promoted from GL-1006's "later candidates" on

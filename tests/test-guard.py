@@ -37,6 +37,7 @@ with tempfile.TemporaryDirectory() as tmp:
         check(home in msg and "AGENTS.md" in msg, f"hook message for {rel} does not name {home} and AGENTS.md: {msg!r}")
     allowed = ["README.md", "AGENTS.md", "CLAUDE.md", ".gitignore", "04 Notes/A note.md", "03 Journal/2026/11/2026-11-21_x.md",
                "00 Daily Notes/2026/11/2026-11-21.md", "10 Files/Images/shot.png", "01 Inbox/x.md", "_System/Templates/tool.md",
+               "04 Notes/Artifacts/Launch dashboard/index.html", "04 Notes/Artifacts/Launch dashboard/Launch dashboard.md",
                ".claude/skills/capture/SKILL.md", ".agents/skills/capture/SKILL.md", ".icor-for-life/scripts/quality.json", "06 AI Team/x.md"]
     for rel in allowed:
         code, msg = hook(str(v / rel), v)
