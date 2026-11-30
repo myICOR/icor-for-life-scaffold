@@ -191,6 +191,63 @@
         }
       }
     },
+    "handwriting": {
+      "label": "Handwritten note",
+      "description": "Something you wrote or drew by hand in ICOR Ink: a notebook page or a canvas. It lands in 01 Inbox and waits to be processed, by hand or by your AI (the text goes under ## AI Expansion, your strokes stay as they are), then it is linked as context or archived here. The strokes are an SVG in 10 Files/Images/Handwriting.",
+      "folder": "04 Notes/Handwriting",
+      "template": "handwriting.md",
+      "icon": "pen-line",
+      "owner": "you",
+      "required": [
+        "ink_file",
+        "ink_mode"
+      ],
+      "fields": [
+        "created",
+        "ink_file",
+        "ink_mode",
+        "key_elements",
+        "paper",
+        "paper_size",
+        "people",
+        "processed",
+        "processed_into",
+        "processed_summary",
+        "projects",
+        "tags",
+        "topics"
+      ],
+      "values": {
+        "ink_mode": [
+          "notebook",
+          "canvas"
+        ],
+        "paper": [
+          "blank",
+          "lines",
+          "grid",
+          "dots"
+        ]
+      },
+      "links": {
+        "projects": {
+          "to": "project",
+          "many": true
+        },
+        "key_elements": {
+          "to": "key-element",
+          "many": true
+        },
+        "topics": {
+          "to": "topic",
+          "many": true
+        },
+        "people": {
+          "to": "person",
+          "many": true
+        }
+      }
+    },
     "goal": {
       "label": "Goal",
       "description": "An outcome you want, anchored in one of your Key Elements and carried by Projects and Habits.",

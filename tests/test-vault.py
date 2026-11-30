@@ -106,7 +106,7 @@ check("no note or template starts with a blank line or its own title", not untid
 
 # --- the skills ------------------------------------------------------------------------------------------------------
 skills = sorted(p for p in (ROOT / "09 AI/Skills").iterdir() if p.is_dir())
-check("ten skills", len(skills) == 10, [p.name for p in skills])
+check("eleven skills", len(skills) == 11, [p.name for p in skills])
 agents = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
 for sk in skills:
     md = (sk / "SKILL.md").read_text(encoding="utf-8")

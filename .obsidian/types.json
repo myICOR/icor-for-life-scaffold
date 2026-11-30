@@ -112,6 +112,10 @@
     "url": "text",
     "website": "text",
     "weekdays": "multitext",
-    "weekly_goal": "checkbox"
+    "weekly_goal": "checkbox",
+    "ink_file": "text",
+    "ink_mode": "text",
+    "paper": "text",
+    "paper_size": "number"
   }
 }

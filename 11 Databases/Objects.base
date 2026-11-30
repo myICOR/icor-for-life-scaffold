@@ -143,6 +143,18 @@ views:
       - property: file.name
         direction: ASC
   - type: table
+    name: "Handwritten notes"
+    filters:
+      and:
+        - note.type == "handwriting"
+    order:
+      - file.name
+      - note.created
+      - note.tags
+    sort:
+      - property: file.name
+        direction: DESC
+  - type: table
     name: "Sources"
     filters:
       and:
