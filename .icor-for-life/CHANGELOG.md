@@ -9,6 +9,10 @@ where it went.
 preinstalled and turned on again. The AI team's room is gone: agents live outside the folder and learn it from
 `AGENTS.md`, the skills and the schema.
 
+### INKLINER: one orange thing (2026-11-30)
+
+- **The interface goes quiet.** INKLINE 2.0.0 takes the INKLINER direction (INKLINE refined by measuring Raycast's app). The orange marker marks only the one action button. Links are text with a quiet underline, the active file and tab are lifted fills, and toggles and ticked boxes are solid. Titles are Inter at a note's 28 px, and labels, counts and dates use the body face, not mono capitals. Menus, the command palette and notices sit on a solid float lit from above. Keys are drawn as keys, the command palette is a 640 px command bar, and notices appear at the bottom centre. The Ink shade is INKLINER's near-black ink (Graphite stays the default), Obsidian's own colours take the stage lights, and Refine is #F8A73E everywhere. The audit and the plan are in `08 Workbench/2026-11-30 INKLINER Obsidian audit/`.
+
 ### Badges that lead somewhere (2026-11-29)
 
 - **A long journal scrolls without upsetting the window.** The Journal draws only the cards near the screen, so scrolling a thousand entries no longer runs the graphics memory out and turns the left sidebar black. ICOR Journal 0.6.1.
