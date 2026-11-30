@@ -47,7 +47,7 @@ DROP = [".github", "test", "tests"]
 INTRO = ("This repository holds each release of {name} as published: the source as it ships, one snapshot per "
          "release. The plugin is developed in a private repository, so a pull request here is read as a suggestion "
          "and, if taken, carried over by us with credit. Bugs and ideas are welcome as issues.")
-UNPUBLISHED = {"icor-for-life-ink"}       # in the lock, not published yet: audit says so instead of failing
+UNPUBLISHED = set()       # in the lock, not published yet: audit says so instead of failing
 NAME_FORBIDDEN = re.compile(r"obsidian|obsi-|-sidian|\bplugin\b", re.I)
 
 
