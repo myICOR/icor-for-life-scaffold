@@ -996,9 +996,23 @@
         "voice",
         "voice_id",
         "voice_speed",
-        "voice_language"
+        "voice_language",
+        "permission",
+        "notify"
       ],
-      "values": {},
+      "values": {
+        "permission": [
+          "ask",
+          "edits",
+          "plan",
+          "full"
+        ],
+        "notify": [
+          "always",
+          "need",
+          "never"
+        ]
+      },
       "links": {},
       "path": "<Name>/<Name>.md"
     },
