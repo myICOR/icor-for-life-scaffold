@@ -411,7 +411,11 @@
           "blank",
           "lines",
           "grid",
-          "dots"
+          "dots",
+          "margin",
+          "cornell",
+          "isometric",
+          "music"
         ]
       },
       "links": {
