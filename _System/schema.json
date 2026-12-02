@@ -861,6 +861,7 @@
         "due_string",
         "duration_minutes",
         "external_id",
+        "kind",
         "last_completed_due",
         "linked_note",
         "occurrences",
@@ -873,6 +874,7 @@
         "reopen_pending",
         "source",
         "source_status",
+        "speedy_block",
         "status",
         "synced_at",
         "tags",
@@ -884,6 +886,10 @@
         "status": [
           "open",
           "done"
+        ],
+        "kind": [
+          "task",
+          "speedy"
         ]
       },
       "links": {}
@@ -911,6 +917,7 @@
         "end",
         "name",
         "routine_type",
+        "speedies",
         "start",
         "tags",
         "weekdays"
@@ -922,6 +929,10 @@
           "evening"
         ],
         "active": [
+          "true",
+          "false"
+        ],
+        "speedies": [
           "true",
           "false"
         ]
