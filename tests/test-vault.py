@@ -82,6 +82,26 @@ for colour, members in WANT_COLOUR.items():
         check(f"type {t} is {colour}", schema["types"].get(t, {}).get("color") == colour, schema["types"].get(t, {}).get("color"))
 check("every type has its colour in the contract", sorted(schema["types"]) == sorted(t for ts in WANT_COLOUR.values() for t in ts),
       sorted(set(schema["types"]) ^ {t for ts in WANT_COLOUR.values() for t in ts}))
+# --- project statuses and pinned journal entries (Tom, 2026-12-02, the suite APIs contract) --------------------------
+proj = schema["types"]["project"]
+check("project statuses: draft, active, paused, done, dropped", proj["values"]["status"] == ["draft", "active", "paused", "done", "dropped"],
+      proj["values"]["status"])
+check("project status labels: Draft, Started, Paused, Finished, Dropped",
+      proj.get("labels", {}).get("status") == {"draft": "Draft", "active": "Started", "paused": "Paused", "done": "Finished", "dropped": "Dropped"},
+      proj.get("labels"))
+check("a draft project may leave its goal empty", proj.get("optional_when") == {"goal": {"status": ["draft"]}}, proj.get("optional_when"))
+for t_, spec in schema["types"].items():
+    for f, cond in (spec.get("optional_when") or {}).items():
+        check(f"{t_}: optional_when names a required field ({f})", f in spec["required"], spec["required"])
+        for cf, vals in cond.items():
+            check(f"{t_}: optional_when {f} keys on a field with those values", set(vals) <= set(spec["values"].get(cf, [])), (cf, vals))
+    for f, labels in (spec.get("labels") or {}).items():
+        check(f"{t_}: a label for every value of {f}", set(labels) == set(spec["values"].get(f, [])), labels)
+j = schema["types"]["journal"]
+check("journal: pinned is an optional field", "pinned" in j["fields"] and "pinned" not in j["required"], j["fields"])
+ptypes = json.loads((ROOT / ".obsidian/types.json").read_text())["types"]
+check("pinned is a checkbox property", ptypes.get("pinned") == "checkbox", ptypes.get("pinned"))
+check("the journal template leaves pinned out", "pinned" not in (ROOT / "_System/Templates/journal.md").read_text(encoding="utf-8"))
 check("schema: new types of your own go in 04 Notes (inner) or 06 Sources (outer)",
       schema.get("worlds") == {"inner": "04 Notes", "outer": "06 Sources"}, schema.get("worlds"))
 check("only the daily note is named YYYY-MM-DD.md: another note of that name takes the day's links",

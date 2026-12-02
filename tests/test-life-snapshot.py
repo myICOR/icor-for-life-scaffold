@@ -932,12 +932,18 @@ with tempfile.TemporaryDirectory() as td:
     write(V, "02 My Life/Projects/Old plan.md", "---\ntype: project\nstatus: dropped\ngoal: \"[[Run a marathon]]\"\n---\n")
     write(V, "02 My Life/Habits/Morning run.md", "---\ntype: habit\nstatus: active\ngoals: [\"[[Run a marathon]]\"]\n---\n")
     write(V, "02 My Life/Habits/Stretching.md", "---\ntype: habit\nstatus: abandoned\ngoals: [\"[[Run a marathon]]\"]\n---\n")
+    write(V, "02 My Life/Projects/Someday plan.md", "---\ntype: project\nstatus: draft\ngoal: \"[[Run a marathon]]\"\nfocus_rank: 2\n---\n")
     rep, r = snap(V)
     g = {x["name"]: x["carriers"] for x in rep["goals"]["open"]} if rep else {}
     check("an open project that names the goal carries it; a dropped one does not",
           g.get("Run a marathon", {}).get("projects") == ["Spring training"], str(g))
     check("an active habit that names the goal carries it; an abandoned one does not",
           g.get("Run a marathon", {}).get("habits") == ["Morning run"], str(g))
+    check("a draft project carries no goal, is not active, and a focus_rank on it is a finding",
+          rep and "Someday plan" not in g.get("Run a marathon", {}).get("projects", [])
+          and "Someday plan" not in [p["name"] for p in rep["projects"]["active"]]
+          and any(f.get("id", f.get("code")) == "focus_rank_not_active" or "focus_rank_not_active" in json.dumps(f) for f in rep.get("findings", [])),
+          json.dumps(rep.get("findings") if rep else None)[:400])
     check("a goal nothing names is carried by nothing",
           g.get("Learn Spanish") == {"projects": [], "habits": [], "workstreams": []}, str(g))
 

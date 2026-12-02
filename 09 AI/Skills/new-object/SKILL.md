@@ -12,7 +12,7 @@ Every note is an object of one `type`. `_System/schema.json` gives each type its
 4. **Name** it by its natural title: `Spain Holidays`, `Alex Rivera`, `Health`. Journal entries are the exception: use skill **write-journal-entry**.
 5. **Keep My Life notes short**: what it is, why it matters, its status. Material about it lives in Notes and links to it.
 
-   Do not `--set` a field the template already fills (a project starts as `status: active`); change it afterwards.
+   Do not `--set` a field the template already fills (a project starts as `status: active`); change it afterwards. A project the person only has in mind, with no goal yet, is a draft: set `status draft` afterwards (shown as Draft; the statuses read Draft, Started, Paused, Finished, Dropped).
 
 **Types the person added** (a tool, a recipe, a trip) work the same way; `--list` shows them. When the person wants a kind that does not exist yet, point them to `@tool` (or New object type) in Obsidian. Add one yourself only when they ask: an entry in `_System/schema.json` shaped like the others, `_System/Templates/<type>.md`, a `.base` in its folder like the others, and a view for it in `11 Databases/Objects.base`.
 

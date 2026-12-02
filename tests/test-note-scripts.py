@@ -387,6 +387,17 @@ def quality_cases(tmp):
     check("an item outside the options is still reported, by itself",
           len(got) == 1 and "`someday`" in got[0]["message"], str(got))
 
+    # a draft project may wait for its goal (Tom, 2026-12-02); an active one may not
+    draft = "02 My Life/Projects/Maybe a podcast.md"
+    write(v, draft, "---\ntype: project\nstatus: draft\ngoal: \ncreated: 2026-12-02\n---\n\nSee [[Ideas]].\n")
+    got = [f for f in findings_for(v, draft) if f.get("metric") in ("missing_required_fields", "notes_missing_link")]
+    check("a draft project with no goal is neither missing its goal nor linked to nothing", not got, str(got))
+    check("draft is one of the project's statuses", not enum(draft), str(enum(draft)))
+    started = "02 My Life/Projects/Started podcast.md"
+    write(v, started, "---\ntype: project\nstatus: active\ngoal: \ncreated: 2026-12-02\n---\n\nSee [[Ideas]].\n")
+    got = [f for f in findings_for(v, started) if f.get("metric") == "missing_required_fields" and "`goal`" in f["message"]]
+    check("an active project with no goal is still missing its goal", len(got) == 1, str(findings_for(v, started)))
+
     chat = "00 Daily Notes/2026/11/202611021215.md"
     write(v, chat, '---\ntype: scratchpad\ndate: 2026-11-02\nsource: icor-chat\n'
                    'session_ids: ["abc"]\nprocessed: true\nprocessed_summary: "s"\n'

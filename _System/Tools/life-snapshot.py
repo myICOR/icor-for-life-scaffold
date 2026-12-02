@@ -122,7 +122,8 @@ FIELDS = {
 # one place; a vault only ever carries its own spellings.
 OPEN_STATUS = {
     "goal": {"planning", "active", "not-achieved"},   # private planning/active, public not-achieved
-    "project": {"planning", "active"},                # public ships active only
+    "project": {"planning", "active"},                # public ships active only; a draft is not open yet (2026-12-02):
+                                                      # it is in no focus, carries no goal and is asked for nothing
     "key_element": {"active", "dormant"},             # archived is hidden; an absent status is shown
 }
 # A status nobody wrote is not a closed status. An entity with no `status`

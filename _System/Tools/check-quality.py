@@ -479,6 +479,15 @@ def run(root):
     today = datetime.date.today()
     declared = new_base.gl002_fields(root)
     required = new_base.gl002_required(root)
+    # A required field a note may leave empty while another field has one of
+    # the listed values (`optional_when` in the schema): a draft project may
+    # have no goal yet (Tom, 2026-12-02), so it is neither missing its goal
+    # nor linked to nothing.
+    optional_when = {k: (v.get("optional_when") or {}) for k, v in new_base._schema(root)["types"].items()}
+
+    def optional_now(t, front, field):
+        cond = optional_when.get(t, {}).get(field) or {}
+        return any(str(front.get(f, "")).strip().strip("\"'") in vals for f, vals in cond.items())
     enums = new_base.gl002_enums(root)
     # The type column of the same table. A value outside it is not a type,
     # and nothing downstream may act on it as if it were.
@@ -543,7 +552,7 @@ def run(root):
         archived = "/archive/" in "/" + posix
 
         # --- the link rule -------------------------------------------------
-        if t in LINK_RULE:
+        if t in LINK_RULE and not all(optional_now(t, front, f) for f in LINK_RULE[t]):
             if not any(as_list(front.get(f, "")) for f in LINK_RULE[t]):
                 values["notes_missing_link"] += 1
                 add("notes_missing_link", posix,
@@ -570,7 +579,7 @@ def run(root):
         # purpose, and frontmatter appears on it only when it is stamped.
         if t and t != "scratchpad" and t in required and front:
             for field in sorted(required[t]):
-                if not as_list(front.get(field, "")):
+                if not as_list(front.get(field, "")) and not optional_now(t, front, field):
                     values["missing_required_fields"] += 1
                     add("missing_required_fields", posix,
                         "Required field `%s` is missing or empty." % field,
