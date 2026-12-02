@@ -8,7 +8,7 @@
     --sources     also turn reference notes in 04 Notes into sources in 06 Sources
     --move-env    also copy 06 AI Team/AI Team Knowledge/.env to .icor-for-life/.env (the plugins read both)
 
-The numbered folders follow the ICOR stages (Input 00 Daily Notes, 01 Inbox; Control 02 My Life, 03 Journal, 04 Notes,
+The numbered folders follow the ICOR stages (Input 00 Daily Notes, 01 Inbox, 03 Journal; Control 02 My Life, 04 Notes,
 05 Contacts, 06 Sources; Output 07 Planner, 08 Workbench; Refine 09 AI; then 10 Files and 11 Databases): the old folders
 are moved to these (the Inner World's folders come up one level), and the paths written in your notes, bases, canvases
 and Obsidian settings follow. A myPKA team's files (06 AI Team, .mypka) are left as they are.

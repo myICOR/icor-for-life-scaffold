@@ -1,5 +1,5 @@
 {
-  "$comment": "The structure of an ICOR for Life folder: every type of note, where it lives, its fields, the values a field allows and which types its links point to. Plugins, scripts, skills and any AI read this one file. Change the structure here first.",
+  "$comment": "The structure of an ICOR for Life folder: every type of note, where it lives, its fields, the values a field allows and which types its links point to. Plugins, scripts, skills and any AI read this one file. Change the structure here first. Colours: a type's `color` names a key of `palette`; a folder wears its stage's colour, and a type's own folder (its `folder`) wears its type's colour.",
   "schema": 1,
   "common": [
     "type",
@@ -94,7 +94,8 @@
       "color": "#5271FC",
       "folders": [
         "00 Daily Notes",
-        "01 Inbox"
+        "01 Inbox",
+        "03 Journal"
       ]
     },
     "control": {
@@ -102,7 +103,6 @@
       "color": "#52F49A",
       "folders": [
         "02 My Life",
-        "03 Journal",
         "04 Notes",
         "05 Contacts",
         "06 Sources",
@@ -127,6 +127,13 @@
       "about": "09 AI: what your AI did (Log), what it learned (Memory.md) and the weekly reviews (Reviews); the plugins (AI Chat, Connect, Focus) refine too"
     }
   },
+  "palette": {
+    "input": "#5271FC",
+    "control": "#52F49A",
+    "output": "#FD63FF",
+    "refine": "#F8A73E",
+    "teams": "#8863F3"
+  },
   "my_life": [
     "key-element",
     "goal",
@@ -145,6 +152,7 @@
       "folder": "01 Inbox/Outer World",
       "template": null,
       "icon": "inbox",
+      "color": "input",
       "owner": "you",
       "required": [
         "captured",
@@ -171,6 +179,7 @@
       "folder": "05 Contacts/Companies",
       "template": "company.md",
       "icon": "building-2",
+      "color": "control",
       "owner": "you",
       "required": [
         "name"
@@ -198,6 +207,7 @@
       "folder": "04 Notes",
       "template": "document.md",
       "icon": "file-badge",
+      "color": "control",
       "owner": "you",
       "required": [
         "doc_type",
@@ -265,6 +275,7 @@
       "folder": "04 Notes/Videos",
       "template": "video.md",
       "icon": "film",
+      "color": "control",
       "owner": "you",
       "required": [
         "video_type",
@@ -323,6 +334,7 @@
       "folder": "04 Notes/Artifacts",
       "template": "artifact.md",
       "icon": "app-window",
+      "color": "control",
       "owner": "ai",
       "required": [
         "artifact_type",
@@ -382,6 +394,7 @@
       "folder": "04 Notes/Handwriting",
       "template": "handwriting.md",
       "icon": "pen-line",
+      "color": "input",
       "owner": "you",
       "required": [
         "ink_file",
@@ -443,6 +456,7 @@
       "folder": "02 My Life/Goals",
       "template": "goal.md",
       "icon": "target",
+      "color": "teams",
       "owner": "you",
       "required": [
         "status"
@@ -473,6 +487,7 @@
       "folder": "02 My Life/Habits",
       "template": "habit.md",
       "icon": "repeat",
+      "color": "output",
       "owner": "you",
       "required": [],
       "fields": [
@@ -526,6 +541,7 @@
       "folder": null,
       "template": null,
       "icon": null,
+      "color": "control",
       "owner": "plugin",
       "required": [
         "category",
@@ -551,6 +567,7 @@
       "folder": "03 Journal",
       "template": "journal.md",
       "icon": "book-heart",
+      "color": "input",
       "owner": "you",
       "required": [
         "date",
@@ -622,6 +639,7 @@
       "folder": "02 My Life/Key Elements",
       "template": "key-element.md",
       "icon": "gem",
+      "color": "control",
       "owner": "you",
       "required": [],
       "fields": [
@@ -648,6 +666,7 @@
       "folder": "04 Notes",
       "template": "note.md",
       "icon": "file-text",
+      "color": "control",
       "owner": "you",
       "required": [
         "note_type"
@@ -712,6 +731,7 @@
       "folder": null,
       "template": null,
       "icon": null,
+      "color": "control",
       "owner": "plugin",
       "required": [
         "anchor",
@@ -754,6 +774,7 @@
       "folder": "05 Contacts/People",
       "template": "person.md",
       "icon": "user",
+      "color": "control",
       "owner": "you",
       "required": [
         "name"
@@ -798,6 +819,7 @@
       "folder": null,
       "template": null,
       "icon": "repeat",
+      "color": "output",
       "owner": "plugin",
       "required": [
         "habit"
@@ -821,6 +843,7 @@
       "folder": null,
       "template": null,
       "icon": "square-check",
+      "color": "output",
       "owner": "plugin",
       "required": [
         "external_id",
@@ -871,6 +894,7 @@
       "folder": null,
       "template": null,
       "icon": "list-checks",
+      "color": "output",
       "owner": "plugin",
       "required": [
         "active",
@@ -910,6 +934,7 @@
       "folder": null,
       "template": null,
       "icon": null,
+      "color": "output",
       "owner": "plugin",
       "required": [
         "week"
@@ -929,6 +954,7 @@
       "folder": "02 My Life/Projects",
       "template": "project.md",
       "icon": "folder-kanban",
+      "color": "teams",
       "owner": "you",
       "required": [
         "goal",
@@ -970,6 +996,7 @@
       "folder": "00 Daily Notes",
       "template": null,
       "icon": "notebook-pen",
+      "color": "input",
       "owner": "you",
       "required": [
         "date"
@@ -994,6 +1021,7 @@
       "folder": "02 My Life/Topics",
       "template": "topic.md",
       "icon": "hash",
+      "color": "control",
       "owner": "you",
       "required": [],
       "fields": [
@@ -1016,6 +1044,7 @@
       "folder": "06 Sources",
       "template": "source.md",
       "icon": "library",
+      "color": "control",
       "owner": "you",
       "required": [
         "source_type"
@@ -1077,6 +1106,7 @@
       "folder": "04 Notes/Meetings",
       "template": "meeting.md",
       "icon": "calendar-clock",
+      "color": "control",
       "owner": "you",
       "required": [],
       "fields": [
@@ -1118,8 +1148,7 @@
       "ask": [
         "date",
         "platform"
-      ],
-      "color": "#5fb3d9"
+      ]
     },
     "log": {
       "label": "AI log",
@@ -1127,6 +1156,7 @@
       "folder": "09 AI/Log",
       "template": null,
       "icon": "scroll-text",
+      "color": "refine",
       "owner": "ai",
       "required": [
         "date"
@@ -1145,6 +1175,7 @@
       "folder": "09 AI/Reviews",
       "template": null,
       "icon": "refresh-cw",
+      "color": "refine",
       "owner": "ai",
       "required": [
         "week"
@@ -1164,6 +1195,7 @@
       "folder": "09 AI/Bots",
       "template": null,
       "icon": "bot",
+      "color": "refine",
       "owner": "ai",
       "required": [
         "name"
@@ -1215,6 +1247,7 @@
       "folder": "09 AI/Conversations",
       "template": null,
       "icon": "messages-square",
+      "color": "refine",
       "owner": "ai",
       "required": [
         "date"
@@ -1242,6 +1275,7 @@
       "folder": "09 AI/Bots",
       "template": null,
       "icon": "notebook-pen",
+      "color": "refine",
       "owner": "ai",
       "required": [
         "date",
@@ -1267,6 +1301,7 @@
       "folder": "09 AI/Routines",
       "template": null,
       "icon": "calendar-clock",
+      "color": "refine",
       "owner": "ai",
       "required": [
         "bot",

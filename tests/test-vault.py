@@ -54,12 +54,34 @@ check("schema: the twelve folders, in number order", list(schema.get("folders", 
 check("schema: no rooms key any more", "rooms" not in schema)
 stages = schema.get("stages", {})
 check("schema: four stages, Input Control Output Refine", list(stages) == ["input", "control", "output", "refine"], list(stages))
-want = {"input": ("#5271FC", NEW[:2]), "control": ("#52F49A", NEW[2:7] + NEW[10:]), "output": ("#FD63FF", NEW[7:9]),
-        "refine": ("#F8A73E", ["09 AI"])}
+# Journal is Input (Tom, 2026-12-02): "Inside the courses, I thought it's an input concept, and therefore it would be blue".
+want = {"input": ("#5271FC", NEW[:2] + ["03 Journal"]), "control": ("#52F49A", ["02 My Life"] + NEW[4:7] + NEW[10:]),
+        "output": ("#FD63FF", NEW[7:9]), "refine": ("#F8A73E", ["09 AI"])}
 for st, (colour, folders) in want.items():
     check(f"stage {st}: colour {colour}", stages.get(st, {}).get("color") == colour, stages.get(st))
     check(f"stage {st}: its folders", stages.get(st, {}).get("folders") == folders, stages.get(st))
 check("every folder is in exactly one stage", sorted(f for st in stages.values() for f in st.get("folders", [])) == sorted(NEW))
+
+# --- colours of their own (Tom, 2026-12-02): one palette, and every type names a key of it ----------------------------
+# Goals and projects in the ICOR for Teams purple, habits in Output pink "as it is tasks to do", Journal in Input blue.
+palette = schema.get("palette", {})
+check("schema: a palette of the four stages and teams",
+      palette == {"input": "#5271FC", "control": "#52F49A", "output": "#FD63FF", "refine": "#F8A73E", "teams": "#8863F3"}, palette)
+for st in stages:
+    check(f"palette {st} is the stage's colour", palette.get(st) == stages[st].get("color"), (palette.get(st), stages[st].get("color")))
+for t, v in schema["types"].items():
+    check(f"type {t}: its colour is a palette key", v.get("color") in palette, v.get("color"))
+WANT_COLOUR = {"input": ["scratchpad", "capture", "journal", "handwriting"],
+               "control": ["key-element", "topic", "note", "document", "video", "source", "pdf-highlight", "person",
+                           "company", "meeting", "icor-reflection", "artifact"],
+               "teams": ["goal", "project"],
+               "output": ["habit", "habit-log", "planner-item", "planner-routine", "planner-week"],
+               "refine": ["bot", "bot-journal", "conversation", "ai-routine", "review", "log"]}
+for colour, members in WANT_COLOUR.items():
+    for t in members:
+        check(f"type {t} is {colour}", schema["types"].get(t, {}).get("color") == colour, schema["types"].get(t, {}).get("color"))
+check("every type has its colour in the contract", sorted(schema["types"]) == sorted(t for ts in WANT_COLOUR.values() for t in ts),
+      sorted(set(schema["types"]) ^ {t for ts in WANT_COLOUR.values() for t in ts}))
 check("schema: new types of your own go in 04 Notes (inner) or 06 Sources (outer)",
       schema.get("worlds") == {"inner": "04 Notes", "outer": "06 Sources"}, schema.get("worlds"))
 check("only the daily note is named YYYY-MM-DD.md: another note of that name takes the day's links",
