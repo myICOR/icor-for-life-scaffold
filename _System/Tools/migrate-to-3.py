@@ -8,10 +8,16 @@
     --sources     also turn reference notes in 04 Notes into sources in 06 Sources
     --move-env    also copy 06 AI Team/AI Team Knowledge/.env to .icor-for-life/.env (the plugins read both)
 
-The numbered folders follow the ICOR stages (Input 00 Daily Notes, 01 Inbox, 03 Journal; Control 02 My Life, 04 Notes,
+The numbered folders follow the ICOR stages (Input 00 Inbox, 01 Daily Notes, 02 Journal; Control 03 My Life, 04 Notes,
 05 Contacts, 06 Sources; Output 07 Planner, 08 Workbench; Refine 09 AI; then 10 Files and 11 Databases): the old folders
-are moved to these (the Inner World's folders come up one level), and the paths written in your notes, bases, canvases
-and Obsidian settings follow. A myPKA team's files (06 AI Team, .mypka) are left as they are.
+are moved to these (the Inner World's folders come up one level), and the paths written in your notes, bases, canvases,
+Obsidian settings, plugin settings (each plugin's data.json) and the folder's own tools follow. A myPKA team's files
+(06 AI Team, .mypka) are left as they are.
+
+A 3.0 folder with the first four folders in their earlier order (00 Daily Notes, 01 Inbox, 02 My Life, 03 Journal) gets
+the order of 2 December 2026: 00 Inbox, 01 Daily Notes, 02 Journal, 03 My Life. The dry run lists every folder it
+would rename; --live renames them and rewrites the paths, and the list of rewritten files, the plugin settings among
+them, is kept in .icor-for-life/migrate-to-3.log.
 
 It never deletes and never overwrites a file you have: where 3.0 has a different version of a file you already have,
 the new one lands beside yours as <file>.update. 06 AI Team stays where it is; when no AI team lives in it you can
@@ -33,12 +39,17 @@ MARK = "# AGENTS.md: how this folder works"
 # layout (Tom 2026-11-28) lifts the Inner World's folders to the top and gives the Workbench and the AI their own.
 MOVES = []
 for inner in ("04 Inner World", "02 Inner World"):
-    MOVES += [(f"{inner}/My Life", "02 My Life"), (f"{inner}/Journal", "03 Journal"), (f"{inner}/Notes", "04 Notes"),
+    MOVES += [(f"{inner}/My Life", "03 My Life"), (f"{inner}/Journal", "02 Journal"), (f"{inner}/Notes", "04 Notes"),
               (f"{inner}/Contacts", "05 Contacts"), (f"{inner}/Meetings", "04 Notes/Meetings"),
               (f"{inner}/ICOR Journey Notes", "04 Notes/ICOR Journey Notes")]
-MOVES += [("00 Daily Scratchpad", "00 Daily Notes"), ("06 Outer World", "06 Sources"), ("03 Outer World", "06 Sources"),
+MOVES += [("00 Daily Scratchpad", "01 Daily Notes"), ("06 Outer World", "06 Sources"), ("03 Outer World", "06 Sources"),
           ("02 Planner", "07 Planner"), ("06 Planner", "07 Planner"), ("05 Assets", "10 Files"), ("04 Assets", "10 Files"),
           ("07 Databases", "11 Databases"), ("05 Databases", "11 Databases")]
+# The folder order (Tom 2026-12-02: "move inbox top, then daily notes then journal in the folder order"): a 3.0 folder
+# with the earlier order. No name is another's new name, so no folder needs a stopover.
+FOLDER_ORDER = [("00 Daily Notes", "01 Daily Notes"), ("01 Inbox", "00 Inbox"), ("02 My Life", "03 My Life"),
+                ("03 Journal", "02 Journal")]
+MOVES += FOLDER_ORDER
 INNER = ("04 Inner World", "02 Inner World")      # what is left in them afterwards goes to 04 Notes/<folder>
 STAGE_FOLDERS = dict(MOVES)                       # old path → new path (at() and the tests read it)
 
@@ -49,6 +60,8 @@ def path_rx(mapping):
 
 
 REWRITE = {".md", ".base", ".canvas", ".json"}
+# The folder's own tools name the folders too; they follow the new names (their text, nothing else, changes).
+TOOL_REWRITE = {".py", ".sh"}
 KEEP_OUT = {".git", ".trash", "node_modules", "06 AI Team", ".mypka"}
 
 
@@ -57,7 +70,8 @@ def path_files(root: Path):
     (never a plugin's code), and nothing of a myPKA team."""
     for p in root.rglob("*"):
         rel = p.relative_to(root)
-        if not p.is_file() or p.suffix not in REWRITE or KEEP_OUT & set(rel.parts):
+        tool = rel.parts[:2] == ("_System", "Tools") and p.suffix in TOOL_REWRITE
+        if not p.is_file() or not (p.suffix in REWRITE or tool or rel.as_posix() == ".gitignore") or KEEP_OUT & set(rel.parts):
             continue
         if rel.parts[0] == ".obsidian" and len(rel.parts) > 2 and rel.parts[1] == "plugins" and p.name != "data.json":
             continue
@@ -130,8 +144,14 @@ def rename_stages(plan, old: Path):
         if any(w.startswith(inner + "/") for w in done):
             done.setdefault(inner, "04 Notes")
     rx = path_rx(done)
+    if not plan.live:
+        # the dry run counts what --live would rewrite, and names the plugin settings among it
+        hits = [p.relative_to(old).as_posix() for p in path_files(old) if _names(p, rx)]
+        plugins = [h for h in hits if h.startswith(".obsidian/plugins/")]
+        plan.note(f"--live rewrites the folder paths in {len(hits)} file(s)"
+                  + (f", among them the settings of {len(plugins)} plugin(s): {', '.join(plugins)}" if plugins else ""))
     def rewrite():
-        n = 0
+        changed = []
         for p in path_files(old):
             try:
                 text = p.read_text(encoding="utf-8")
@@ -140,11 +160,84 @@ def rename_stages(plan, old: Path):
             new = rx.sub(lambda m: done[m.group(1)], text)
             if new != text:
                 p.write_text(new, encoding="utf-8")
-                n += 1
-        print(f"      paths rewritten in {n} file(s)")
-    plan.do("paths in notes, bases, canvases and Obsidian settings follow the new folder names", rewrite)
+                changed.append(p.relative_to(old).as_posix())
+        plugins = [c for c in changed if c.startswith(".obsidian/plugins/")]
+        print(f"      paths rewritten in {len(changed)} file(s)")
+        for c in plugins:
+            print(f"      plugin settings: {c}")
+        plan.report += [f"rewritten: {c}" for c in changed]
+    plan.do("paths in notes, bases, canvases, Obsidian and plugin settings and the folder's tools follow the new folder names", rewrite)
     for text, fn in tidies:
         plan.do(text, fn)
+
+
+def schema_colours(plan, old: Path):
+    """The schema learns the colours and the stages of 2 December 2026, by adding only: a `palette` when it has none, a
+    `color` on each type that has none (the shipped one's), and the Journal, the Inbox and the Daily Notes in Input.
+    Nothing the person set is changed; the shipped schema still lands beside it as schema.json.update."""
+    mine_p, ship_p = old / "_System/schema.json", NEW / "_System/schema.json"
+    if not mine_p.is_file() or not ship_p.is_file():
+        return
+    try:
+        mine, ship = json.loads(mine_p.read_text(encoding="utf-8")), json.loads(ship_p.read_text(encoding="utf-8"))
+    except (ValueError, OSError):
+        plan.note("_System/schema.json could not be read, so it did not learn the colours of the types; compare it with schema.json.update.")
+        return
+    stages = mine.get("stages") if isinstance(mine.get("stages"), dict) else None
+    want_input = [f for f in (ship.get("stages", {}).get("input", {}).get("folders") or [])]
+    changes = []
+    if "palette" not in mine and "palette" in ship:
+        changes.append("a palette")
+    types = mine.get("types") if isinstance(mine.get("types"), dict) else {}
+    coloured = [k for k, v in types.items() if isinstance(v, dict) and "color" not in v and isinstance(ship.get("types", {}).get(k), dict)
+                and "color" in ship["types"][k]]
+    if coloured:
+        changes.append(f"a colour for {len(coloured)} type(s)")
+    moved = []
+    if stages and isinstance(stages.get("input"), dict):
+        for f in want_input:
+            if f in (stages["input"].get("folders") or []):
+                continue
+            home = next((k for k, st in stages.items() if isinstance(st, dict) and f in (st.get("folders") or [])), None)
+            if home or (old / f).is_dir() or any(f == now for _, now in FOLDER_ORDER):
+                moved.append((f, home))
+        if moved:
+            changes.append("Input: " + ", ".join(f for f, _ in moved))
+    if not changes:
+        return
+    def apply():
+        s = json.loads(mine_p.read_text(encoding="utf-8"))
+        out = {}
+        for k, v in s.items():
+            out[k] = v
+            if k == "stages" and "palette" not in s and "palette" in ship:
+                out["palette"] = ship["palette"]
+        if "palette" not in out and "palette" in ship:
+            out["palette"] = ship["palette"]
+        for k in coloured:
+            spec, new = out["types"][k], {}
+            for f, v in spec.items():
+                new[f] = v
+                if f == "icon":
+                    new["color"] = ship["types"][k]["color"]
+            new.setdefault("color", ship["types"][k]["color"])
+            out["types"][k] = new
+        st = out.get("stages") or {}
+        for f, home in moved:
+            if home and home != "input":
+                st[home]["folders"] = [x for x in st[home]["folders"] if x != f]
+            st["input"].setdefault("folders", []).append(f)
+        if moved:
+            st["input"]["folders"] = sorted(st["input"]["folders"])
+        mine_p.write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    plan.do("_System/schema.json learns " + "; ".join(changes) + " (added only)", apply)
+
+
+def _names(p: Path, rx) -> bool:
+    try:
+        return bool(rx.search(p.read_text(encoding="utf-8")))
+    except (UnicodeDecodeError, OSError):
+        return False
 
 
 def at(old: Path, new_name: str) -> Path:
@@ -157,7 +250,7 @@ def at(old: Path, new_name: str) -> Path:
 
 class Plan:
     def __init__(self, live):
-        self.live, self.steps, self.notes = live, [], []
+        self.live, self.steps, self.notes, self.report = live, [], [], []
 
     def do(self, text, fn=None):
         self.steps.append(text)
@@ -207,7 +300,7 @@ def main():
     ap.add_argument("--move-env", action="store_true")
     a = ap.parse_args()
     old = Path(a.folder).expanduser().resolve()
-    if not any((old / d).is_dir() for d in ("02 My Life", "04 Notes", "02 Inner World", "04 Inner World")):
+    if not any((old / d).is_dir() for d in ("03 My Life", "02 My Life", "04 Notes", "02 Inner World", "04 Inner World")):
         sys.exit(f"FAIL {old} does not look like an ICOR for Life folder (no My Life, no Inner World)")
     if old == NEW:
         sys.exit("FAIL that is the 3.0 download itself; give the folder you want to bring to 3.0")
@@ -221,8 +314,9 @@ def main():
     plan = Plan(a.live)
     print(f"{'Bringing' if a.live else 'Would bring'} {old} (ICOR for Life {version}{', with a myPKA team' if team else ''}) to 3.0\n")
 
-    # 0. the folders follow the ICOR stages
+    # 0. the folders follow the ICOR stages, and the schema learns the colours of 2 December 2026
     rename_stages(plan, old)
+    schema_colours(plan, old)
     # 1. what every device needs; the skills moved from _System/Skills to 09 AI/Skills (2026-11-28), with any change of yours
     if (old / "_System/Skills").is_dir() and not (old / "09 AI/Skills").exists():
         def move_skills():
@@ -332,9 +426,9 @@ def main():
     elif refs:
         plan.note(f"{len(refs)} reference note(s) in 04 Notes. Run again with --sources to make them sources "
                   "in 06 Sources.")
-    inbox = old / "01 Inbox/Outer World"
+    inbox = at(old, "00 Inbox") / "Outer World"
     if inbox.is_dir() and any(p.suffix == ".md" and p.name != "README.md" and "archive" not in p.parts for p in inbox.rglob("*.md")):
-        plan.note("01 Inbox/Outer World still holds clips: process them (skill process-outer-world), then the folder can go.")
+        plan.note("00 Inbox/Outer World still holds clips: process them (skill process-outer-world), then the folder can go.")
 
     # 8. the version
     def bump():
@@ -362,7 +456,7 @@ def main():
     if a.live:
         log = old / ".icor-for-life/migrate-to-3.log"
         log.parent.mkdir(parents=True, exist_ok=True)
-        log.write_text("\n".join(plan.steps + [""] + plan.notes) + "\n", encoding="utf-8")
+        log.write_text("\n".join(plan.steps + [""] + plan.notes + [""] + plan.report) + "\n", encoding="utf-8")
         print(f"\nOK done; the list is in {log.relative_to(old)}")
     else:
         print("\nOK nothing changed. Run again with --live to do it.")

@@ -1,10 +1,10 @@
 ---
 name: process-handwriting
-description: Help the person process a handwritten note from ICOR Ink (type `handwriting`, waiting in 01 Inbox) - read the handwriting word for word, describe sketches, diagrams and pictures, write that under `## AI Expansion`, then link the note as context to the note or Workbench project it belongs to, or archive it. Only when they ask. Use when they say "read my handwriting", "process my handwritten notes", "what did I write here?", or ICOR AI Chat hands over a handwritten note.
+description: Help the person process a handwritten note from ICOR Ink (type `handwriting`, waiting in 00 Inbox) - read the handwriting word for word, describe sketches, diagrams and pictures, write that under `## AI Expansion`, then link the note as context to the note or Workbench project it belongs to, or archive it. Only when they ask. Use when they say "read my handwriting", "process my handwritten notes", "what did I write here?", or ICOR AI Chat hands over a handwritten note.
 ---
 # Process a handwritten note
 
-A handwritten note is a note of type `handwriting` (`_System/schema.json`): new ones wait in `01 Inbox/`, archived ones live in `04 Notes/Handwriting/`. The note's `ink_file` links to an SVG in `10 Files/Images/Handwriting/` that holds the strokes; ICOR Ink's Read with AI also leaves a PNG of the ink beside it. **The strokes are the person's words: you never change, redraw or delete them**, and you never edit the SVG. What you add goes under `## AI Expansion` in the note, beside the ink, never instead of it. Processing happens only when they ask.
+A handwritten note is a note of type `handwriting` (`_System/schema.json`): new ones wait in `00 Inbox/`, archived ones live in `04 Notes/Handwriting/`. The note's `ink_file` links to an SVG in `10 Files/Images/Handwriting/` that holds the strokes; ICOR Ink's Read with AI also leaves a PNG of the ink beside it. **The strokes are the person's words: you never change, redraw or delete them**, and you never edit the SVG. What you add goes under `## AI Expansion` in the note, beside the ink, never instead of it. Processing happens only when they ask.
 
 1. **Find the notes.** The one they name or the one handed over; else list the unprocessed ones (`type: handwriting`, `processed` not true) and ask which. Never read further than they asked.
 2. **Look at the ink.** Read the PNG beside the SVG (`<ink file name>.png`). No PNG: ask them to press Process, Read with AI in ICOR Ink, or read the SVG as an image if your tools can.

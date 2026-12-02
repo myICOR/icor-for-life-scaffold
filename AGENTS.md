@@ -27,7 +27,7 @@ What you may do on your own, and what needs the person's OK first. The person ca
 | On your own | Ask first | Never |
 | --- | --- | --- |
 | read anything in the folder (except `.env`) | move, rename or delete anything the person made | change `AboutMe.md` |
-| create what a skill says to create: a note, a journal entry, a source, an object, a Workbench folder | change the structure: `_System/schema.json`, a template, a new type or field | write in `00 Daily Notes/` or edit `07 Planner/` |
+| create what a skill says to create: a note, a journal entry, a source, an object, a Workbench folder | change the structure: `_System/schema.json`, a template, a new type or field | write in `01 Daily Notes/` or edit `07 Planner/` |
 | add links and fill empty fields on a note you just made | change a note the person wrote, beyond adding a link | edit an earlier log entry |
 | write the AI log, `Memory.md` and `Decisions.md` (a decision the person just made) | send, post or publish anything outside the folder (an email, a message, a post, a release) | read `.env` out loud, or copy a secret anywhere |
 | run the tools in `_System/Tools/` that only read or check | run a tool that rewrites many notes, or a repair; install or remove a plugin | spend money or accept terms for the person |
@@ -38,10 +38,10 @@ The numbered folders follow the ICOR stages (`stages` in `_System/schema.json`):
 
 | Stage | Folder | What lives there |
 | --- | --- | --- |
-| Input | `00 Daily Notes/YYYY/MM/` | the person's raw writing: one note a day and quick scratch notes. **Never edit or mark it.** Read it; carry a piece on when they ask |
-| Input | `01 Inbox/` | scans (`Scanner Inbox/`) and anything not yet sorted |
-| Control | `02 My Life/` | the map of the person's life: `Key Elements/`, `Goals/`, `Projects/`, `Topics/`, `Habits/` |
-| Input | `03 Journal/YYYY/MM/` | their journal entries, by date |
+| Input | `00 Inbox/` | scans (`Scanner Inbox/`) and anything not yet sorted |
+| Input | `01 Daily Notes/YYYY/MM/` | the person's raw writing: one note a day and quick scratch notes. **Never edit or mark it.** Read it; carry a piece on when they ask |
+| Input | `02 Journal/YYYY/MM/` | their journal entries, by date |
+| Control | `03 My Life/` | the map of the person's life: `Key Elements/`, `Goals/`, `Projects/`, `Topics/`, `Habits/` |
 | Control | `04 Notes/` | their knowledge: ideas, outlines, drafts, documents, `Meetings/`, `Highlights/`, `ICOR Journey Notes/`, `Artifacts/`, `Videos/` |
 | Control | `05 Contacts/` | `People/` and `Companies/` |
 | Control | `06 Sources/` | **what others made**: one `source` note per book, article, video, podcast, post or paper, with highlights |
@@ -54,18 +54,18 @@ The numbered folders follow the ICOR stages (`stages` in `_System/schema.json`):
 
 **Inner World and Outer World** are how the folders split, not folders of their own: `02` to `05` are what went through the person (their Inner World), `06 Sources` is what others made (the Outer World).
 
-**My Life** (`02 My Life/`) is the map of the person's life: **Key Elements** (the big areas, like Health or Family), **Goals** (outcomes in a Key Element), **Projects** (work that serves a goal), **Topics** (subjects they follow) and **Habits**. Almost everything you file links to something on this map.
+**My Life** (`03 My Life/`) is the map of the person's life: **Key Elements** (the big areas, like Health or Family), **Goals** (outcomes in a Key Element), **Projects** (work that serves a goal), **Topics** (subjects they follow) and **Habits**. Almost everything you file links to something on this map.
 
 ## What goes where
 
-- **The person wrote it, and it has a date as its identity** (what happened, what they thought): a journal entry, `03 Journal/YYYY/MM/YYYY-MM-DD_<slug>.md`, one of four types: interaction, note, thought, milestone.
+- **The person wrote it, and it has a date as its identity** (what happened, what they thought): a journal entry, `02 Journal/YYYY/MM/YYYY-MM-DD_<slug>.md`, one of four types: interaction, note, thought, milestone.
 - **The person's knowledge with a subject that keeps changing** (an idea, an outline, meeting notes, a draft): a note in `04 Notes/`, linked to its project, Key Element or topic.
 - **Someone else made it** (a book, an article, a video, a podcast, a post): a `source` in `06 Sources/`, linked to what it serves. When the person keeps its file (a PDF of the article or paper), the file goes in `10 Files/Documents/` and the source's `source_file` links to it, with no `document` note beside it: ICOR PDF Annotation then links every highlight in that PDF back to the source. The person's own thought about it is a journal entry or note that links to the source.
 - **A fact about a person or company**: a property on their note in `05 Contacts/`. The conversation itself is a journal entry of type `interaction` that links to them.
 - **A file you keep**: the file in `10 Files/Documents/`, a `document` note in `04 Notes/` pointing at it.
 - **A video you keep** (a screen recording, a clip you filmed, a call or a talk): the file in `10 Files/Videos/`, a `video` note in `04 Notes/Videos/` that points at it with `source_file` and links to who and what it is about. A video someone else published is a `source`. Never put a video in `10 Files/Images/`.
 - **A page you ask the AI to build** (a dashboard, a small website, a mockup, an explainer, a chart): one self-contained page, an `artifact` note in `04 Notes/Artifacts/<Title>/` with `index.html` beside it, linked to what it serves. A throwaway mockup stays in the Workbench. No rows from the health or finance databases inside it.
-- **A goal, project, topic, habit or area of life**: one note in `02 My Life/`, short; the material links to it.
+- **A goal, project, topic, habit or area of life**: one note in `03 My Life/`, short; the material links to it.
 - **Work not done yet** (a draft in several files, a sketch, research for a decision): a dated folder in `08 Workbench/`, with a `brief.md` first (what it is, the My Life item it serves as a link, the next step). Anything goes inside; nothing in it is checked. Heavy and generated files go in its hidden `.work/` folder, so they stay off the phone.
 
 ## Where a capture lands
@@ -74,8 +74,8 @@ The person and the AI decide alike: a capture lands in one place first, and is c
 
 | What comes in | Where it lands first | Who puts it there |
 | --- | --- | --- |
-| a quick thought, a line, something to sort out later | today's daily note, `00 Daily Notes/YYYY/MM/YYYY-MM-DD.md` | the person (the AI never writes there) |
-| handwriting, a scan, anything not sorted yet | `01 Inbox/` (scans in `01 Inbox/Scanner Inbox/`) | ICOR Ink, the scanner, the person, or the AI |
+| a quick thought, a line, something to sort out later | today's daily note, `01 Daily Notes/YYYY/MM/YYYY-MM-DD.md` | the person (the AI never writes there) |
+| handwriting, a scan, anything not sorted yet | `00 Inbox/` (scans in `00 Inbox/Scanner Inbox/`) | ICOR Ink, the scanner, the person, or the AI |
 | a web page, an article, a video, a post | a `source` in `06 Sources/` | the Web Clipper, Readwise, or the AI with `new-entity.py source` |
 | a highlight in a PDF | `04 Notes/Highlights/<PDF>/`, linked to the PDF | ICOR PDF Annotation |
 | a task | ICOR Planner, in `07 Planner/` | the person, or the AI with `in-obsidian.py add-task` |
@@ -91,7 +91,7 @@ The person works in Obsidian while you work in the folder. Go through the runnin
 
 ## Where files go
 
-**Never write in the top folder.** It holds only `README.md`, `AGENTS.md`, `AboutMe.md`, `LICENSE.md` and the numbered folders. Every file has its folder; if you are unsure, `01 Inbox/` is the folder for "not sorted yet".
+**Never write in the top folder.** It holds only `README.md`, `AGENTS.md`, `AboutMe.md`, `LICENSE.md` and the numbered folders. Every file has its folder; if you are unsure, `00 Inbox/` is the folder for "not sorted yet".
 
 | A file that is | Goes in |
 | --- | --- |
@@ -99,10 +99,10 @@ The person works in Obsidian while you work in the folder. Go through the runnin
 | a video, a screen recording, a clip (`.mp4`, `.mov`, `.m4v`, `.webm`) | `10 Files/Videos/` (and a `video` note in `04 Notes/Videos/`) |
 | a recording, a voice memo, a sound | `10 Files/Audio/` |
 | a PDF, an office file, an e-book, a spreadsheet you keep | `10 Files/Documents/` (and a `document` note in `04 Notes/`) |
-| a scan still to be filed | `01 Inbox/Scanner Inbox/` |
-| a note | the folder of its type in `_System/schema.json` (made with `new-entity.py`); unsorted: `01 Inbox/` |
+| a scan still to be filed | `00 Inbox/Scanner Inbox/` |
+| a note | the folder of its type in `_System/schema.json` (made with `new-entity.py`); unsorted: `00 Inbox/` |
 
-The full list of extensions per folder is `files` in `_System/schema.json`. A file whose extension is not there goes to `01 Inbox/`.
+The full list of extensions per folder is `files` in `_System/schema.json`. A file whose extension is not there goes to `00 Inbox/`.
 
 Never make a new folder next to the numbered folders. In Obsidian the Objects plugin moves anything that lands in the top folder to its place; in Claude Code a hook (`_System/Tools/guard-paths.py`) refuses the write and says where it belongs; the tools in `_System/Tools/` refuse a top-level path too.
 
@@ -154,7 +154,7 @@ In Obsidian, the **ICOR Objects** plugin enforces the same schema for the person
 - `.obsidian/`: the person's Obsidian settings, plugins and theme.
 - `.icor-for-life/`: this computer's machine files and `.env` (API keys). Never read `.env` out loud or copy it.
 - `07 Planner/`: the Planner plugin's notes.
-- `00 Daily Notes/`: read it, never write in it.
+- `01 Daily Notes/`: read it, never write in it.
 - `09 AI/Log/`: add today's entries; never change an earlier one.
 - `AboutMe.md`: the person's own page, read-only. Read it and take it into account; never write it, even when asked to: tell the person what to add and let them write it. What you learn about how they like you to work goes in `09 AI/Memory.md`.
 - The top folder: nothing new goes there (see "Where files go").

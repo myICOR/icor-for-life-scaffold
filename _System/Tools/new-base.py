@@ -142,7 +142,7 @@ REGISTRY = {
     # "which projects am I focused on" and "what are my key elements", and
     # they are edited as rows, which is exactly the decision test.
     "goal": {
-        "folder": "02 My Life/Goals",
+        "folder": "03 My Life/Goals",
         "base": "Goals.base",
         "view": "Goals",
         "type_value": "goal",
@@ -164,7 +164,7 @@ REGISTRY = {
         ],
     },
     "project": {
-        "folder": "02 My Life/Projects",
+        "folder": "03 My Life/Projects",
         "base": "Projects.base",
         "view": "Projects",
         "type_value": "project",
@@ -232,7 +232,7 @@ REGISTRY = {
         ],
     },
     "key-element": {
-        "folder": "02 My Life/Key Elements",
+        "folder": "03 My Life/Key Elements",
         "base": "Key Elements.base",
         "view": "Key Elements",
         "type_value": "key-element",
@@ -244,7 +244,7 @@ REGISTRY = {
         "cards_image": None,
     },
     "topic": {
-        "folder": "02 My Life/Topics",
+        "folder": "03 My Life/Topics",
         "base": "Topics.base",
         "view": "Topics",
         "type_value": "topic",
@@ -262,7 +262,7 @@ REGISTRY = {
         ],
     },
     "habit": {
-        "folder": "02 My Life/Habits",
+        "folder": "03 My Life/Habits",
         "base": "Habits.base",
         "view": "Habits",
         "type_value": "habit",

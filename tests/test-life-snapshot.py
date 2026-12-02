@@ -122,18 +122,18 @@ def write(root, rel, text):
 
 
 def rooms(root, planner=True, scratchpad=True, goals=True, notes=True):
-    made = ["02 My Life/Projects",
-            "02 My Life/Key Elements",
-            "02 My Life/Topics",
-            "03 Journal"]
+    made = ["03 My Life/Projects",
+            "03 My Life/Key Elements",
+            "03 My Life/Topics",
+            "02 Journal"]
     if goals:
-        made.append("02 My Life/Goals")
+        made.append("03 My Life/Goals")
     if notes:
         made.append("04 Notes")
     if planner:
         made.append("07 Planner/Todoist")
     if scratchpad:
-        made.append("00 Daily Notes")
+        made.append("01 Daily Notes")
     for d in made:
         (root / d).mkdir(parents=True, exist_ok=True)
 
@@ -141,7 +141,7 @@ def rooms(root, planner=True, scratchpad=True, goals=True, notes=True):
 def journal(root, offset, slug, front_extra="", body=""):
     d = day(offset)
     y, m = d[:4], d[5:7]
-    write(root, "03 Journal/%s/%s/%s-%s.md" % (y, m, d, slug),
+    write(root, "02 Journal/%s/%s/%s-%s.md" % (y, m, d, slug),
           "---\ntype: journal\ndate: %s\n%s---\n%s\n" % (d, front_extra, body))
 
 
@@ -182,7 +182,7 @@ with tempfile.TemporaryDirectory() as td:
     V = TD / "attention"
     rooms(V)
     for t in ("Topic A", "Topic B", "Topic C", "Topic D"):
-        write(V, "02 My Life/Topics/%s.md" % t,
+        write(V, "03 My Life/Topics/%s.md" % t,
               "---\ntype: topic\n---\n")
     journal(V, 3, "a-one", "linked_topics: [\"[[Topic A]]\"]\n")
     journal(V, 10, "a-two", "linked_topics: [\"[[Topic A]]\"]\n")
@@ -194,7 +194,7 @@ with tempfile.TemporaryDirectory() as td:
     write(V, "06 AI Team/AI Team Knowledge/Session Logs/2026/09/log.md",
           "---\ndate: %s\n---\nWorked on [[Topic C]] all day.\n" % day(1))
     # negative control: a touched file is not an attended file
-    p = write(V, "02 My Life/Topics/Topic D.md",
+    p = write(V, "03 My Life/Topics/Topic D.md",
               "---\ntype: topic\n---\n")
     os.utime(p, (time.time(), time.time()))
 
@@ -225,8 +225,8 @@ with tempfile.TemporaryDirectory() as td:
     print("double counting")
     V = TD / "scratchpad"
     rooms(V)
-    write(V, "02 My Life/Topics/Topic B.md", "---\ntype: topic\n---\n")
-    write(V, "00 Daily Notes/%s.md" % day(2), "thinking about [[Topic B]]\n")
+    write(V, "03 My Life/Topics/Topic B.md", "---\ntype: topic\n---\n")
+    write(V, "01 Daily Notes/%s.md" % day(2), "thinking about [[Topic B]]\n")
     journal(V, 2, "from-the-pad", "linked_topics: [\"[[Topic B]]\"]\n")
     rep, r = snap(V)
     b = by_name(rep["topics"]["hot"], "Topic B") if rep else None
@@ -238,8 +238,8 @@ with tempfile.TemporaryDirectory() as td:
 
     V = TD / "scratchpad-raw"
     rooms(V)
-    write(V, "02 My Life/Topics/Topic B.md", "---\ntype: topic\n---\n")
-    write(V, "00 Daily Notes/%s.md" % day(2), "thinking about [[Topic B]]\n")
+    write(V, "03 My Life/Topics/Topic B.md", "---\ntype: topic\n---\n")
+    write(V, "01 Daily Notes/%s.md" % day(2), "thinking about [[Topic B]]\n")
     rep, r = snap(V)
     b = by_name(rep["topics"]["hot"], "Topic B") if rep else None
     check("an UNPROCESSED scratchpad is counted while it is raw",
@@ -252,7 +252,7 @@ with tempfile.TemporaryDirectory() as td:
     print("link shapes")
     V = TD / "shapes"
     rooms(V)
-    write(V, "02 My Life/Topics/scaffold-over-model.md",
+    write(V, "03 My Life/Topics/scaffold-over-model.md",
           "---\nname: Scaffold over model\n---\n")
     journal(V, 1, "slug-shape", "linked_topics:\n  - scaffold-over-model\n")
     journal(V, 2, "wikilink-shape",
@@ -268,7 +268,7 @@ with tempfile.TemporaryDirectory() as td:
     V = TD / "focus"
     rooms(V)
     for i, rank in enumerate((1, 2, 3, 3), start=1):
-        write(V, "02 My Life/Projects/P%d.md" % i,
+        write(V, "03 My Life/Projects/P%d.md" % i,
               "---\ntype: project\nstatus: active\nfocus_rank: %d\n---\n" % rank)
     rep, r = snap(V)
     ids = [f["id"] for f in rep["findings"]] if rep else []
@@ -287,7 +287,7 @@ with tempfile.TemporaryDirectory() as td:
 
     V = TD / "focus-none"
     rooms(V)
-    write(V, "02 My Life/Projects/P1.md",
+    write(V, "03 My Life/Projects/P1.md",
           "---\ntype: project\nstatus: active\n---\n")
     rep, r = snap(V)
     check("no rank anywhere: focus[] empty and degraded names focus_rank",
@@ -297,7 +297,7 @@ with tempfile.TemporaryDirectory() as td:
 
     V = TD / "focus-paused"
     rooms(V)
-    write(V, "02 My Life/Projects/P1.md",
+    write(V, "03 My Life/Projects/P1.md",
           "---\ntype: project\nstatus: paused\nfocus_rank: 1\n---\n")
     rep, r = snap(V)
     check("focus_rank_not_active fires on a paused project",
@@ -308,13 +308,13 @@ with tempfile.TemporaryDirectory() as td:
     print("goals")
     V = TD / "goals"
     rooms(V)
-    write(V, "02 My Life/Goals/Late.md",
+    write(V, "03 My Life/Goals/Late.md",
           "---\ntype: goal\nstatus: active\ntarget_date: %s\n---\n" % day(30))
-    write(V, "02 My Life/Goals/Later.md",
+    write(V, "03 My Life/Goals/Later.md",
           "---\ntype: goal\nstatus: active\ntarget_date: %s\n---\n" % day(-10))
-    write(V, "02 My Life/Goals/Someday.md",
+    write(V, "03 My Life/Goals/Someday.md",
           "---\ntype: goal\nstatus: active\ntarget_date:\n---\n")
-    write(V, "02 My Life/Goals/Done.md",
+    write(V, "03 My Life/Goals/Done.md",
           "---\ntype: goal\nstatus: achieved\n---\n")
     rep, r = snap(V)
     check("a closed goal is not open", len(rep["goals"]["open"]) == 3,
@@ -332,16 +332,16 @@ with tempfile.TemporaryDirectory() as td:
     print("goal carriers")
     V = TD / "carriers"
     rooms(V)
-    write(V, "02 My Life/Goals/Floor.md",
+    write(V, "03 My Life/Goals/Floor.md",
           "---\ntype: goal\nstatus: active\n"
           "linked_projects:\n  - podcast-relaunch\n"
           "linked_habits:\n  - weekly-cadence\n"
           "linked_workstreams:\n  - WS-013-video-publishing-lifecycle\n"
           "linked_topics:\n  - revenue-growth\n---\n")
-    write(V, "02 My Life/Goals/Public.md",
+    write(V, "03 My Life/Goals/Public.md",
           "---\ntype: goal\nstatus: not-achieved\n"
           "workstreams: [\"[[WS-1002-weekly-review|WS-1002]]\"]\n---\n")
-    write(V, "02 My Life/Goals/Plain.md",
+    write(V, "03 My Life/Goals/Plain.md",
           "---\ntype: goal\nstatus: active\n---\n")
     rep, r = snap(V)
     floor = by_name(rep["goals"]["open"], "Floor")
@@ -472,14 +472,14 @@ with tempfile.TemporaryDirectory() as td:
     V = TD / "not-a-vault"
     V.mkdir()
     r = run(V, "--json", "--write")
-    check("a root without '02 My Life' exits 1", r.returncode == 1,
+    check("a root without '03 My Life' exits 1", r.returncode == 1,
           str(r.returncode))
     check("and writes no file",
           not (V / ".icor-for-life/scripts/snapshot.json").exists())
 
     V = TD / "secret"
     rooms(V)
-    write(V, "02 My Life/Goals/Ship it.md",
+    write(V, "03 My Life/Goals/Ship it.md",
           "---\ntype: goal\nstatus: active\n"
           "name: \"ship with sk-abcdefghijklmnopqrstuvwxyz012345\"\n---\n")
     r = run(V, "--write")
@@ -496,9 +496,9 @@ with tempfile.TemporaryDirectory() as td:
     print("write, brief, staleness")
     V = TD / "write"
     rooms(V)
-    write(V, "02 My Life/Goals/Run a marathon.md",
+    write(V, "03 My Life/Goals/Run a marathon.md",
           "---\ntype: goal\nstatus: not-achieved\nkey_elements: [\"[[Health]]\"]\n---\n")
-    write(V, "02 My Life/Key Elements/Health.md",
+    write(V, "03 My Life/Key Elements/Health.md",
           "---\ntype: key-element\n---\n")
     r = run(V, "--write")
     dest = V / ".icor-for-life/scripts/snapshot.json"
@@ -834,7 +834,7 @@ with tempfile.TemporaryDirectory() as td:
     print("set-property.py")
     V = TD / "sp"
     rooms(V)
-    proj = write(V, "02 My Life/Projects/Alpha.md",
+    proj = write(V, "03 My Life/Projects/Alpha.md",
                  "---\ntype: project\nstatus: active\ngoal: \"[[G]]\"\n---\nbody\n")
     r = sp(V, str(proj), "focus_rank", "1")
     check("focus_rank 1 is written",
@@ -863,7 +863,7 @@ with tempfile.TemporaryDirectory() as td:
     check("--dry writes nothing",
           "focus_rank" not in proj.read_text(encoding="utf-8"), r.stdout)
 
-    crlf_proj = V / "02 My Life/Projects/Beta.md"
+    crlf_proj = V / "03 My Life/Projects/Beta.md"
     crlf_proj.write_bytes(b"---\r\ntype: project\r\nstatus: active\r\n---\r\nbody\r\n")
     sp(V, str(crlf_proj), "focus_rank", "3")
     raw = crlf_proj.read_bytes()
@@ -885,8 +885,8 @@ with tempfile.TemporaryDirectory() as td:
         smuggled = outside / "smuggled-goal.md"
         smuggled.write_text("---\ntype: goal\nname: Text from outside the vault\n"
                             "status: not-achieved\n---\nbody\n", encoding="utf-8")
-        os.symlink(smuggled, V / "02 My Life/Goals/Innocent.md")
-        write(V, "02 My Life/Goals/Real.md",
+        os.symlink(smuggled, V / "03 My Life/Goals/Innocent.md")
+        write(V, "03 My Life/Goals/Real.md",
               "---\ntype: goal\nname: A real goal\nstatus: not-achieved\n---\n")
         rep, r = snap(V)
         names = [g["name"] for g in rep["goals"]["open"]]
@@ -898,7 +898,7 @@ with tempfile.TemporaryDirectory() as td:
         V = TD / "symlink-journal"
         rooms(V)
         d = TODAY.isoformat()
-        month = V / "03 Journal" / d[:4] / d[5:7]
+        month = V / "02 Journal" / d[:4] / d[5:7]
         month.mkdir(parents=True, exist_ok=True)
         os.symlink(smuggled, month / ("%s-smuggled.md" % d))
         rep, r = snap(V)
@@ -926,13 +926,13 @@ with tempfile.TemporaryDirectory() as td:
     print("carriers")
     V = TD / "carriers"
     rooms(V)
-    write(V, "02 My Life/Goals/Run a marathon.md", "---\ntype: goal\nstatus: not-achieved\nkey_elements: [\"[[Health]]\"]\n---\n")
-    write(V, "02 My Life/Goals/Learn Spanish.md", "---\ntype: goal\nstatus: not-achieved\n---\n")
-    write(V, "02 My Life/Projects/Spring training.md", "---\ntype: project\nstatus: active\ngoal: \"[[Run a marathon]]\"\n---\n")
-    write(V, "02 My Life/Projects/Old plan.md", "---\ntype: project\nstatus: dropped\ngoal: \"[[Run a marathon]]\"\n---\n")
-    write(V, "02 My Life/Habits/Morning run.md", "---\ntype: habit\nstatus: active\ngoals: [\"[[Run a marathon]]\"]\n---\n")
-    write(V, "02 My Life/Habits/Stretching.md", "---\ntype: habit\nstatus: abandoned\ngoals: [\"[[Run a marathon]]\"]\n---\n")
-    write(V, "02 My Life/Projects/Someday plan.md", "---\ntype: project\nstatus: draft\ngoal: \"[[Run a marathon]]\"\nfocus_rank: 2\n---\n")
+    write(V, "03 My Life/Goals/Run a marathon.md", "---\ntype: goal\nstatus: not-achieved\nkey_elements: [\"[[Health]]\"]\n---\n")
+    write(V, "03 My Life/Goals/Learn Spanish.md", "---\ntype: goal\nstatus: not-achieved\n---\n")
+    write(V, "03 My Life/Projects/Spring training.md", "---\ntype: project\nstatus: active\ngoal: \"[[Run a marathon]]\"\n---\n")
+    write(V, "03 My Life/Projects/Old plan.md", "---\ntype: project\nstatus: dropped\ngoal: \"[[Run a marathon]]\"\n---\n")
+    write(V, "03 My Life/Habits/Morning run.md", "---\ntype: habit\nstatus: active\ngoals: [\"[[Run a marathon]]\"]\n---\n")
+    write(V, "03 My Life/Habits/Stretching.md", "---\ntype: habit\nstatus: abandoned\ngoals: [\"[[Run a marathon]]\"]\n---\n")
+    write(V, "03 My Life/Projects/Someday plan.md", "---\ntype: project\nstatus: draft\ngoal: \"[[Run a marathon]]\"\nfocus_rank: 2\n---\n")
     rep, r = snap(V)
     g = {x["name"]: x["carriers"] for x in rep["goals"]["open"]} if rep else {}
     check("an open project that names the goal carries it; a dropped one does not",
@@ -951,23 +951,23 @@ with tempfile.TemporaryDirectory() as td:
     print("topics in focus")
     V = TD / "in-focus"
     rooms(V)
-    write(V, "02 My Life/Topics/Running.md", "---\ntype: topic\nin_focus: true\n---\n")
-    write(V, "02 My Life/Topics/Cooking.md", "---\ntype: topic\nin_focus: false\n---\n")
-    write(V, "02 My Life/Topics/Gardening.md", "---\ntype: topic\n---\n")
+    write(V, "03 My Life/Topics/Running.md", "---\ntype: topic\nin_focus: true\n---\n")
+    write(V, "03 My Life/Topics/Cooking.md", "---\ntype: topic\nin_focus: false\n---\n")
+    write(V, "03 My Life/Topics/Gardening.md", "---\ntype: topic\n---\n")
     rep, r = snap(V)
     tif = [t["name"] for t in rep["topics"]["in_focus"]] if rep else None
     check("a topic with in_focus: true is in focus; false or missing is not", tif == ["Running"], str(tif))
     r = run(V, "--brief")
     check("the brief names the Topics in focus", "Topics in focus this quarter: Running" in r.stdout, r.stdout)
     for t in ("Cooking", "Gardening", "Reading"):
-        write(V, "02 My Life/Topics/%s.md" % t, "---\ntype: topic\nin_focus: true\n---\n")
+        write(V, "03 My Life/Topics/%s.md" % t, "---\ntype: topic\nin_focus: true\n---\n")
     rep, r = snap(V)
     check("four in focus: all reported, and a finding says at most three",
           rep and len(rep["topics"]["in_focus"]) == 4
           and any(f["id"] == "topics_in_focus_over_max" for f in rep["findings"]), str(rep and rep["findings"]))
     V = TD / "no-focus"
     rooms(V)
-    write(V, "02 My Life/Topics/Running.md", "---\ntype: topic\n---\n")
+    write(V, "03 My Life/Topics/Running.md", "---\ntype: topic\n---\n")
     r = run(V, "--brief")
     check("none chosen: the brief points at the quarterly review", "none chosen (skill quarterly-review)" in r.stdout, r.stdout)
 

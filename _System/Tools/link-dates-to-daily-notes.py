@@ -18,11 +18,11 @@ operating records stay bare, and the daily notes never fill up with the
 team's housekeeping.
 
   IN   the body (after the closing frontmatter ---) of .md files under
-       02 My Life/, 03 Journal/, 04 Notes/ and 05 Contacts/. Nothing else.
+       03 My Life/, 02 Journal/, 04 Notes/ and 05 Contacts/. Nothing else.
   OUT  all of 06 AI Team/ without exception: session logs, specialist
        journals, Team Knowledge, SOPs, Guidelines, Workstreams, Tasks,
-       Templates, Scripts, AI Sessions. Also 00 Daily Notes/ itself,
-       01 Inbox/ (captures and their archive), 07 Planner/, 10 Files/ and
+       Templates, Scripts, AI Sessions. Also 01 Daily Notes/ itself,
+       00 Inbox/ (captures and their archive), 07 Planner/, 10 Files/ and
        11 Databases/.
   Inside those rooms, still OUT: YAML frontmatter (typed dates are
        data, GL-1002); fenced and inline code; anything already inside
@@ -34,7 +34,7 @@ team's housekeeping.
        2026-09-11.md); any path segment starting with _ (archives,
        snapshots, _files); INDEX.md; .obsidian/; node_modules/.
 
-Hard rule 1 is why 01 Inbox/, blockquotes and Original Text are out: what
+Hard rule 1 is why 00 Inbox/, blockquotes and Original Text are out: what
 the user wrote in a capture or in the Original Text section is never
 edited, not even by two pairs of brackets (member report, myPKA 7.0.1 /
 ICOR for Life 2.2.1, item 1).
@@ -116,12 +116,12 @@ URL = re.compile(r"(?:https?://|www\.)\S+")
 # The rooms the user writes in and the script may write to. The daily note
 # is a timeline of the user's life and work, so this list IS the rule, not
 # an optimisation of it: 06 AI Team/ is the team's operating record and
-# never links in. 01 Inbox/ is the user's too, but every file in it is a
+# never links in. 00 Inbox/ is the user's too, but every file in it is a
 # capture or an archived capture, and hard rule 1 says a capture is never
 # edited, so the inbox is out (2.3.0). A capture's dates get their links
 # when it is processed into a note in this room. 3.0 has no 03 WiP: one a
 # migrated folder still holds is nobody's room and stays bare.
-USER_ROOMS = ("02 My Life", "03 Journal", "04 Notes", "05 Contacts")
+USER_ROOMS = ("03 My Life", "02 Journal", "04 Notes", "05 Contacts")
 # Folders that are never prose, wherever they sit inside those rooms.
 EXCLUDED_SEGMENTS = {".obsidian", ".git", ".trash", "node_modules",
                      "__pycache__", "Templates"}
@@ -401,8 +401,8 @@ if a.path:
                if not any(f == w or w in f.parents for f in files)]
     if skipped:
         # Said out loud rather than passed over: a path that is simply out of
-        # the linker's scope (all of 06 AI Team/, 00 Daily Notes/ itself,
-        # 01 Inbox/, whose captures hard rule 1 protects) would otherwise look
+        # the linker's scope (all of 06 AI Team/, 01 Daily Notes/ itself,
+        # 00 Inbox/, whose captures hard rule 1 protects) would otherwise look
         # like a clean run on a note nobody looked at.
         print("NOTE out of the linker's scope, nothing to do there: "
               + ", ".join(sorted(skipped)), file=sys.stderr)

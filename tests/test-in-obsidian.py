@@ -53,7 +53,7 @@ def run(*args, answer=None, rc=0, cli=True):
 
 
 VAULT = f"vault={ROOT.name}"
-NOTE = "02 My Life/Projects/Spain Holidays.md"
+NOTE = "03 My Life/Projects/Spain Holidays.md"
 
 print("open")
 r, calls = run("open", NOTE, "--newtab")
@@ -61,7 +61,7 @@ check("open asks the CLI for the note in a new tab", calls == [[VAULT, "open", f
 check("and says OK", r.returncode == 0 and r.stdout.startswith("OK"), r.stdout + r.stderr)
 r, calls = run("open", NOTE)
 check("open without --newtab replaces the tab", calls == [[VAULT, "open", f"path={NOTE}"]], calls)
-r, calls = run("open", "02 My Life/Projects/Nothing here.md")
+r, calls = run("open", "03 My Life/Projects/Nothing here.md")
 check("a path that is not there is refused, Obsidian never asked", r.returncode == 2 and r.stdout.startswith("FAIL") and not calls, r.stdout)
 r, calls = run("open", "../outside.md")
 check("a path outside the folder is refused", r.returncode == 2 and not calls, r.stdout)
@@ -79,25 +79,25 @@ r = subprocess.run([sys.executable, "-B", str(ROOT / "_System/Tools/open-in-obsi
 check("open-in-obsidian.py still works on its own", r.returncode in (0, 3) and ("DRY" in r.stdout or "FAIL" in r.stderr), r.stdout + r.stderr)
 
 print("search and backlinks")
-r, calls = run("search", "marathon", answer={"search": json.dumps(["02 My Life/Goals/Run a marathon.md", "02 My Life/Key Elements/Health.md"])})
+r, calls = run("search", "marathon", answer={"search": json.dumps(["03 My Life/Goals/Run a marathon.md", "03 My Life/Key Elements/Health.md"])})
 check("search asks for JSON", calls == [[VAULT, "search", "query=marathon", "limit=50", "format=json"]], calls)
-check("search prints one path a line, then OK", r.stdout.splitlines() == ["02 My Life/Goals/Run a marathon.md", "02 My Life/Key Elements/Health.md",
+check("search prints one path a line, then OK", r.stdout.splitlines() == ["03 My Life/Goals/Run a marathon.md", "03 My Life/Key Elements/Health.md",
                                                                           'OK 2 note(s) with "marathon"'], r.stdout)
 r, calls = run("search", "nothing like it", "--limit", "5", answer={"search": "No matches found."})
 check("no match is OK 0, not a FAIL", r.returncode == 0 and r.stdout.strip() == 'OK 0 note(s) with "nothing like it"', r.stdout)
 check("--limit is passed on", "limit=5" in calls[0], calls)
 r, calls = run("search", "x", answer={"search": "something odd"})
 check("an answer that is not a list is a FAIL", r.returncode == 1 and r.stdout.startswith("FAIL"), r.stdout)
-r, calls = run("backlinks", NOTE, answer={"backlinks": json.dumps([{"file": "03 Journal/2026/11/a.md"}])})
+r, calls = run("backlinks", NOTE, answer={"backlinks": json.dumps([{"file": "02 Journal/2026/11/a.md"}])})
 check("backlinks prints the linking notes", calls == [[VAULT, "backlinks", f"path={NOTE}", "format=json"]]
-      and r.stdout.splitlines()[0] == "03 Journal/2026/11/a.md" and r.returncode == 0, (calls, r.stdout))
+      and r.stdout.splitlines()[0] == "02 Journal/2026/11/a.md" and r.returncode == 0, (calls, r.stdout))
 r, calls = run("backlinks", NOTE, answer={"backlinks": "No backlinks found."})
 check("no backlinks is OK 0", r.returncode == 0 and r.stdout.startswith("OK 0"), r.stdout)
 
 print("daily")
-r, calls = run("daily", answer={"daily": "", "daily:path": "00 Daily Notes/2026/12/2026-12-02.md"})
+r, calls = run("daily", answer={"daily": "", "daily:path": "01 Daily Notes/2026/12/2026-12-02.md"})
 check("daily opens today's note, then names it", [c[1] for c in calls] == ["daily", "daily:path"]
-      and "00 Daily Notes/2026/12/2026-12-02.md" in r.stdout and r.returncode == 0, (calls, r.stdout))
+      and "01 Daily Notes/2026/12/2026-12-02.md" in r.stdout and r.returncode == 0, (calls, r.stdout))
 
 print("add-task (ICOR Planner owns 07 Planner)")
 before = sorted(p.name for p in (ROOT / "07 Planner").rglob("*"))

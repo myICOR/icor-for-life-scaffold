@@ -15,4 +15,4 @@ A **new source** by hand: `python3 _System/Tools/new-entity.py source "<Title>" 
 
 **Highlights from a PDF**: ICOR PDF Annotation writes each highlight as a note in `04 Notes/Highlights/<PDF name>/` whose `document` links to the source that holds the PDF in `source_file`. To see what the person marked in a source, read those notes (`python3 _System/Tools/in-obsidian.py backlinks "06 Sources/<file>.md"` lists them).
 
-A **scan** in `01 Inbox/Scanner Inbox/` is not a source: it is a document you keep. Move the file to `10 Files/Documents/`, make a `document` note (skill **new-object**), then stamp the inbox file with `python3 _System/Tools/stamp-processed.py "<wrapper note>" --summary "<one line>" --capture "<path in 01 Inbox>"`.
+A **scan** in `00 Inbox/Scanner Inbox/` is not a source: it is a document you keep. Move the file to `10 Files/Documents/`, make a `document` note (skill **new-object**), then stamp the inbox file with `python3 _System/Tools/stamp-processed.py "<wrapper note>" --summary "<one line>" --capture "<path in 00 Inbox>"`.

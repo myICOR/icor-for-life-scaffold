@@ -58,7 +58,7 @@ def vault_30(root: Path):
     """The first 3.0 layout (the ICOR stage numbers, 2026-11-23): 02 Inner World with its folders, 03 Outer World,
     04 Assets, 05 Databases, 06 Planner, and a type of the person's own (Restaurants) in the Inner World."""
     write(root, ".icor-for-life/VERSION", "3.0.0\n")
-    write(root, "00 Daily Notes/2026/11/2026-11-27.md", "a day with [[02 Inner World/Contacts/People/Ana|Ana]]\n")
+    write(root, "01 Daily Notes/2026/11/2026-11-27.md", "a day with [[02 Inner World/Contacts/People/Ana|Ana]]\n")
     write(root, "02 Inner World/README.md", "# 02 Inner World\n")
     write(root, "02 Inner World/My Life/Projects/Trip.md", "---\ntype: project\n---\n![[04 Assets/Images/map.png]]\n")
     write(root, "02 Inner World/Journal/2026/11/2026-11-27_walk.md", "---\ntype: journal\n---\n")
@@ -81,13 +81,13 @@ def cases(tmp: Path):
     vault_2x(v, "2.3.0", outer=False, team=True)
     r = run(v)
     check("the dry run names each folder it would move",
-          all(f"folder {a} → {b}" in r.stdout for a, b in (("00 Daily Scratchpad", "00 Daily Notes"), ("02 Planner", "07 Planner"),
+          all(f"folder {a} → {b}" in r.stdout for a, b in (("00 Daily Scratchpad", "01 Daily Notes"), ("02 Planner", "07 Planner"),
                                                          ("04 Inner World/Notes", "04 Notes"), ("05 Assets", "10 Files"))),
           r.stdout + r.stderr)
     check("the dry run changes nothing", (v / "04 Inner World").is_dir() and not (v / "04 Notes").exists(), r.stdout)
     r = run(v, "--live")
     check("the live run ends OK", r.returncode == 0 and "OK done" in r.stdout, r.stdout + r.stderr)
-    for name in ("00 Daily Notes", "04 Notes", "10 Files", "07 Planner", "08 Workbench", "09 AI"):
+    for name in ("01 Daily Notes", "04 Notes", "10 Files", "07 Planner", "08 Workbench", "09 AI"):
         check(f"{name} exists", (v / name).is_dir())
     for name in ("00 Daily Scratchpad", "02 Planner", "04 Inner World", "05 Assets"):
         check(f"{name} is gone", not (v / name).exists())
@@ -96,7 +96,7 @@ def cases(tmp: Path):
     check("an embed path and a link path follow", "![[10 Files/Images/map.png]]" in trip and "[[04 Notes/Other|other]]" in trip, trip)
     check("a name that only starts like a folder is left", "04 Inner World-ish" in trip and "04 Inner Worlds" in trip, trip)
     check("a base's folder filter follows", 'file.inFolder("04 Notes")' in (v / "04 Notes/Trip.base").read_text())
-    check("Daily notes opens 00 Daily Notes", json.loads((v / ".obsidian/daily-notes.json").read_text())["folder"] == "00 Daily Notes")
+    check("Daily notes opens 01 Daily Notes", json.loads((v / ".obsidian/daily-notes.json").read_text())["folder"] == "01 Daily Notes")
     check("attachments go to 10 Files/Images", json.loads((v / ".obsidian/app.json").read_text())["attachmentFolderPath"] == "10 Files/Images")
     check("a plugin's saved settings follow", json.loads((v / ".obsidian/plugins/icor-for-life-planner/data.json").read_text())["folder"] == "07 Planner")
     check("a plugin's code is never rewritten", '"02 Planner"' in (v / ".obsidian/plugins/icor-for-life-planner/main.js").read_text())
@@ -123,26 +123,26 @@ def cases(tmp: Path):
     vault_30(v)
     r = run(v, "--live")
     check("the live run ends OK", r.returncode == 0 and "OK done" in r.stdout, r.stdout + r.stderr)
-    for rel in ("02 My Life/Projects/Trip.md", "03 Journal/2026/11/2026-11-27_walk.md", "04 Notes/Idea.md",
+    for rel in ("03 My Life/Projects/Trip.md", "02 Journal/2026/11/2026-11-27_walk.md", "04 Notes/Idea.md",
                 "05 Contacts/People/Ana.md", "04 Notes/ICOR Journey Notes/r1.md", "04 Notes/Restaurants/Noma.md",
                 "06 Sources/Book.md", "10 Files/Images/map.png", "11 Databases/Objects.base", "07 Planner/Manual/Call Ana.md"):
         check(f"{rel} is there", (v / rel).is_file())
     check("02 Inner World is gone", not (v / "02 Inner World").exists())
     check("its old README is kept in a backup", (v / ".icor-for-life/backups/migrate-to-3/02 Inner World/README.md").is_file())
     check("a daily note's link follows (the daily note's words stay)",
-          (v / "00 Daily Notes/2026/11/2026-11-27.md").read_text() == "a day with [[05 Contacts/People/Ana|Ana]]\n")
+          (v / "01 Daily Notes/2026/11/2026-11-27.md").read_text() == "a day with [[05 Contacts/People/Ana|Ana]]\n")
     check("a link into the Outer World follows", "[[06 Sources/Book]]" in (v / "04 Notes/Idea.md").read_text())
     check("a type of your own: the schema's folder follows",
           json.loads((v / "_System/schema.json").read_text())["types"]["restaurant"]["folder"] == "04 Notes/Restaurants")
     check("a type of your own: the base filter follows", '"04 Notes/Restaurants"' in (v / "11 Databases/Objects.base").read_text())
     check("the Journal plugin's saved folder follows",
-          json.loads((v / ".obsidian/plugins/icor-for-life-journal/data.json").read_text())["folder"] == "03 Journal")
+          json.loads((v / ".obsidian/plugins/icor-for-life-journal/data.json").read_text())["folder"] == "02 Journal")
     r = run(v)
     check("a second run finds nothing to do", "already" in r.stdout + r.stderr, r.stdout + r.stderr)
 
     print("a Workbench folder from before the skills moved to 09 AI")
     v = tmp / "workbench"
-    for d in ("02 My Life", "03 Journal", "04 Notes", "05 Contacts", "06 Sources", "07 Planner", "08 Workbench", "09 AI", "10 Files", "11 Databases"):
+    for d in ("03 My Life", "02 Journal", "04 Notes", "05 Contacts", "06 Sources", "07 Planner", "08 Workbench", "09 AI", "10 Files", "11 Databases"):
         (v / d).mkdir(parents=True)
     write(v, ".icor-for-life/VERSION", "3.0.0\n")
     write(v, "_System/Skills/capture/SKILL.md", "my own capture\n")
@@ -172,6 +172,72 @@ def cases(tmp: Path):
     check("the old folder is left and the person is told",
           (v / "04 Inner World/Notes").is_dir() and "Both 04 Inner World/Notes and 04 Notes exist" in r.stdout, r.stdout + r.stderr)
     check("the paths of a folder that did not move are not rewritten", "[[04 Inner World/Notes/Other" in (v / "04 Inner World/Notes/Trip.md").read_text())
+
+
+    print("a 3.0 folder in the earlier folder order (2026-12-02: 00 Inbox, 01 Daily Notes, 02 Journal, 03 My Life)")
+    v = tmp / "order"
+    write(v, ".icor-for-life/VERSION", "3.0.0\n")
+    for d in ("04 Notes", "05 Contacts", "06 Sources", "07 Planner", "08 Workbench", "09 AI/Skills", "10 Files", "11 Databases"):
+        (v / d).mkdir(parents=True, exist_ok=True)
+    write(v, "AboutMe.md", "me\n")
+    write(v, "00 Daily Notes/2026/12/2026-12-02.md", "today: [[02 My Life/Goals/Run a marathon|the marathon]] and ![[01 Inbox/Scanner Inbox/scan.pdf]]\n")
+    write(v, "01 Inbox/Scanner Inbox/scan.pdf", "pdf")
+    write(v, "02 My Life/Goals/Run a marathon.md", "---\ntype: goal\nkey_elements: [\"[[02 My Life/Key Elements/Health]]\"]\n---\n")
+    write(v, "02 My Life/Projects/Spring training.md", "---\ntype: project\nstatus: active\ngoal: \"[[02 My Life/Goals/Run a marathon]]\"\n---\n")
+    write(v, "02 My Life/Projects/Projects.base", 'filters:\n  and:\n    - file.inFolder("02 My Life/Projects")\n')
+    write(v, "03 Journal/2026/12/2026-12-02_run.md", "---\ntype: journal\nlinked_projects: [\"[[02 My Life/Projects/Spring training]]\"]\n---\nRan.\n")
+    write(v, "04 Notes/Plan.md", "In 03 Journal-ish words and 02 My Lifeline nothing changes. See [[03 Journal/2026/12/2026-12-02_run]].\n")
+    write(v, "_System/schema.json", json.dumps({"stages": {"input": {"color": "#5271FC", "folders": ["00 Daily Notes", "01 Inbox"]},
+                                                           "control": {"color": "#52F49A", "folders": ["02 My Life", "03 Journal", "04 Notes"]}},
+                                                "types": {"goal": {"folder": "02 My Life/Goals", "icon": "target"},
+                                                          "journal": {"folder": "03 Journal", "icon": "notebook-pen"},
+                                                          "habit": {"folder": "02 My Life/Habits", "color": "#123456"}}}))
+    write(v, "_System/Tools/my-tool.py", 'FOLDER = "02 My Life/Projects"\n')
+    write(v, ".obsidian/daily-notes.json", json.dumps({"folder": "00 Daily Notes", "format": "YYYY/MM/YYYY-MM-DD"}))
+    write(v, ".obsidian/plugins/icor-for-life-planner/data.json", json.dumps({"projectsFolder": "02 My Life/Projects", "inbox": "01 Inbox"}))
+    write(v, ".obsidian/plugins/icor-for-life-planner/main.js", 'const P = "02 My Life/Projects";')
+    write(v, ".obsidian/plugins/icor-for-life-journal/data.json", json.dumps({"folder": "03 Journal"}))
+    r = run(v)
+    check("the dry run lists the four renames and changes nothing",
+          all(f"folder {a} → {b}" in r.stdout for a, b in (("00 Daily Notes", "01 Daily Notes"), ("01 Inbox", "00 Inbox"),
+                                                            ("02 My Life", "03 My Life"), ("03 Journal", "02 Journal")))
+          and (v / "02 My Life").is_dir() and not (v / "03 My Life").exists() and "OK nothing changed" in r.stdout, r.stdout + r.stderr)
+    check("the dry run names the plugin settings it would rewrite",
+          ".obsidian/plugins/icor-for-life-planner/data.json" in r.stdout and ".obsidian/plugins/icor-for-life-journal/data.json" in r.stdout, r.stdout)
+    r = run(v, "--live")
+    check("the live run ends OK", r.returncode == 0 and "OK done" in r.stdout, r.stdout + r.stderr)
+    for rel in ("00 Inbox/Scanner Inbox/scan.pdf", "01 Daily Notes/2026/12/2026-12-02.md", "02 Journal/2026/12/2026-12-02_run.md",
+                "03 My Life/Goals/Run a marathon.md", "03 My Life/Projects/Spring training.md"):
+        check(f"{rel} is there", (v / rel).is_file())
+    for old in ("00 Daily Notes", "01 Inbox", "02 My Life", "03 Journal"):
+        check(f"{old} is gone (renamed, nothing deleted)", not (v / old).exists())
+    check("the daily note's link and embed follow",
+          (v / "01 Daily Notes/2026/12/2026-12-02.md").read_text()
+          == "today: [[03 My Life/Goals/Run a marathon|the marathon]] and ![[00 Inbox/Scanner Inbox/scan.pdf]]\n")
+    check("a property with a path follows", '"[[03 My Life/Goals/Run a marathon]]"' in (v / "03 My Life/Projects/Spring training.md").read_text()
+          and '"[[03 My Life/Projects/Spring training]]"' in (v / "02 Journal/2026/12/2026-12-02_run.md").read_text())
+    check("words that only look like a folder stay", "In 03 Journal-ish words and 02 My Lifeline nothing changes. See [[02 Journal/2026/12/2026-12-02_run]]."
+          in (v / "04 Notes/Plan.md").read_text(), (v / "04 Notes/Plan.md").read_text())
+    check("a base's filter follows", '"03 My Life/Projects"' in (v / "03 My Life/Projects/Projects.base").read_text())
+    sch = json.loads((v / "_System/schema.json").read_text())
+    check("the schema's folders follow", sch["types"]["journal"]["folder"] == "02 Journal")
+    check("the schema learns the stages of 2 December: Inbox, Daily Notes and Journal are Input",
+          sch["stages"]["input"]["folders"] == ["00 Inbox", "01 Daily Notes", "02 Journal"]
+          and sch["stages"]["control"]["folders"] == ["03 My Life", "04 Notes"], sch["stages"])
+    check("the schema learns the palette and the types' colours, and keeps a colour the person set",
+          sch.get("palette", {}).get("teams") == "#8863F3" and sch["types"]["goal"]["color"] == "teams"
+          and sch["types"]["journal"]["color"] == "input" and sch["types"]["habit"]["color"] == "#123456", sch)
+    check("the shipped schema still waits beside it", (v / "_System/schema.json.update").is_file())
+    check("the folder's own tools follow", 'FOLDER = "03 My Life/Projects"' in (v / "_System/Tools/my-tool.py").read_text())
+    check("Daily notes opens 01 Daily Notes", json.loads((v / ".obsidian/daily-notes.json").read_text())["folder"] == "01 Daily Notes")
+    pl = json.loads((v / ".obsidian/plugins/icor-for-life-planner/data.json").read_text())
+    check("the Planner's saved folders follow", pl == {"projectsFolder": "03 My Life/Projects", "inbox": "00 Inbox"}, pl)
+    check("a plugin's code is never rewritten", '"02 My Life/Projects"' in (v / ".obsidian/plugins/icor-for-life-planner/main.js").read_text())
+    log = (v / ".icor-for-life/migrate-to-3.log").read_text()
+    check("the report lists the rewritten files, the plugin settings among them",
+          "rewritten: .obsidian/plugins/icor-for-life-planner/data.json" in log and "rewritten: 03 My Life/Projects/Spring training.md" in log, log)
+    r = run(v)
+    check("a second run finds nothing to do", "already" in r.stdout + r.stderr, r.stdout + r.stderr)
 
 
 def main():

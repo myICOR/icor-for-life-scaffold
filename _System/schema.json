@@ -7,10 +7,10 @@
     "tags"
   ],
   "folders": {
-    "00 Daily Notes": "your raw writing: one note a day and quick scratch notes; never edited by an AI",
-    "01 Inbox": "scans (Scanner Inbox/) and anything not yet sorted",
-    "02 My Life": "the map of your life: Key Elements, Goals, Projects, Topics, Habits",
-    "03 Journal": "your journal entries, by date",
+    "00 Inbox": "scans (Scanner Inbox/) and anything not yet sorted",
+    "01 Daily Notes": "your raw writing: one note a day and quick scratch notes; never edited by an AI",
+    "02 Journal": "your journal entries, by date",
+    "03 My Life": "the map of your life: Key Elements, Goals, Projects, Topics, Habits",
     "04 Notes": "your knowledge: ideas, outlines, drafts, documents, meetings, highlights",
     "05 Contacts": "people and companies",
     "06 Sources": "what others made: one source note per book, article, video, podcast, post or paper, with your highlights",
@@ -21,7 +21,7 @@
     "11 Databases": "Objects.base (every object, a view per type), and data too large or row-shaped for notes; no notes"
   },
   "files": {
-    "$comment": "Where a file goes inside 10 Files, by its extension. An AI, the guard (_System/Tools/guard-paths.py) and the ICOR Objects plugin all follow this map; a file whose extension is not here goes to 01 Inbox.",
+    "$comment": "Where a file goes inside 10 Files, by its extension. An AI, the guard (_System/Tools/guard-paths.py) and the ICOR Objects plugin all follow this map; a file whose extension is not here goes to 00 Inbox.",
     "Images": {
       "what": "pictures, screenshots, photos, drawings",
       "extensions": [
@@ -93,16 +93,16 @@
       "label": "Input",
       "color": "#5271FC",
       "folders": [
-        "00 Daily Notes",
-        "01 Inbox",
-        "03 Journal"
+        "00 Inbox",
+        "01 Daily Notes",
+        "02 Journal"
       ]
     },
     "control": {
       "label": "Control",
       "color": "#52F49A",
       "folders": [
-        "02 My Life",
+        "03 My Life",
         "04 Notes",
         "05 Contacts",
         "06 Sources",
@@ -149,7 +149,7 @@
     "capture": {
       "label": "Capture",
       "description": "Older clips from the Outer World inbox, before sources had their own room.",
-      "folder": "01 Inbox/Outer World",
+      "folder": "00 Inbox/Outer World",
       "template": null,
       "icon": "inbox",
       "color": "input",
@@ -390,7 +390,7 @@
     },
     "handwriting": {
       "label": "Handwritten note",
-      "description": "Something you wrote or drew by hand in ICOR Ink: a notebook page or a canvas. It lands in 01 Inbox and waits to be processed, by hand or by your AI (the text goes under ## AI Expansion, your strokes stay as they are), then it is linked as context or archived here. The strokes are an SVG in 10 Files/Images/Handwriting.",
+      "description": "Something you wrote or drew by hand in ICOR Ink: a notebook page or a canvas. It lands in 00 Inbox and waits to be processed, by hand or by your AI (the text goes under ## AI Expansion, your strokes stay as they are), then it is linked as context or archived here. The strokes are an SVG in 10 Files/Images/Handwriting.",
       "folder": "04 Notes/Handwriting",
       "template": "handwriting.md",
       "icon": "pen-line",
@@ -453,7 +453,7 @@
     "goal": {
       "label": "Goal",
       "description": "An outcome you want, anchored in one of your Key Elements and carried by Projects and Habits.",
-      "folder": "02 My Life/Goals",
+      "folder": "03 My Life/Goals",
       "template": "goal.md",
       "icon": "target",
       "color": "teams",
@@ -484,7 +484,7 @@
     "habit": {
       "label": "Habit",
       "description": "A recurring rhythm with a cadence that carries your Goals. What you know about it lives here: why it matters, what counts as done, how it is going. The Planner tracks its check-ins.",
-      "folder": "02 My Life/Habits",
+      "folder": "03 My Life/Habits",
       "template": "habit.md",
       "icon": "repeat",
       "color": "output",
@@ -564,7 +564,7 @@
     "journal": {
       "label": "Journal",
       "description": "Something that happened or was thought, written on purpose, with a date: interaction, note, thought or milestone.",
-      "folder": "03 Journal",
+      "folder": "02 Journal",
       "template": "journal.md",
       "icon": "book-heart",
       "color": "input",
@@ -636,7 +636,7 @@
     "key-element": {
       "label": "Key Element",
       "description": "A big area of your life (Health, Family, Work, Finances).",
-      "folder": "02 My Life/Key Elements",
+      "folder": "03 My Life/Key Elements",
       "template": "key-element.md",
       "icon": "gem",
       "color": "control",
@@ -951,7 +951,7 @@
     "project": {
       "label": "Project",
       "description": "Work with an end that serves a goal. Every project names its goal; a draft (an idea not started yet) may wait for one.",
-      "folder": "02 My Life/Projects",
+      "folder": "03 My Life/Projects",
       "template": "project.md",
       "icon": "folder-kanban",
       "color": "teams",
@@ -1010,7 +1010,7 @@
     "scratchpad": {
       "label": "Scratchpad",
       "description": "Your raw writing for one day, or a quick scratch note. Never edited or marked by an AI.",
-      "folder": "00 Daily Notes",
+      "folder": "01 Daily Notes",
       "template": null,
       "icon": "notebook-pen",
       "color": "input",
@@ -1035,7 +1035,7 @@
     "topic": {
       "label": "Topic",
       "description": "A subject you follow over time. Up to three are in focus for a quarter (`in_focus`, chosen in the quarterly review).",
-      "folder": "02 My Life/Topics",
+      "folder": "03 My Life/Topics",
       "template": "topic.md",
       "icon": "hash",
       "color": "control",

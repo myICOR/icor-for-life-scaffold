@@ -4,7 +4,7 @@
   "newLinkFormat": "shortest",
   "useMarkdownLinks": false,
   "newFileLocation": "folder",
-  "newFileFolderPath": "00 Daily Notes",
+  "newFileFolderPath": "01 Daily Notes",
   "userIgnoreFilters": [
     "_System/",
     "09 AI/Skills/"

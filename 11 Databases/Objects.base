@@ -6,7 +6,7 @@ filters:
     - file.hasProperty("type")
     - not:
         - file.inFolder("_System")
-        - file.inFolder("00 Daily Notes")
+        - file.inFolder("01 Daily Notes")
         - file.inFolder("07 Planner")
 properties:
   file.name:

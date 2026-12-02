@@ -11,7 +11,7 @@
 
 Obsidian must be open on this folder: the folder's name is the vault's name. The CLI comes with the Obsidian
 installer 1.12.7 and later (https://help.obsidian.md/cli). Paths are inside the folder, like
-`02 My Life/Projects/Spain Holidays.md`.
+`03 My Life/Projects/Spain Holidays.md`.
 
 Tasks: `07 Planner/` belongs to ICOR Planner, so a task is never written there by hand. add-task asks the Planner
 to make it (`api.addTask`) and prints the path of the task note it made. When Obsidian or the Planner is not

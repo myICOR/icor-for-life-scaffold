@@ -75,7 +75,7 @@ def refuse_top_level(path) -> None:
     p = Path(path).resolve()
     if (p.parent / "_System" / "schema.json").is_file() and not p.name.startswith(".") and p.name.lower() not in TOP_KEEP:
         raise SystemExit("FAIL %s would land in the top folder, which holds only README.md, AGENTS.md and the numbered folders. "
-                         "Give a path inside a folder (a typed note: its type's folder; unsorted: 01 Inbox/). "
+                         "Give a path inside a folder (a typed note: its type's folder; unsorted: 00 Inbox/). "
                          "AGENTS.md, \"Where files go\", has the rule." % p.name)
 
 

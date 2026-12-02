@@ -21,12 +21,12 @@ with tempfile.TemporaryDirectory() as td:
     v = Path(td)
     (v / "_System").mkdir()
     shutil.copy2(ROOT / "_System/schema.json", v / "_System/schema.json")
-    (v / "03 Journal").mkdir()
+    (v / "02 Journal").mkdir()
     words = "  A walk, indented on purpose.\n\nTwo paragraphs."
     r = subprocess.run([sys.executable, "-B", str(ROOT / "_System/Tools/new-journal-entry.py"), "--root", str(v), "--date", "2026-11-28",
                         "--slug", "a-walk", "--journal-type", "thought", "--original", words], capture_output=True, text=True)
     check("the tool says OK", r.returncode == 0 and r.stdout.startswith("OK"), r.stdout + r.stderr)
-    text = (v / "03 Journal/2026/11/2026-11-28_a-walk.md").read_text(encoding="utf-8")
+    text = (v / "02 Journal/2026/11/2026-11-28_a-walk.md").read_text(encoding="utf-8")
     body = text.split("\n---\n", 1)[1]
     check("the body starts right under the properties", body.startswith("## Original Text\n"), body[:40])
     check("the words, verbatim", f"## Original Text\n\n{words}\n" in body, body)

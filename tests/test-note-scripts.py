@@ -87,8 +87,8 @@ def findings_for(vault, rel):
 def set_property_cases(tmp):
     print("set-property.py")
     v = fresh(tmp, "sp")
-    note = write(v, "02 My Life/Projects/Walk.md", "---\ntype: project\n---\n\nBody\n")
-    link = "[[02 My Life/Goals/Ride 4,000 miles]]"
+    note = write(v, "03 My Life/Projects/Walk.md", "---\ntype: project\n---\n\nBody\n")
+    link = "[[03 My Life/Goals/Ride 4,000 miles]]"
     r = run(v, "set-property.py", note, "goal", link, "--root", v)
     check("a wikilink value lands double-quoted",
           frontmatter_line(note, "goal") == 'goal: "%s"' % link,
@@ -106,25 +106,25 @@ def set_property_cases(tmp):
     r = run(v, "set-property.py", note, "goal", link, "--root", v)
     check("the same value again is already there", "already" in r.stdout, r.stdout)
 
-    note = write(v, "02 My Life/Projects/Old.md",
+    note = write(v, "03 My Life/Projects/Old.md",
                  "---\ntype: project\ngoal: %s\n---\n" % link)
     run(v, "set-property.py", note, "goal", link, "--root", v)
     check("a bare link an older version wrote is repaired",
           frontmatter_line(note, "goal") == 'goal: "%s"' % link,
           repr(frontmatter_line(note, "goal")))
 
-    note = write(v, "02 My Life/Projects/Embed.md", "---\ntype: project\n---\n")
+    note = write(v, "03 My Life/Projects/Embed.md", "---\ntype: project\n---\n")
     run(v, "set-property.py", note, "goal", "![[x.png]]", "--root", v)
     check("an embed is quoted too",
           frontmatter_line(note, "goal") == 'goal: "![[x.png]]"')
 
-    note = write(v, "02 My Life/Projects/Crlf.md", "---\r\ntype: project\r\n---\r\nBody\r\n")
+    note = write(v, "03 My Life/Projects/Crlf.md", "---\r\ntype: project\r\n---\r\nBody\r\n")
     run(v, "set-property.py", note, "goal", link, "--root", v)
     check("a CRLF note keeps its line endings",
           note.read_bytes() == ('---\r\ntype: project\r\ngoal: "%s"\r\n---\r\nBody\r\n'
                                 % link).encode("utf-8"), repr(note.read_bytes()))
 
-    note = write(v, "02 My Life/Habits/Plain.md", "---\ntype: habit\n---\n")
+    note = write(v, "03 My Life/Habits/Plain.md", "---\ntype: habit\n---\n")
     for value in ("active", "see [[A]] and more", "[[A]] and more", "[a, b]", '"already quoted"'):
         run(v, "set-property.py", note, "name", value, "--root", v)
         check("a non-wikilink value is written byte for byte: %s" % value,
@@ -189,7 +189,7 @@ def new_entity_cases(tmp):
 
 
     # an artifact: a note in its own folder, <room>/<Title>/<Title>.md, with its page beside it; made by a bot
-    write(v, "02 My Life/Projects/Launch page.md", "---\ntype: project\nstatus: active\ngoal: \"[[Health]]\"\n---\n")
+    write(v, "03 My Life/Projects/Launch page.md", "---\ntype: project\nstatus: active\ngoal: \"[[Health]]\"\n---\n")
     write(v, "09 AI/Bots/Scout/Scout.md", "---\ntype: bot\nname: Scout\n---\nRole.\n")
     r = run(v, "new-entity.py", "artifact", "Launch dashboard", "--set", "artifact_type=dashboard", "--link", "[[Launch page]]", "--link", "[[Scout]]", "--root", v)
     art = v / "04 Notes/Artifacts/Launch dashboard/Launch dashboard.md"
@@ -229,7 +229,7 @@ def journal_cases(tmp):
     v = fresh(tmp, "nj")
     r = run(v, "new-journal-entry.py", "--date", "2024-03-05", "--slug", "old-entry",
             "--journal-type", "thought", "--original", "words", "--root", v)
-    note = v / "03 Journal/2024/03/2024-03-05_old-entry.md"
+    note = v / "02 Journal/2024/03/2024-03-05_old-entry.md"
     check("--date drives created", note.is_file() and
           frontmatter_line(note, "created") == "created: 2024-03-05", r.stdout + r.stderr)
     check("--date still drives date",
@@ -244,7 +244,7 @@ def stamp_name_cases(tmp):
     a FAIL line and the note is left byte for byte as it was."""
     print("stamp-processed.py refuses a scratchpad")
     v = fresh(tmp, "sn")
-    room = "00 Daily Notes/2026/11/"
+    room = "01 Daily Notes/2026/11/"
     for name in ("202611021215.md", "202611021215 - a title.md", "2026-11-02.md", "my notes.md"):
         note = write(v, room + name, "typed\n")
         r = run(v, "stamp-processed.py", note, "--summary", "s", "--into", "[[Health]]")
@@ -255,7 +255,7 @@ def stamp_name_cases(tmp):
 
 def capture_fixture(v, name, folder="Scanner Inbox"):
     data = b"%PDF " + name.encode("utf-8")
-    cap = v / "01 Inbox" / folder / name
+    cap = v / "00 Inbox" / folder / name
     cap.parent.mkdir(parents=True, exist_ok=True)
     cap.write_bytes(data)
     (v / "10 Files/Documents").mkdir(parents=True, exist_ok=True)
@@ -305,7 +305,7 @@ def stamp_capture_cases(tmp):
           "def resolve_ref(ref, **kw):\n"
           "    if ref.endswith('bad.pdf'):\n"
           "        raise ResolveError('E_UNKNOWN_CONCEPT nosuch: not a concept')\n"
-          "    return Path(kw['bindings']) / '01 Inbox/My Scans' / ref.rsplit('/', 1)[1]\n")
+          "    return Path(kw['bindings']) / '00 Inbox/My Scans' / ref.rsplit('/', 1)[1]\n")
     r = run(v, "stamp-processed.py", note, "--summary", "filed", "--into", "[[Health]]",
             "--capture", "concept:inbox/scanner/bad.pdf")
     check("a resolver refusal is a FAIL line, not a traceback",
@@ -359,7 +359,7 @@ def quality_cases(tmp):
 
     # Any note nothing links to yet is an orphan, whatever made it, so the
     # vault links to these two the way a member would.
-    write(v, "02 My Life/Key Elements/Ideas.md",
+    write(v, "03 My Life/Key Elements/Ideas.md",
           "---\ntype: key-element\n---\n\n[[My idea]], [[Inline]]\n")
     idea = "04 Notes/My idea.md"
     (v / idea).write_bytes((v / "_System/Templates/idea.md").read_bytes())
@@ -375,7 +375,7 @@ def quality_cases(tmp):
           not findings_for(v, note), str(findings_for(v, note)))
 
     enum = lambda rel: [f for f in findings_for(v, rel) if f.get("metric") == "enum_violations"]
-    days = "02 My Life/Habits/Ride three times a week.md"
+    days = "03 My Life/Habits/Ride three times a week.md"
     write(v, days, "---\ntype: habit\nname: Ride three times a week\nstatus: active\n"
                    "cadence: weekly\ncadence_days: [tue, thu, sat]\n---\n\nSee [[Ideas]].\n")
     check("a list of options is no enum violation when every item is one",
@@ -388,17 +388,17 @@ def quality_cases(tmp):
           len(got) == 1 and "`someday`" in got[0]["message"], str(got))
 
     # a draft project may wait for its goal (Tom, 2026-12-02); an active one may not
-    draft = "02 My Life/Projects/Maybe a podcast.md"
+    draft = "03 My Life/Projects/Maybe a podcast.md"
     write(v, draft, "---\ntype: project\nstatus: draft\ngoal: \ncreated: 2026-12-02\n---\n\nSee [[Ideas]].\n")
     got = [f for f in findings_for(v, draft) if f.get("metric") in ("missing_required_fields", "notes_missing_link")]
     check("a draft project with no goal is neither missing its goal nor linked to nothing", not got, str(got))
     check("draft is one of the project's statuses", not enum(draft), str(enum(draft)))
-    started = "02 My Life/Projects/Started podcast.md"
+    started = "03 My Life/Projects/Started podcast.md"
     write(v, started, "---\ntype: project\nstatus: active\ngoal: \ncreated: 2026-12-02\n---\n\nSee [[Ideas]].\n")
     got = [f for f in findings_for(v, started) if f.get("metric") == "missing_required_fields" and "`goal`" in f["message"]]
     check("an active project with no goal is still missing its goal", len(got) == 1, str(findings_for(v, started)))
 
-    chat = "00 Daily Notes/2026/11/202611021215.md"
+    chat = "01 Daily Notes/2026/11/202611021215.md"
     write(v, chat, '---\ntype: scratchpad\ndate: 2026-11-02\nsource: icor-chat\n'
                    'session_ids: ["abc"]\nprocessed: true\nprocessed_summary: "s"\n'
                    'processed_into:\n  - "[[Health]]"\n---\n\nreply\n')
@@ -417,7 +417,7 @@ def scratchpad_queue_cases(tmp):
     backlog: check-quality has no unprocessed-scratchpad queue any more, and no finding on a scratchpad for it."""
     print("check-quality.py, the scratchpad is no queue")
     v = fresh(tmp, "sq")
-    for rel in ("00 Daily Notes/2026/01/2026-01-05.md", "00 Daily Notes/2026/01/202601051230.md"):
+    for rel in ("01 Daily Notes/2026/01/2026-01-05.md", "01 Daily Notes/2026/01/202601051230.md"):
         write(v, rel, "a thought I may carry somewhere, or leave here\n")
     rep = all_findings(v)
     metrics = rep.get("metrics", rep) if isinstance(rep, dict) else {}
@@ -473,7 +473,7 @@ def subfolder_cases(tmp):
     lonely = "04 Notes/Sub/Lonely.md"
     write(v, lonely, '---\ntype: note\nnote_type: idea\n'
                      'topics: []\n---\n\nNobody links here, and it links nowhere.\n')
-    carried = "02 My Life/Habits/Sub/Morning run.md"
+    carried = "03 My Life/Habits/Sub/Morning run.md"
     write(v, carried, '---\ntype: habit\ngoals: ["[[Run a marathon]]"]\n---\n')
     alex = "05 Contacts/People/Sub/Alex.md"
     write(v, alex, "---\ntype: person\nname: Alex Rivera\n---\n")
@@ -499,8 +499,8 @@ def subfolder_cases(tmp):
           str(sorted(orphans)))
 
     w = fresh(tmp, "vs")
-    write(w, "02 My Life/Projects/Sub/No Goal.md", "---\ntype: project\n---\n")
-    write(w, "02 My Life/Goals/Sub/Bad Status.md",
+    write(w, "03 My Life/Projects/Sub/No Goal.md", "---\ntype: project\n---\n")
+    write(w, "03 My Life/Goals/Sub/Bad Status.md",
           "---\ntype: goal\nstatus: maybe\n---\n")
     # validate-scaffold.py is retired (3.0); the schema's rules are checked by check-quality.py
     rep_w = all_findings(w)
@@ -549,7 +549,7 @@ def no_internal_ids_case(tmp):
     print("no internal ids in what check-quality says")
     import re
     v = fresh(tmp, "ids")
-    write(v, "01 Inbox/2026-11-01 an old capture.md", "---\ntype: note\nnote_type: other\ncreated: 2026-11-01\n---\nwords\n")
+    write(v, "00 Inbox/2026-11-01 an old capture.md", "---\ntype: note\nnote_type: other\ncreated: 2026-11-01\n---\nwords\n")
     out = run(v, "check-quality.py", v, "--json").stdout + run(v, "check-quality.py", v).stdout
     check("check-quality reports the waiting capture", "an old capture" in out, out[-300:])
     ids = re.findall(r"\b(?:SOP|GL|WS)-\d{3,4}\b", out)

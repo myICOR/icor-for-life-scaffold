@@ -112,7 +112,7 @@ PAIRED = {
     "unprocessed_captures": "unprocessed_capture_oldest_days",
 }
 
-SCAN_ROOTS = ["02 My Life", "03 Journal", "04 Notes", "05 Contacts", "06 Sources", "00 Daily Notes", "01 Inbox"]
+SCAN_ROOTS = ["03 My Life", "02 Journal", "04 Notes", "05 Contacts", "06 Sources", "01 Daily Notes", "00 Inbox"]
 
 # Which link fields carry the link rule, per type. GL-1002 states the rule
 # in prose ("at least one of projects / key_elements / topics", "no project
@@ -126,11 +126,11 @@ LINK_RULE = {
 ENTITY_FOLDERS = {
     "person": "05 Contacts/People",
     "company": "05 Contacts/Companies",
-    "project": "02 My Life/Projects",
-    "goal": "02 My Life/Goals",
-    "habit": "02 My Life/Habits",
-    "topic": "02 My Life/Topics",
-    "key-element": "02 My Life/Key Elements",
+    "project": "03 My Life/Projects",
+    "goal": "03 My Life/Goals",
+    "habit": "03 My Life/Habits",
+    "topic": "03 My Life/Topics",
+    "key-element": "03 My Life/Key Elements",
     "note": "04 Notes",
     "document": "04 Notes",
     "source": "06 Sources",
@@ -387,7 +387,7 @@ def _shorter(a, b):
     With one rule in front of depth (Brian Carroll, B2-3): a candidate
     inside SCAN_ROOTS beats one outside it. A habit and its planner-habit
     note carry the SAME name by design, one in `07 Planner/Habits/` (three
-    segments) and one in `02 My Life/Habits/` (four). Depth
+    segments) and one in `03 My Life/Habits/` (four). Depth
     alone therefore always picked the Planner copy, every bare `[[X]]` in
     the vault credited its backlink to a note this report does not read,
     and the member's own habit note was reported as an orphan while a link
@@ -450,9 +450,9 @@ def note_type(rel, front, known=None):
     if t and (known is None or t in known):
         return t
     first = rel.parts[0] if rel.parts else ""
-    if first == "00 Daily Notes":
+    if first == "01 Daily Notes":
         return "scratchpad"
-    if first == "01 Inbox":
+    if first == "00 Inbox":
         return "capture"
     return ""
 
@@ -667,7 +667,7 @@ def run(root):
                 identities.setdefault((folder, t, k), []).append(posix)
 
     # --- the inbox queue: markdown captures AND binaries still waiting ---------
-    inbox = root / "01 Inbox"
+    inbox = root / "00 Inbox"
     inbox_files = []
     if inbox.is_dir():
         for p in sorted(inbox.rglob("*")):
@@ -745,7 +745,7 @@ def run(root):
             n += 1
         return n
 
-    journal_dir = root / "03 Journal"
+    journal_dir = root / "02 Journal"
     counts = {
         "journal": sum(1 for p in journal_dir.rglob("*.md")
                        if p.name not in SKIP_NAMES) if journal_dir.is_dir() else 0,
@@ -758,7 +758,7 @@ def run(root):
         "habits": count_folder(ENTITY_FOLDERS["habit"]),
         "topics": count_folder(ENTITY_FOLDERS["topic"]),
         "key_elements": count_folder(ENTITY_FOLDERS["key-element"]),
-        "scratchpads": count_folder("00 Daily Notes"),
+        "scratchpads": count_folder("01 Daily Notes"),
         "inbox": len(inbox_files),
     }
 
@@ -828,8 +828,8 @@ def main():
     root = Path(a.root).resolve() if a.root else DEFAULT_ROOT
     if not root.is_dir():
         sys.exit("FAIL no such folder: %s" % root)
-    if not (root / "02 My Life").is_dir():
-        sys.exit("FAIL %s is not a scaffold root (no '02 My Life'); "
+    if not (root / "03 My Life").is_dir():
+        sys.exit("FAIL %s is not a scaffold root (no '03 My Life'); "
                  "give the vault root" % root)
 
     started = time.time()

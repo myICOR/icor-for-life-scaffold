@@ -84,13 +84,13 @@ ROOMS = {
     "company":     "05 Contacts/Companies",
     "note":        "04 Notes",
     "document":    "04 Notes",
-    "project":     "02 My Life/Projects",
-    "goal":        "02 My Life/Goals",
-    "habit":       "02 My Life/Habits",
-    "topic":       "02 My Life/Topics",
-    "key-element": "02 My Life/Key Elements",
+    "project":     "03 My Life/Projects",
+    "goal":        "03 My Life/Goals",
+    "habit":       "03 My Life/Habits",
+    "topic":       "03 My Life/Topics",
+    "key-element": "03 My Life/Key Elements",
     "source":      "06 Sources",
-    "journal":     "03 Journal",   # delegated, see below
+    "journal":     "02 Journal",   # delegated, see below
 }
 
 BUILT_IN = frozenset(ROOMS)
@@ -127,7 +127,7 @@ SINGLE_FIELDS = {"goal", "planner_habit"}
 # `[[07 Planner/Habits/Morning walk]]`, rather than as the bare note name
 # (GL-1002 rows `habit` and `planner-habit`, ruling 2026-09-16). A habit and
 # its planner-habit note carry the SAME name by design, one in
-# `07 Planner/Habits/` and one in `02 My Life/Habits/`, so a bare
+# `07 Planner/Habits/` and one in `03 My Life/Habits/`, so a bare
 # `[[Morning walk]]` cannot say which of the two it means: Obsidian resolves
 # it by proximity and every other reader has to guess (Brian Carroll, B2-3).
 QUALIFIED_FIELDS = {"planner_habit"}

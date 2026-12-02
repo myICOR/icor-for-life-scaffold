@@ -70,7 +70,7 @@ def assets_of(rooms):
 
 def home_for(name: str, rooms, files=None):
     """Where a file of this kind belongs (the same rule as the Objects plugin's top-folder guard)."""
-    inbox = next((r for r in rooms if "inbox" in r.lower()), "01 Inbox")
+    inbox = next((r for r in rooms if "inbox" in r.lower()), "00 Inbox")
     assets = assets_of(rooms)
     ext = name.rsplit(".", 1)[-1].lower() if "." in name else ""
     kind = kind_of(name, files or FILES)

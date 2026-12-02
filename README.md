@@ -17,10 +17,10 @@ Each stage has its colour in the file tree: Input blue, Control green, Output pi
 
 | Stage | Folder | What it holds |
 | --- | --- | --- |
-| Input | `00 Daily Notes` | your post-it: one note a day, deliberately messy, and quick scratch notes |
-| Input | `01 Inbox` | scans and anything not yet sorted |
-| Control | `02 My Life` | the map of your life: Key Elements, Goals, Projects, Topics and Habits |
-| Input | `03 Journal` | your journal entries, by date |
+| Input | `00 Inbox` | scans and anything not yet sorted |
+| Input | `01 Daily Notes` | your post-it: one note a day, deliberately messy, and quick scratch notes |
+| Input | `02 Journal` | your journal entries, by date |
+| Control | `03 My Life` | the map of your life: Key Elements, Goals, Projects, Topics and Habits |
 | Control | `04 Notes` | your ideas, outlines, drafts, documents and meeting notes |
 | Control | `05 Contacts` | people and companies |
 | Control | `06 Sources` | what others made: books, articles, videos, podcasts, with your highlights |

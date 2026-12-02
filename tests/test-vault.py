@@ -48,14 +48,15 @@ for folder in schema["folders"]:
 
 # --- the ICOR stages (Tom, 2026-11-23): flat folders, numbered in stage order, each in exactly one stage ------------
 # The Workbench layout (Tom, 2026-11-28): Inner World's folders on top, a Workbench to work in, an AI folder for Refine.
-NEW = ["00 Daily Notes", "01 Inbox", "02 My Life", "03 Journal", "04 Notes", "05 Contacts", "06 Sources", "07 Planner",
+NEW = ["00 Inbox", "01 Daily Notes", "02 Journal", "03 My Life", "04 Notes", "05 Contacts", "06 Sources", "07 Planner",
        "08 Workbench", "09 AI", "10 Files", "11 Databases"]
 check("schema: the twelve folders, in number order", list(schema.get("folders", {})) == NEW, list(schema.get("folders", {})))
 check("schema: no rooms key any more", "rooms" not in schema)
 stages = schema.get("stages", {})
 check("schema: four stages, Input Control Output Refine", list(stages) == ["input", "control", "output", "refine"], list(stages))
 # Journal is Input (Tom, 2026-12-02): "Inside the courses, I thought it's an input concept, and therefore it would be blue".
-want = {"input": ("#5271FC", NEW[:2] + ["03 Journal"]), "control": ("#52F49A", ["02 My Life"] + NEW[4:7] + NEW[10:]),
+# The folder order (Tom, 2026-12-02): "move inbox top, then daily notes then journal in the folder order".
+want = {"input": ("#5271FC", NEW[:3]), "control": ("#52F49A", NEW[3:7] + NEW[10:]),
         "output": ("#FD63FF", NEW[7:9]), "refine": ("#F8A73E", ["09 AI"])}
 for st, (colour, folders) in want.items():
     check(f"stage {st}: colour {colour}", stages.get(st, {}).get("color") == colour, stages.get(st))
@@ -113,7 +114,7 @@ for f in ["08 Workbench/README.md", "08 Workbench/Done", "09 AI/README.md", "09 
     check(f"ships {f}", (ROOT / f).exists())
 STALE_3 = re.compile(r"0[23] (Inner|Outer) World|04 Assets|05 Databases|06 Planner")
 dn = json.loads((ROOT / ".obsidian/daily-notes.json").read_text())
-check("Daily notes opens 00 Daily Notes", dn.get("folder") == "00 Daily Notes", dn)
+check("Daily notes opens 01 Daily Notes", dn.get("folder") == "01 Daily Notes", dn)
 app = json.loads((ROOT / ".obsidian/app.json").read_text())
 check("attachments go to 10 Files/Images", app.get("attachmentFolderPath") == "10 Files/Images", app)
 for f in ["10 Files/Images", "10 Files/Videos", "10 Files/Audio", "10 Files/Documents", "04 Notes/Videos/Videos.base"]:
@@ -213,7 +214,7 @@ for f in shipped:
         if target and target not in names and not target.startswith("<"):
             broken.append(f"{f} -> {link}")
 check("every link in the notes goes to a note or file that exists", not broken, broken[:10])
-untagged = [f for f in shipped if f.endswith(".md") and f.startswith(("02 My Life/", "03 Journal/", "04 Notes/", "05 Contacts/", "06 Sources/"))
+untagged = [f for f in shipped if f.endswith(".md") and f.startswith(("03 My Life/", "02 Journal/", "04 Notes/", "05 Contacts/", "06 Sources/"))
             and not f.endswith("README.md") and "example" not in (ROOT / f).read_text(encoding="utf-8")]
 check("every example note is tagged example, so a member knows what to delete", not untagged, untagged)
 

@@ -8,4 +8,4 @@ description: Show where the person stands in their ICOR for Life folder - their 
 
 Read it, then tell the person in a few lines, with `[[links]]`. To look one thing up on the way, use the fast tools of skill **find-everything-about** (`find-entity.py`, `in-obsidian.py search` and `backlinks`), never a shell search. Do not invent priorities; if the week has none, ask them for one and use skill **weekly-review**.
 
-Set a project's focus: `python3 _System/Tools/set-property.py "02 My Life/Projects/<Project>.md" focus_rank 1` (at most three projects carry one). The Topics in focus, and whether each goal is anchored and carried, are chosen in skill **quarterly-review**; offer it when no Topic is in focus or a goal is carried by nothing.
+Set a project's focus: `python3 _System/Tools/set-property.py "03 My Life/Projects/<Project>.md" focus_rank 1` (at most three projects carry one). The Topics in focus, and whether each goal is anchored and carried, are chosen in skill **quarterly-review**; offer it when no Topic is in focus or a goal is carried by nothing.

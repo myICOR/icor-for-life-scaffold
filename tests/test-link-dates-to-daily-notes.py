@@ -39,9 +39,9 @@ def build(root: Path):
     per rule."""
     (root / ".obsidian").mkdir(parents=True)
     (root / ".obsidian" / "daily-notes.json").write_text(json.dumps(
-        {"folder": "00 Daily Notes", "format": "YYYY/MM/YYYY-MM-DD"}),
+        {"folder": "01 Daily Notes", "format": "YYYY/MM/YYYY-MM-DD"}),
         encoding="utf-8")
-    for d in ("00 Daily Notes", "04 Notes",
+    for d in ("01 Daily Notes", "04 Notes",
               "06 AI Team/AI Team Knowledge/Session Logs",
               "06 AI Team/AI Team Knowledge/Templates",
               "06 AI Team/Agents/Silas/journal"):
@@ -83,23 +83,23 @@ def build(root: Path):
           "Template date 2026-09-11.\n")
     write(root, "06 AI Team/Agents/Silas/journal/entry.md",
           "Shipped on 2026-08-01.\n")
-    # Out of scope: 01 Inbox/. Every file there is a capture or an archived
+    # Out of scope: 00 Inbox/. Every file there is a capture or an archived
     # capture, and hard rule 1 says a capture is never edited (member report
     # on 2.2.1, item 1).
-    write(root, "01 Inbox/Outer World/clip.md",
+    write(root, "00 Inbox/Outer World/clip.md",
           "Kept because of the talk on 2026-08-01.\n")
-    write(root, "01 Inbox/Outer World/archive/2026-08-27-obsidian-video-clip.md",
+    write(root, "00 Inbox/Outer World/archive/2026-08-27-obsidian-video-clip.md",
           "---\ntype: capture\n---\nReleased 2026-08-20.\n")
 
     # Protected text inside a room that IS in scope. The Original Text
     # section of a journal entry and every blockquote stay as written; the
     # Expansion after it, and prose around a quote, still get their links.
-    write(root, "03 Journal/2026/08/2026-08-27_entry.md",
+    write(root, "02 Journal/2026/08/2026-08-27_entry.md",
           "---\ntype: journal\n---\n\n## Original Text\n\n"
           "Call the bank on 2026-12-01.\n\n"
           "### A sub-heading the user typed\n\nStill mine: 2026-12-02.\n\n"
           "## Expansion\n\nThe call is on 2026-12-03.\n")
-    write(root, "03 Journal/2026/08/2026-08-28_tail.md",
+    write(root, "02 Journal/2026/08/2026-08-28_tail.md",
           "## Expansion\n\nLinked: 2026-12-04.\n\n"
           "## original text\n\nTo the end of the note: 2026-12-05.\n")
     write(root, "04 Notes/quote.md",
@@ -125,7 +125,7 @@ def build(root: Path):
           "Filed on 2026-06-02.\nA line with a \r stray carriage return.\n")
 
     # The daily note that already exists; the others must be created.
-    write(root, "00 Daily Notes/2026/09/2026-09-11.md", "")
+    write(root, "01 Daily Notes/2026/09/2026-09-11.md", "")
 
 
 def write(root, rel, text):
@@ -186,17 +186,17 @@ with tempfile.TemporaryDirectory() as td:
     check("a leftover 03 WiP is out of scope",
           not any(f.startswith("03 WiP/") for f, _d in found),
           str(sorted(f for f, _d in found if f.startswith("03 WiP/"))))
-    check("01 Inbox is out of scope, archive included (hard rule 1)",
-          not any(f.startswith("01 Inbox/") for f, _d in found),
-          str(sorted(f for f, _d in found if f.startswith("01 Inbox/"))))
+    check("00 Inbox is out of scope, archive included (hard rule 1)",
+          not any(f.startswith("00 Inbox/") for f, _d in found),
+          str(sorted(f for f, _d in found if f.startswith("00 Inbox/"))))
     found_dates = {d for _f, d in found}
     check("the Original Text section is never touched, sub-headings included",
           not {"2026-12-01", "2026-12-02"} & found_dates, str(sorted(found_dates)))
     check("the Expansion after Original Text is still linked",
-          ("03 Journal/2026/08/2026-08-27_entry.md", "2026-12-03") in found)
+          ("02 Journal/2026/08/2026-08-27_entry.md", "2026-12-03") in found)
     check("an Original Text section runs to the end of the note, any case",
           "2026-12-05" not in found_dates
-          and ("03 Journal/2026/08/2026-08-28_tail.md", "2026-12-04") in found)
+          and ("02 Journal/2026/08/2026-08-28_tail.md", "2026-12-04") in found)
     check("blockquotes are never touched (lazy continuation and indent too)",
           not {"2026-12-07", "2026-12-08", "2026-12-09"} & found_dates,
           str(sorted(found_dates)))
@@ -227,16 +227,16 @@ with tempfile.TemporaryDirectory() as td:
     check("fix left frontmatter bare",
           "created: 2026-01-05\n" in body and "[[2026-01-05]]" not in body)
     check("fix created the missing daily note with its folders",
-          (V / "00 Daily Notes/2026/09/2026-09-12.md").is_file()
-          and (V / "00 Daily Notes/2026/12/2026-12-03.md").is_file())
+          (V / "01 Daily Notes/2026/09/2026-09-12.md").is_file()
+          and (V / "01 Daily Notes/2026/12/2026-12-03.md").is_file())
     check("fix did not touch the agent journal",
           (V / "06 AI Team/Agents/Silas/journal/entry.md")
           .read_text(encoding="utf-8") == "Shipped on 2026-08-01.\n")
     check("created daily notes are empty",
-          (V / "00 Daily Notes/2026/09/2026-09-12.md").read_text() == "")
+          (V / "01 Daily Notes/2026/09/2026-09-12.md").read_text() == "")
     check("an already-linked date still gets its daily note",
-          (V / "00 Daily Notes/2026/10/2026-10-20.md").is_file()
-          and (V / "00 Daily Notes/2026/10/2026-10-21.md").is_file())
+          (V / "01 Daily Notes/2026/10/2026-10-20.md").is_file()
+          and (V / "01 Daily Notes/2026/10/2026-10-21.md").is_file())
     check("an already-linked file is not rewritten",
           (V / "04 Notes/prelinked.md").read_text(encoding="utf-8")
           == "Booked for [[2026-10-20]] and [[2026-10-21|that Tuesday]].\n")
@@ -244,12 +244,12 @@ with tempfile.TemporaryDirectory() as td:
           (V / "06 AI Team/AI Team Knowledge/Session Logs/2026/09/log.md")
           .read_text(encoding="utf-8") == "Session on 2026-09-11.\n")
     check("fix did not touch the inbox capture or its archive",
-          (V / "01 Inbox/Outer World/clip.md").read_text(encoding="utf-8")
+          (V / "00 Inbox/Outer World/clip.md").read_text(encoding="utf-8")
           == "Kept because of the talk on 2026-08-01.\n"
-          and "[[" not in (V / "01 Inbox/Outer World/archive/"
+          and "[[" not in (V / "00 Inbox/Outer World/archive/"
                                 "2026-08-27-obsidian-video-clip.md")
                           .read_text(encoding="utf-8"))
-    journal = (V / "03 Journal/2026/08/2026-08-27_entry.md"
+    journal = (V / "02 Journal/2026/08/2026-08-27_entry.md"
                ).read_text(encoding="utf-8")
     check("fix left Original Text verbatim and linked the Expansion",
           "Call the bank on 2026-12-01.\n" in journal
@@ -272,7 +272,7 @@ with tempfile.TemporaryDirectory() as td:
     check("a stray lone CR in the body survives",
           stray == b"Filed on [[2026-06-02]].\nA line with a \r stray "
                    b"carriage return.\n", repr(stray))
-    created = (V / "00 Daily Notes/2026/06/2026-06-01.md").read_bytes()
+    created = (V / "01 Daily Notes/2026/06/2026-06-01.md").read_bytes()
     check("a created daily note carries no CR at all", b"\r" not in created,
           repr(created))
 
@@ -290,12 +290,12 @@ with tempfile.TemporaryDirectory() as td:
     check("--path left every other note alone",
           (V4 / "04 Notes/two.md").read_bytes() == before_two)
     check("--path created only its own daily note",
-          (V4 / "00 Daily Notes/2026/05/2026-05-01.md").is_file()
-          and not (V4 / "00 Daily Notes/2026/05/2026-05-02.md").exists())
-    r_inbox = run(V4, "--fix", "--path", "01 Inbox/Outer World/clip.md")
+          (V4 / "01 Daily Notes/2026/05/2026-05-01.md").is_file()
+          and not (V4 / "01 Daily Notes/2026/05/2026-05-02.md").exists())
+    r_inbox = run(V4, "--fix", "--path", "00 Inbox/Outer World/clip.md")
     check("--path on an inbox capture says it is out of scope and writes nothing",
           r_inbox.returncode == 0 and "out of the linker's scope" in r_inbox.stderr
-          and b"[[" not in (V4 / "01 Inbox/Outer World/clip.md").read_bytes(),
+          and b"[[" not in (V4 / "00 Inbox/Outer World/clip.md").read_bytes(),
           r_inbox.stdout + r_inbox.stderr)
     r_bad = run(V4, "--check", "--path", "nowhere/at/all.md")
     check("--path refuses a path that is not there", r_bad.returncode == 2,
@@ -325,7 +325,7 @@ with tempfile.TemporaryDirectory() as td:
     V3 = Path(td) / "bad-format"
     shutil.copytree(V, V3)
     (V3 / ".obsidian" / "daily-notes.json").write_text(
-        json.dumps({"folder": "00 Daily Notes", "format": "DD-MM-YYYY"}),
+        json.dumps({"folder": "01 Daily Notes", "format": "DD-MM-YYYY"}),
         encoding="utf-8")
     r_bf = run(V3, "--check")
     check("a format that cannot back a [[YYYY-MM-DD]] link is refused",

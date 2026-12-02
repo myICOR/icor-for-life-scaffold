@@ -20,7 +20,7 @@ Every note is an object of one `type`. `_System/schema.json` gives each type its
 
 **Changing a note's type**: set `type` with `set-property.py`, add the new type's missing fields empty, and move the note to that type's folder (links keep working). Never delete fields when you change a type.
 
-Set or change one field later, by the note's path: `python3 _System/Tools/set-property.py "02 My Life/Projects/<Project>.md" <field> <value>` (it checks the schema).
+Set or change one field later, by the note's path: `python3 _System/Tools/set-property.py "03 My Life/Projects/<Project>.md" <field> <value>` (it checks the schema).
 
 **How it is written:** no `# Title` (Obsidian shows the file name as the title; the note starts right after its properties) and one line per paragraph and per list item, never hard-wrapped.
 

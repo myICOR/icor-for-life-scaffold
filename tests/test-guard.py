@@ -28,9 +28,9 @@ with tempfile.TemporaryDirectory() as tmp:
     for room in json.loads((ROOT / "_System/schema.json").read_text())["folders"]:
         (v / room).mkdir()
     refused = {"CleanShot 2026-11-21 at 00.30.03@2x.png": "10 Files/Images/", "memo.m4a": "10 Files/Audio/",
-               "Invoice.pdf": "10 Files/Documents/", "Untitled.md": "01 Inbox", "board.canvas": "01 Inbox/", "Random/thing.md": "01 Inbox",
+               "Invoice.pdf": "10 Files/Documents/", "Untitled.md": "00 Inbox", "board.canvas": "00 Inbox/", "Random/thing.md": "00 Inbox",
                # 3.0 (Tom, 2026-11-23): no WiP, not even a 2.x one left in a migrated folder; the AI has no area of its own
-               "03 WiP/draft.md": "01 Inbox",
+               "03 WiP/draft.md": "00 Inbox",
                # videos have their own folder (Tom, 2026-11-30): never at the top, never in Images
                "screen recording.mov": "10 Files/Videos/", "10 Files/Images/clip.mp4": "10 Files/Videos/",
                "10 Files/Audio/Invoice.pdf": "10 Files/Documents/"}
@@ -38,9 +38,9 @@ with tempfile.TemporaryDirectory() as tmp:
         code, msg = hook(str(v / rel), v)
         check(code == 2, f"hook lets {rel} through")
         check(home in msg and "AGENTS.md" in msg, f"hook message for {rel} does not name {home} and AGENTS.md: {msg!r}")
-    allowed = ["README.md", "AGENTS.md", "CLAUDE.md", ".gitignore", "04 Notes/A note.md", "03 Journal/2026/11/2026-11-21_x.md",
-               "00 Daily Notes/2026/11/2026-11-21.md", "10 Files/Images/shot.png", "10 Files/Videos/clip.mp4",
-               "10 Files/Images/Handwriting/page.svg", "01 Inbox/x.md", "_System/Templates/tool.md",
+    allowed = ["README.md", "AGENTS.md", "CLAUDE.md", ".gitignore", "04 Notes/A note.md", "02 Journal/2026/11/2026-11-21_x.md",
+               "01 Daily Notes/2026/11/2026-11-21.md", "10 Files/Images/shot.png", "10 Files/Videos/clip.mp4",
+               "10 Files/Images/Handwriting/page.svg", "00 Inbox/x.md", "_System/Templates/tool.md",
                "04 Notes/Artifacts/Launch dashboard/index.html", "04 Notes/Artifacts/Launch dashboard/Launch dashboard.md",
                ".claude/skills/capture/SKILL.md", ".agents/skills/capture/SKILL.md", ".icor-for-life/scripts/quality.json", "06 AI Team/x.md"]
     for rel in allowed:
@@ -75,8 +75,8 @@ with tempfile.TemporaryDirectory() as tmp:
         nio.write_note(v / "stray.md", "x"); check(False, "write_note wrote in the top folder")
     except SystemExit as e:
         check("top folder" in str(e) and not (v / "stray.md").exists(), "write_note's refusal is unclear or it wrote anyway")
-    nio.write_note(v / "01 Inbox/fine.md", "x")
-    check((v / "01 Inbox/fine.md").read_text() == "x", "write_note no longer writes inside a room")
+    nio.write_note(v / "00 Inbox/fine.md", "x")
+    check((v / "00 Inbox/fine.md").read_text() == "x", "write_note no longer writes inside a room")
 
 # the hook is wired for Claude Code
 s = json.loads((ROOT / ".claude/settings.json").read_text())

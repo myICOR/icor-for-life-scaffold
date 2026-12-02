@@ -86,7 +86,7 @@
       "name": "ICOR Ink",
       "kind": "plugin",
       "id": "icor-for-life-ink",
-      "what": "handwritten notes: a notebook or an infinite canvas on lined, grid or dotted paper; new ones land in 01 Inbox to be processed by hand or by your AI",
+      "what": "handwritten notes: a notebook or an infinite canvas on lined, grid or dotted paper; new ones land in 00 Inbox to be processed by hand or by your AI",
       "remove": "Settings, Community plugins: turn off ICOR Ink, then delete its folder .obsidian/plugins/icor-for-life-ink/.",
       "stops": "writing by hand in the vault; your handwritten notes stay notes, and their ink stays a picture any viewer shows"
     },

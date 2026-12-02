@@ -454,8 +454,8 @@ def main():
     a = ap.parse_args()
 
     root = Path(a.root).resolve() if a.root else DEFAULT_ROOT
-    if not (root / "02 My Life").is_dir():
-        sys.exit("FAIL %s is not a scaffold root (no `02 My Life`)" % root)
+    if not (root / "03 My Life").is_dir():
+        sys.exit("FAIL %s is not a scaffold root (no `03 My Life`)" % root)
 
     today = datetime.date.today()
     date = a.date or today.isoformat()

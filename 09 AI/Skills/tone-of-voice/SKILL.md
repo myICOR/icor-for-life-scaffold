@@ -10,7 +10,7 @@ The aim is that anything an AI drafts in the person's name sounds like them. A v
 
 Use text the person wrote or said themselves:
 
-- their daily notes in `00 Daily Notes/` (read them, never write in them)
+- their daily notes in `01 Daily Notes/` (read them, never write in them)
 - notes they clearly wrote themselves in `04 Notes/`, and the `## Original Text` of journal entries
 - posts, emails or messages they paste in for this
 - transcripts of their own recordings (talks, videos, voice memos), if they have any

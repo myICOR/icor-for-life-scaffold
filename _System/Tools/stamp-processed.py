@@ -11,7 +11,7 @@ Usage:
   # BINARY capture: the wrapper note carries the stamp,
   # and the shelf in 10 Files/ IS the archive (GL-1002 ruling 2026-09-04)
   stamp-processed.py <wrapper-note.md> --summary "scanned invoice filed" \
-      --into "[[Acme Corp]]" --capture "01 Inbox/Scanner Inbox/thing.pdf"
+      --into "[[Acme Corp]]" --capture "00 Inbox/Scanner Inbox/thing.pdf"
 
   --capture also takes a concept ref, the form SOP-1002 passes:
       --capture "concept:inbox/scanner/thing.pdf"
@@ -26,9 +26,9 @@ Rules enforced here, not in prose:
   - the note argument must be a markdown note: a binary is refused by
     name (suffix first, then a UTF-8 decode check), pointing at the
     wrapper note, so neither route can end in a traceback
-  - --archive moves a capture into 01 Inbox/Outer World/archive/ and refuses
-    to archive anything that is not inside 01 Inbox/Outer World/
-  - --capture names a binary inside 01 Inbox/ (a .md is told to use
+  - --archive moves a capture into 00 Inbox/Outer World/archive/ and refuses
+    to archive anything that is not inside 00 Inbox/Outer World/
+  - --capture names a binary inside 00 Inbox/ (a .md is told to use
     --archive); the wrapper note must carry a source_file wikilink that
     resolves to exactly one file under 10 Files/; that shelf copy must
     match the inbox original byte for byte (sha256) BEFORE the original is
@@ -69,7 +69,7 @@ _spec.loader.exec_module(noteio)
 HERE = Path(__file__).resolve().parent
 # The icor-concepts/1 inbox, for a folder that holds no resolve.py. The room and
 # its slots are the ones in myPKA's .mypka/icor-concepts-1.json.
-INBOX_ROOM = "01 Inbox"
+INBOX_ROOM = "00 Inbox"
 INBOX_SLOTS = {"outer_world": "Outer World", "outer_world_archive": "Outer World/archive",
                "scanner": "Scanner Inbox"}
 
@@ -78,7 +78,7 @@ ap.add_argument("note")
 ap.add_argument("--summary", required=True)
 ap.add_argument("--into", action="append", default=[])
 ap.add_argument("--archive", action="store_true")
-ap.add_argument("--capture", help="binary capture inside 01 Inbox/ whose wrapper note is <note>: a path, or a concept:inbox/... ref")
+ap.add_argument("--capture", help="binary capture inside 00 Inbox/ whose wrapper note is <note>: a path, or a concept:inbox/... ref")
 a = ap.parse_args()
 
 if a.archive and a.capture:
@@ -88,7 +88,7 @@ if a.archive and a.capture:
 note = Path(a.note).resolve()
 if not note.is_file():
     sys.exit(f"FAIL no such note: {note}")
-if any(p.name == "00 Daily Notes" for p in note.parents):
+if any(p.name == "01 Daily Notes" for p in note.parents):
     sys.exit(f"FAIL {note.name} is a scratchpad, and a scratchpad is never stamped: it stays as the person "
              "wrote it. Carry a piece on (skill process-scratchpad) and leave the note as it is.")
 if note.suffix.lower() != ".md":
@@ -108,7 +108,7 @@ except UnicodeDecodeError:
     sys.exit(f"FAIL {note.name} is not UTF-8 text and a binary cannot carry the stamp; "
              "stamp its wrapper note in 04 Notes/ and pass the binary as --capture")
 # A note with NO frontmatter block gets one. The daily note ships blank on
-# purpose (00 Daily Notes/README.md: "no template, no properties;
+# purpose (01 Daily Notes/README.md: "no template, no properties;
 # frontmatter appears only when the team stamps it"), so refusing that shape
 # made the last step of SOP-1001 unreachable on a real member's note, and on a
 # host whose model reaches past a dead end it is what sent an agent at the
@@ -227,9 +227,9 @@ if a.capture:
     if cap.suffix.lower() == ".md":
         sys.exit(f"FAIL {cap.name} is a markdown capture, so it is its own note; "
                  "stamp it directly and use --archive")
-    inbox = next((p for p in cap.parents if p.name == "01 Inbox"), None)
+    inbox = next((p for p in cap.parents if p.name == "00 Inbox"), None)
     if inbox is None:
-        sys.exit(f"FAIL --capture must name a binary inside 01 Inbox/: {cap}")
+        sys.exit(f"FAIL --capture must name a binary inside 00 Inbox/: {cap}")
     root = inbox.parent
     assets = root / "10 Files"
     if not assets.is_dir():
@@ -253,15 +253,15 @@ if a.capture:
                  f"{shelf} vs {cap}; nothing removed, nothing stamped")
 
 # ARCHIVE route: its checks run BEFORE the write, beside --capture's. Until
-# 2026-09-15 they ran after it, so a note outside 01 Inbox/Outer World/ was
+# 2026-09-15 they ran after it, so a note outside 00 Inbox/Outer World/ was
 # stamped processed and THEN refused the move: the member was left with a
 # note marked done that had not been archived, and a second run refused it
 # as already stamped (Brian Carroll, T16-1).
 dest = None
 if a.archive:
     parts = [p.name for p in note.parents]
-    if "Outer World" not in parts or "01 Inbox" not in parts:
-        sys.exit("FAIL --archive only applies to notes inside 01 Inbox/Outer World/")
+    if "Outer World" not in parts or "00 Inbox" not in parts:
+        sys.exit("FAIL --archive only applies to notes inside 00 Inbox/Outer World/")
     ow = next(p for p in note.parents if p.name == "Outer World")
     dest = ow / "archive" / note.name
     if dest.exists():
@@ -282,7 +282,7 @@ noteio.write_note(note, out)
 if a.capture:
     cap.unlink()
     print(f"OK stamped {note.name}; capture verified on the shelf "
-          f"({shelf.relative_to(root).as_posix()}) and removed from 01 Inbox")
+          f"({shelf.relative_to(root).as_posix()}) and removed from 00 Inbox")
 elif a.archive:
     dest.parent.mkdir(parents=True, exist_ok=True)
     note.rename(dest)
