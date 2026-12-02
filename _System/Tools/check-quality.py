@@ -503,11 +503,21 @@ def run(root):
     # Backlinks over the WHOLE vault: a link from a Workstream or a Planner
     # note counts. A note that links to itself is not linked to.
     linked_to = set()
+    # A note that links OUT to another note (a habit to the goal it carries, a
+    # project to its goal) is connected to the map too: principle 2 asks what a
+    # thing connects to, in either direction. Frontmatter links count as well
+    # as prose (Planner's New habit writes the goal into `goals`, qualification
+    # run 2, R2-15).
+    links_out = set()
     for rel, n in notes.items():
-        for raw in WIKILINK.findall(n["prose"]):
+        raws = list(WIKILINK.findall(n["prose"]))
+        for v in n["front"].values():
+            raws.extend(WIKILINK.findall(" ".join(str(x) for x in v) if isinstance(v, list) else str(v)))
+        for raw in raws:
             tgt = resolve(link_name(raw))
             if tgt is not None and tgt != rel:
                 linked_to.add(tgt)
+                links_out.add(rel)
 
     in_scan = [rel for rel in notes
                if _in_scan(rel)  # 3.0: agents' journals live outside the folder, or in a myPKA team that checks its own
@@ -697,11 +707,11 @@ def run(root):
             continue
         if "example" in [norm(t) for t in as_list(front.get("tags", ""))]:
             continue
-        if rel in linked_to:
+        if rel in linked_to or rel in links_out:
             continue
         values["orphans"] += 1
         add("orphans", rel.as_posix(),
-            "Nothing in the vault links to this note.",
+            "This note links to nothing, and nothing links to it.",
             "Link it from the Project, Key Element or Topic it belongs to, "
             "or merge it into a note that exists.")
 

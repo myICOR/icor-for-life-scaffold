@@ -461,7 +461,9 @@ def subfolder_cases(tmp):
     v = fresh(tmp, "sub")
     lonely = "04 Notes/Sub/Lonely.md"
     write(v, lonely, '---\ntype: note\nnote_type: idea\n'
-                     'topics: ["[[Knowledge Management]]"]\n---\n\nNobody links here.\n')
+                     'topics: []\n---\n\nNobody links here, and it links nowhere.\n')
+    carried = "02 My Life/Habits/Sub/Morning run.md"
+    write(v, carried, '---\ntype: habit\ngoals: ["[[Run a marathon]]"]\n---\n')
     alex = "05 Contacts/People/Sub/Alex.md"
     write(v, alex, "---\ntype: person\nname: Alex Rivera\n---\n")
     hl = "04 Notes/Highlights/h1.md"
@@ -478,6 +480,8 @@ def subfolder_cases(tmp):
     check("a note one subfolder down is an orphan", lonely in orphans, str(sorted(orphans)))
     check("a second Alex Rivera one subfolder down is a duplicate",
           any(alex in (f["path"] + f["message"]) for f in dupes), str(dupes))
+    check("a habit that links out to the goal it carries is not an orphan", carried not in orphans,
+          str(sorted(orphans)))
     check("a pdf-highlight in Notes/Highlights/ is not an orphan", hl not in orphans,
           str(sorted(orphans)))
     check("a note in an archive/ subfolder is not an orphan", arch not in orphans,
