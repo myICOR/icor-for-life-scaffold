@@ -14,9 +14,9 @@ of those moves in Obsidian; this does the same moves with the same result,
 so what the AI files and what the member files are the same note.
 
 The frontmatter is NEVER written here. It comes from
-06 AI Team/AI Team Knowledge/Templates/<type>.md, which GL-1002 names as
-the one place the field list is spelled out as YAML. Adding a field means
-editing GL-1002 and its template, never this file.
+_System/Templates/<type>.md, and the fields a type may carry come from
+_System/schema.json. Adding a field means editing the schema and the
+template, never this file.
 
 Guards (GL-1005: a rule a machine can check is a check, not a sentence):
   - an unknown type is refused, with the list of known ones

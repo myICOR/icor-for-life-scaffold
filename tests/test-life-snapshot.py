@@ -922,6 +922,49 @@ with tempfile.TemporaryDirectory() as td:
         check("and the refusal leaves no .tmp behind", leftovers == [],
               str(leftovers))
 
+    # === a goal's carriers as 3.0 writes them: the project names its goal, the habit its goals (2026-12-02) =====
+    print("carriers")
+    V = TD / "carriers"
+    rooms(V)
+    write(V, "02 My Life/Goals/Run a marathon.md", "---\ntype: goal\nstatus: not-achieved\nkey_elements: [\"[[Health]]\"]\n---\n")
+    write(V, "02 My Life/Goals/Learn Spanish.md", "---\ntype: goal\nstatus: not-achieved\n---\n")
+    write(V, "02 My Life/Projects/Spring training.md", "---\ntype: project\nstatus: active\ngoal: \"[[Run a marathon]]\"\n---\n")
+    write(V, "02 My Life/Projects/Old plan.md", "---\ntype: project\nstatus: dropped\ngoal: \"[[Run a marathon]]\"\n---\n")
+    write(V, "02 My Life/Habits/Morning run.md", "---\ntype: habit\nstatus: active\ngoals: [\"[[Run a marathon]]\"]\n---\n")
+    write(V, "02 My Life/Habits/Stretching.md", "---\ntype: habit\nstatus: abandoned\ngoals: [\"[[Run a marathon]]\"]\n---\n")
+    rep, r = snap(V)
+    g = {x["name"]: x["carriers"] for x in rep["goals"]["open"]} if rep else {}
+    check("an open project that names the goal carries it; a dropped one does not",
+          g.get("Run a marathon", {}).get("projects") == ["Spring training"], str(g))
+    check("an active habit that names the goal carries it; an abandoned one does not",
+          g.get("Run a marathon", {}).get("habits") == ["Morning run"], str(g))
+    check("a goal nothing names is carried by nothing",
+          g.get("Learn Spanish") == {"projects": [], "habits": [], "workstreams": []}, str(g))
+
+    # === the Topics in focus for the quarter (skill quarterly-review, 2026-12-02) =========================
+    print("topics in focus")
+    V = TD / "in-focus"
+    rooms(V)
+    write(V, "02 My Life/Topics/Running.md", "---\ntype: topic\nin_focus: true\n---\n")
+    write(V, "02 My Life/Topics/Cooking.md", "---\ntype: topic\nin_focus: false\n---\n")
+    write(V, "02 My Life/Topics/Gardening.md", "---\ntype: topic\n---\n")
+    rep, r = snap(V)
+    tif = [t["name"] for t in rep["topics"]["in_focus"]] if rep else None
+    check("a topic with in_focus: true is in focus; false or missing is not", tif == ["Running"], str(tif))
+    r = run(V, "--brief")
+    check("the brief names the Topics in focus", "Topics in focus this quarter: Running" in r.stdout, r.stdout)
+    for t in ("Cooking", "Gardening", "Reading"):
+        write(V, "02 My Life/Topics/%s.md" % t, "---\ntype: topic\nin_focus: true\n---\n")
+    rep, r = snap(V)
+    check("four in focus: all reported, and a finding says at most three",
+          rep and len(rep["topics"]["in_focus"]) == 4
+          and any(f["id"] == "topics_in_focus_over_max" for f in rep["findings"]), str(rep and rep["findings"]))
+    V = TD / "no-focus"
+    rooms(V)
+    write(V, "02 My Life/Topics/Running.md", "---\ntype: topic\n---\n")
+    r = run(V, "--brief")
+    check("none chosen: the brief points at the quarterly review", "none chosen (skill quarterly-review)" in r.stdout, r.stdout)
+
     if BREAK:
         check("DELIBERATE: a session-log mention must score (it must not)",
               "Topic C" in allranked, "the suite is proving it can go red")

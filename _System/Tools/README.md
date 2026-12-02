@@ -16,7 +16,8 @@ The life scripts. Run from the folder's root with `python3 _System/Tools/<script
 | `check-quality.py` | links, required and invented fields, allowed values, orphans, waiting captures |
 | `link-dates-to-daily-notes.py` | turns written dates into links to that day's note |
 | `new-base.py` | writes the Bases table view for a collection; also the schema reader the other scripts use |
-| `open-in-obsidian.py` | opens a file in Obsidian |
+| `in-obsidian.py` | works through the running Obsidian with the official Obsidian CLI: `open <path> [--newtab]`, `search "<words>"`, `backlinks <path>`, `daily`, and `add-task "<task>" [--when "tomorrow morning"] [--link <path>]`, which hands the task to ICOR Planner (never write a task file yourself); says plainly when Obsidian or the Planner is not running |
+| `open-in-obsidian.py` | opens a file in Obsidian (the CLI, or the obsidian:// link when there is none); `in-obsidian.py open` does the same and more |
 | `migrate-to-3.py` | brings a 2.x or early 3.0 folder to the 3.0 layout from this download: a dry run first, `--live` to do it; never deletes, never overwrites |
 | `new-database.py` | makes an optional database in 11 Databases, empty, from its schema in _System/Databases (`health`, `finance`); never over one that exists |
 | `noteio-icor.py` | reads and writes notes without touching bytes it did not mean to (used by the others) |

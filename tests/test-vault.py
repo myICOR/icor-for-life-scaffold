@@ -111,7 +111,7 @@ check("no note or template starts with a blank line or its own title", not untid
 
 # --- the skills ------------------------------------------------------------------------------------------------------
 skills = sorted(p for p in (ROOT / "09 AI/Skills").iterdir() if p.is_dir())
-check("twelve skills", len(skills) == 12, [p.name for p in skills])
+check("thirteen skills", len(skills) == 13, [p.name for p in skills])
 agents = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
 for sk in skills:
     md = (sk / "SKILL.md").read_text(encoding="utf-8")
@@ -174,6 +174,16 @@ check("every link in the notes goes to a note or file that exists", not broken, 
 untagged = [f for f in shipped if f.endswith(".md") and f.startswith(("02 My Life/", "03 Journal/", "04 Notes/", "05 Contacts/", "06 Sources/"))
             and not f.endswith("README.md") and "example" not in (ROOT / f).read_text(encoding="utf-8")]
 check("every example note is tagged example, so a member knows what to delete", not untagged, untagged)
+
+# --- the examples are what check-quality asks of a member (F12, qualification 2026-12-02) -----------------------------
+# A new folder greets its member with check-quality: our own examples must pass it. The one finding we mean is the
+# reading queue: example sources left unread on purpose, to read and tick (the sample book and the sample PDF).
+cq = subprocess.run([sys.executable, "-B", str(ROOT / "_System/Tools/check-quality.py"), str(ROOT), "--json"],
+                    capture_output=True, text=True, cwd=ROOT)
+found = json.loads(cq.stdout or "{}").get("findings", [])
+check("check-quality finds nothing in the examples but the unread sources",
+      bool(cq.stdout) and all(f["metric"] == "unconsumed_references" and f["path"].startswith("06 Sources/") for f in found),
+      [(f["metric"], f["path"]) for f in found if f["metric"] != "unconsumed_references"] or cq.stderr[-300:])
 
 print(f"OK {checks} cases held" if not fails else f"FAIL {len(fails)} of {checks} cases")
 sys.exit(1 if fails else 0)

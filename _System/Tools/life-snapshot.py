@@ -67,6 +67,7 @@ THRESHOLDS = {
     "topics_shown": 5,          # the ranking shows this many, score above 0 only
     "attention_hot_score": 6,   # at or above this a topic is hot: two entries this week, or one this week and one last
     "focus_max": 3,             # more projects than this carrying focus_rank is a finding, not a ranking
+    "topics_in_focus_max": 3,   # the quarter's Topics in focus (skill quarterly-review): more is a finding
     "weekly_goals_max": 5,      # more than this in one week is a finding; the week does not get longer
     "stale_after_hours": 6,     # a reader treats an older snapshot as stale and says so
 }
@@ -88,6 +89,7 @@ ROOMS = {
     "projects": "02 My Life/Projects",
     "key_elements": "02 My Life/Key Elements",
     "topics": "02 My Life/Topics",
+    "habits": "02 My Life/Habits",
     "journal": "03 Journal",
     "notes": "04 Notes",
     "scratchpad": "00 Daily Notes",
@@ -893,6 +895,36 @@ def run(root, today=None):
         "recent": recent[:7],
     }
 
+    # --- carriers, as 3.0 writes them -----------------------------------------
+    # In 3.0 a goal names no carriers: a project names its goal (`goal`), a habit its goals (`goals`). Reading only
+    # the goal's own fields left every goal "carried by nothing" (qualification 2026-12-02, I7). An open project
+    # and an active (or unset) habit carry the goals they name; the goal-side fields still count where a folder has them.
+    by_goal = {g["path"]: g for g in goals_open}
+
+    def carried(kind, rel, front, links):
+        for v in links:
+            g = resolve(link_name(v))
+            rec = by_goal.get(g.as_posix()) if g is not None else None
+            if rec is not None:
+                name = display_name(rel, front)
+                if name not in rec["carriers"][kind]:
+                    rec["carriers"][kind].append(name)
+
+    for rel, n in entities["projects"].items():
+        st = str(n["front"].get("status", "")).strip().strip("\"'").lower()
+        if st in OPEN_STATUS["project"]:
+            carried("projects", rel, n["front"], first_field(n["front"], "project_goal"))
+    for rel in walk_md(root, ROOMS["habits"], flat=True):
+        n = read_note(root, rel)
+        if n is None or str(n["front"].get("type", "")).strip().strip("\"'") != "habit":
+            continue
+        st = str(n["front"].get("status", "")).strip().strip("\"'").lower()
+        if st in ("", "active"):
+            carried("habits", rel, n["front"], as_list(n["front"].get("goals", "")))
+    for g in goals_open:
+        for kind in ("projects", "habits"):
+            g["carriers"][kind].sort(key=norm)
+
     # --- key elements ------------------------------------------------------
     open_goal_by_ke, active_project_by_ke = {}, {}
     for g in goals_open:
@@ -924,9 +956,13 @@ def run(root, today=None):
     key_elements.sort(key=lambda k: (-k["attention"]["score"], norm(k["name"])))
 
     # --- topics ------------------------------------------------------------
-    ranked = []
+    ranked, in_focus = [], []
     for rel, n in entities["topics"].items():
         front = n["front"]
+        # The Topics in focus for the quarter (skill quarterly-review): up to three carry `in_focus: true`. The person
+        # chose them; this only reports the choice.
+        if str(front.get("in_focus", "")).strip().strip("\"'").lower() == "true":
+            in_focus.append({"name": display_name(rel, front), "path": rel.as_posix()})
         lifecycle = str(front.get("lifecycle", "")).strip().strip("\"'").lower()
         if lifecycle in ("promoted", "dormant"):
             continue
@@ -941,6 +977,13 @@ def run(root, today=None):
     ranked.sort(key=lambda t: (-t["attention"]["score"], -t["attention"]["n7"],
                                norm(t["name"])))
     hot = [t for t in ranked if t["attention"]["score"] > 0][:THRESHOLDS["topics_shown"]]
+    in_focus.sort(key=lambda t: norm(t["name"]))
+    if len(in_focus) > THRESHOLDS["topics_in_focus_max"]:
+        find("topics_in_focus_over_max", None,
+             "%d topics carry `in_focus: true`; a quarter holds at most %d."
+             % (len(in_focus), THRESHOLDS["topics_in_focus_max"]),
+             "Choose at most %d in the quarterly review and set `in_focus` to false on the rest."
+             % THRESHOLDS["topics_in_focus_max"])
 
     # --- today -------------------------------------------------------------
     today_journal, today_scratch = [], []
@@ -1009,6 +1052,7 @@ def run(root, today=None):
         "highlight": highlight,
         "key_elements": key_elements,
         "topics": {
+            "in_focus": in_focus,
             "hot": hot,
             "ranked_count": len(ranked),
             "sources_counted": sources_counted,
@@ -1120,6 +1164,9 @@ def brief(report, elapsed=None):
     L.append("Key elements (%d): %s"
              % (len(ke), join_short([k["name"] for k in ke], 8)))
 
+    tif = report["topics"].get("in_focus") or []
+    L.append("Topics in focus this quarter: %s"
+             % (" . ".join(t["name"] for t in tif) if tif else "none chosen (skill quarterly-review)"))
     hot = report["topics"]["hot"]
     if hot:
         L.append("Hot topics (%dd, weighted): %s"

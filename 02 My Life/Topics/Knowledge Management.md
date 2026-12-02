@@ -1,6 +1,7 @@
 ---
 type: topic
 created: 2026-08-27
+in_focus: true
 related_topics: []
 tags: [example]
 ---

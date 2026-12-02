@@ -46,12 +46,9 @@
 # .mypka/state/session.json when myPKA shares this folder.
 .mypka/state/
 
-# The host link layer, written by scaffold-init.py apply: `.agents/skills/<name>`
-# is a link (or, where the platform has no symlinks, a copy) into the canonical
-# 06 AI Team/AI Team Knowledge/Skills/. It is per device by construction: the
-# generator decides the kind at write time, the manifest describes files by
-# content hash and a link has none, and the release zip lists files only. The
-# source of truth is tracked; this rendering of it is not.
+# The skill copies where AI tools look: `.agents/skills/<name>` is a copy of
+# the canonical 09 AI/Skills/<name>, made per device (the Objects plugin keeps
+# it up to date). The source of truth is tracked; this rendering of it is not.
 .agents/skills/
 # the same copies for Claude Code; release/build-zip.py makes both from 09 AI/Skills
 .claude/skills/

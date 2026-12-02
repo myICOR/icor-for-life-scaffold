@@ -9,11 +9,25 @@ filters:
 properties:
   file.name:
     displayName: Name
+  note.in_focus:
+    displayName: In focus
   note.related_topics:
     displayName: Related
 views:
   - type: table
     name: Topics
+    order:
+      - file.name
+      - note.in_focus
+      - note.related_topics
+    sort:
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: In focus
+    filters:
+      and:
+        - note.in_focus == true
     order:
       - file.name
       - note.related_topics

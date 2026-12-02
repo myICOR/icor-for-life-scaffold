@@ -56,6 +56,10 @@ for kind, file in (("health", "Health.sqlite"), ("finance", "Finance.sqlite")):
             and shipped.execute("SELECT type FROM sqlite_master WHERE name = ?", (n,)).fetchone()[0] == "table"
             and shipped.execute(f'SELECT COUNT(*) FROM "{n}"').fetchone()[0]]
     check(f"{file} holds no data (only about and the starter categories)", not full, full)
+    rows = lambda c, t: sorted(c.execute(f'SELECT * FROM "{t}"').fetchall())
+    seeded = [t for t in ("about", "categories") if t in tables]
+    check(f"{file}'s about and starter rows are {kind}.sql's, as made today (no old folder name)",
+          all(rows(fresh, t) == rows(shipped, t) for t in seeded), [(t, rows(shipped, t)) for t in seeded if rows(fresh, t) != rows(shipped, t)])
     check(f"11 Databases/README.md describes every table of {file}", all(f"`{n}`" in dbreadme for n in tables),
           [n for n in tables if f"`{n}`" not in dbreadme])
 
@@ -64,18 +68,24 @@ ALLOWED = {"README.md", "AGENTS.md", "11 Databases/README.md", "_System/parts.js
            "_System/Tools/README.md", ".obsidian/community-plugins.json", "release/plugins.lock.json", ".icor-for-life/CHANGELOG.md",
            "SECURITY.md", ".icor-for-life/THIRD-PARTY-NOTICES.md"}
 OPTIONAL_WORDS = re.compile(r"Health\.sqlite|Finance\.sqlite|sqlite-viewer|SQLite Viewer")
+# What belongs to the repository never reaches a member's folder (release/build-zip.py, REPO_ONLY), so it removes
+# nothing from them: the release scripts may name every plugin. The rule is about what ships.
+REPO_ONLY = tuple(json.loads(re.search(r"^REPO_ONLY = (\[.*\])$", (ROOT / "release/build-zip.py").read_text(), re.M).group(1)))
+check("the builder keeps release/ and tests/ out of the download", {"release", "tests"} <= set(REPO_ONLY), REPO_ONLY)
 tracked = subprocess.check_output(["git", "-C", str(ROOT), "ls-files"], text=True).splitlines()
 leaks = []
 for f in tracked:
     p = ROOT / f
-    if f in ALLOWED or f.startswith(("tests/", "_System/Databases/")) or not p.is_file() or p.suffix in (".sqlite", ".png", ".jpg"):
+    if f in REPO_ONLY or f.startswith(tuple(r + "/" for r in REPO_ONLY)):
+        continue
+    if f in ALLOWED or f.startswith("_System/Databases/") or not p.is_file() or p.suffix in (".sqlite", ".png", ".jpg", ".pdf"):
         continue
     try:
         if OPTIONAL_WORDS.search(p.read_text(encoding="utf-8")):
             leaks.append(f)
     except UnicodeDecodeError:
         pass
-check("only the documentation names the optional databases and SQLite Viewer", not leaks, leaks)
+check("only the documentation names the optional databases and SQLite Viewer (in what ships)", not leaks, leaks)
 
 print("the ICOR names (Tom, 2026-11-23: plugins are ICOR Objects, ICOR Planner…; the theme keeps its name)")
 OLD_NAME = re.compile(r"ICOR for Life - (AI Chat|Canvases|Connect|Focus|Interface|Journal|Objects|Outliner|PDF Annotation|Planner|Scratchpad|Terminal|SQLite Viewer)\b")

@@ -7,7 +7,7 @@ The AI team is not part of ICOR for Life. Agent teams come from myPKA 8, a separ
 ## The key rule: ICOR for Life never ships or needs a secret
 
 - **No release carries a key, token or password.** Nothing in this repository does either. The release workflow uses only the short-lived token GitHub gives each run, and only on the steps that talk to GitHub.
-- **ICOR for Life needs no account and no key to run.** The life scripts open no network connection. They read and write notes in your folder. The only outside program one of them starts is Obsidian, when `open-in-obsidian.py` opens a note for you.
+- **ICOR for Life needs no account and no key to run.** The life scripts open no network connection. They read and write notes in your folder. The only outside program one of them starts is Obsidian, when `open-in-obsidian.py` or `in-obsidian.py` opens a note, searches or hands a task to ICOR Planner for you.
 - **ICOR for Life ships no `.env`, no `.mcp.json` and no hook.** If your folder has them, they came from myPKA or from you.
 - **Plugin settings stay yours.** Some plugins keep a token or a key in their own `data.json` (Planner, Connect, Scaffold Check, Terminal). The zip carries only each plugin's `main.js`, `manifest.json` and `styles.css`, and the theme's `manifest.json` and `theme.css`. A `data.json` is never in a zip, and an update never brings one.
 - **Never paste a key into a report or a chat.** We never ask you to.
@@ -46,7 +46,7 @@ A useful report has:
 
 ## What's in scope
 
-**The life scripts** under `06 AI Team/AI Team Knowledge/Scripts/`: `life-snapshot.py`, `check-quality.py`, `check-bases.py`, `find-entity.py`, `new-entity.py`, `new-journal-entry.py`, `new-base.py`, `set-property.py`, `planner-week.py`, `link-dates-to-daily-notes.py`, `stamp-processed.py`, `open-in-obsidian.py`, `validate-scaffold.py` and their test suites. Any script that writes outside the path it was given or outside your folder, or follows a symbolic link out of it. Any script that runs a string built from note content or a file name, starts a program other than the one it names, loads code from a folder your notes can reach, or opens a network connection. Any script that puts a secret or a private note into a tracked file, a log line, an error message or your terminal. `noteio-icor.py` began as a copy of myPKA's `noteio.py` and is ICOR for Life's own since 2.3.0: report it here.
+**The life scripts** under `_System/Tools/` (its `README.md` lists them all), from `life-snapshot.py`, `check-quality.py`, `find-entity.py`, `new-entity.py` and `new-journal-entry.py` to `open-in-obsidian.py` and `in-obsidian.py`, and their test suites in `tests/`. Any script that writes outside the path it was given or outside your folder, or follows a symbolic link out of it. Any script that runs a string built from note content or a file name, starts a program other than the one it names, loads code from a folder your notes can reach, or opens a network connection. Any script that puts a secret or a private note into a tracked file, a log line, an error message or your terminal. `noteio-icor.py` began as a copy of myPKA's `noteio.py` and is ICOR for Life's own since 2.3.0: report it here.
 
 **The shipped Obsidian setup** (`.obsidian/`). Any setting in the zip that turns on something you didn't choose, loads a plugin, theme or snippet that isn't ours, or carries leftover state from our machines (a `data.json`, a token, a workspace).
 

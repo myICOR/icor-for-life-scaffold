@@ -9,6 +9,18 @@ where it went.
 preinstalled and turned on again. The AI team's room is gone: agents live outside the folder and learn it from
 `AGENTS.md`, the skills and the schema.
 
+### Release qualification fixes (2026-12-02)
+
+- **A quarterly review.** A new routine, `09 AI/Routines/Quarterly review.md`, and a new skill, `quarterly-review`: once a quarter your AI walks through each goal with you (anchored in its Key Element, carried by a project or a habit), the projects in focus, up to three Topics in focus for the quarter, and the Topics to retire or promote, and keeps it as a review note, `09 AI/Reviews/YYYY/YYYY-Qn.md`. The `review` type takes an optional `quarter`.
+- **Topics in focus.** Topics have a new optional checkbox, `in_focus`. `Topics.base` shows it and has an "In focus" view, and `life-snapshot.py` lists the quarter's Topics in focus (more than three is a finding).
+- **A goal's carriers are found again.** `life-snapshot.py` reads them the 3.0 way: the open projects that name the goal (`goal`) and the active habits that name it (`goals`). Before, every goal showed as carried by nothing.
+- **`in-obsidian.py`, a new tool:** your AI works through the running Obsidian with the official Obsidian CLI: `open` (in a new tab if you like), `search`, `backlinks`, `daily`, and `add-task`, which hands a task to ICOR Planner through its API instead of writing a task file. When Obsidian or the Planner is not running it says so and makes nothing. `open-in-obsidian.py` keeps working. AGENTS.md has two new sections, "Where a capture lands" and "When Obsidian is open", and the capture, process-scratchpad and weekly-review skills use the tool for tasks and for showing what was made.
+- **A PDF to practise on.** `10 Files/Documents/Why your notes need a home.pdf`, a short three-page article on the Input stage written for ICOR for Life, with its source note in `06 Sources/`. Highlight it with ICOR PDF Annotation.
+- **The example journal entries use the schema's moods** (Great and Good), so `check-quality.py` finds nothing in a new folder but the two sources left unread on purpose.
+- **The health and finance databases point to `11 Databases/README.md`.** Their `about` row still named an old folder; both are made again, empty, from their schemas.
+- **Old folder names** are gone from the security policy, the comments of `new-entity.py` and `.gitignore`, and `new-base.py` no longer carries the readers of the guidelines 3.0 removed.
+- **The make-artifact skill** names the health and finance databases without naming the optional viewer, so the folder still holds together with every optional piece removed.
+
 ### Videos have their own folder (2026-11-30)
 
 - **`10 Files/Videos/`** holds screen recordings, clips you filmed and recordings of calls and talks. Before, the rules sent videos to `10 Files/Images/`.

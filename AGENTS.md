@@ -68,6 +68,27 @@ The numbered folders follow the ICOR stages (`stages` in `_System/schema.json`):
 - **A goal, project, topic, habit or area of life**: one note in `02 My Life/`, short; the material links to it.
 - **Work not done yet** (a draft in several files, a sketch, research for a decision): a dated folder in `08 Workbench/`, with a `brief.md` first (what it is, the My Life item it serves as a link, the next step). Anything goes inside; nothing in it is checked. Heavy and generated files go in its hidden `.work/` folder, so they stay off the phone.
 
+## Where a capture lands
+
+The person and the AI decide alike: a capture lands in one place first, and is carried on from there (skill **capture**).
+
+| What comes in | Where it lands first | Who puts it there |
+| --- | --- | --- |
+| a quick thought, a line, something to sort out later | today's daily note, `00 Daily Notes/YYYY/MM/YYYY-MM-DD.md` | the person (the AI never writes there) |
+| handwriting, a scan, anything not sorted yet | `01 Inbox/` (scans in `01 Inbox/Scanner Inbox/`) | ICOR Ink, the scanner, the person, or the AI |
+| a web page, an article, a video, a post | a `source` in `06 Sources/` | the Web Clipper, Readwise, or the AI with `new-entity.py source` |
+| a highlight in a PDF | `04 Notes/Highlights/<PDF>/`, linked to the PDF | ICOR PDF Annotation |
+| a task | ICOR Planner, in `07 Planner/` | the person, or the AI with `in-obsidian.py add-task` |
+| an object (a project, a person, a note, a journal entry…) | its type's folder (`folder` in `_System/schema.json`) | ICOR Objects, or the AI with `new-entity.py` |
+
+## When Obsidian is open
+
+The person works in Obsidian while you work in the folder. Go through the running Obsidian with `python3 _System/Tools/in-obsidian.py` (the official Obsidian CLI): it is fast, and it shows the person what you did.
+
+- **Find**: `find-entity.py "<name>"` for the note a name belongs to; `in-obsidian.py search "<words>"` for notes by what they say; `in-obsidian.py backlinks "<path>"` for what links to a note.
+- **Show what you made**: `in-obsidian.py open "<path>"` (`--newtab` to keep their note open); `in-obsidian.py daily` opens today's daily note.
+- **Tasks only through ICOR Planner**: `in-obsidian.py add-task "<task>" --when "<when>" --link "<the note it is for>"`. `07 Planner/` is the Planner's: never write a task file yourself, never retype a task into a note. When Obsidian or the Planner is not running, the tool says so and makes nothing: tell the person the task instead.
+
 ## Where files go
 
 **Never write in the top folder.** It holds only `README.md`, `AGENTS.md`, `AboutMe.md`, `LICENSE.md` and the numbered folders. Every file has its folder; if you are unsure, `01 Inbox/` is the folder for "not sorted yet".
@@ -116,6 +137,7 @@ In `09 AI/Skills/`, one folder per skill.
 | `find-everything-about` | "what do I have about…", "show me everything on…" |
 | `life-snapshot` | "where do I stand?", "what are my goals and focus?" |
 | `weekly-review` | "weekly review", "plan my week" |
+| `quarterly-review` | "quarterly review", "plan my quarter", "which topics should I focus on?" |
 | `check-quality` | "check my notes", "is my folder in order?" |
 | `tone-of-voice` | "learn my voice", "how do I sound?", "write like me" |
 

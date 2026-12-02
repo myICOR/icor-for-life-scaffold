@@ -12,7 +12,7 @@ The scratchpad is `00 Daily Notes/YYYY/MM/YYYY-MM-DD.md` (the day's note) and th
    - knowledge about a subject → a note in `04 Notes/`
    - a fact about a person → a property on their contact note
    - a new project, goal, topic, habit → skill **new-object** (ask first; these are commitments)
-   - a task → tell them; it belongs in their task app (the Planner plugin syncs it into `07 Planner/`)
+   - a task → ask whether to add it, then hand it to ICOR Planner: `python3 _System/Tools/in-obsidian.py add-task "<the task>" --when "<when, if they said>" --link "00 Daily Notes/YYYY/MM/YYYY-MM-DD.md"`. The Planner makes the task in `07 Planner/`; never write a task file yourself and never retype it into a note. Obsidian or the Planner not running: the tool says so; tell them the task to add in their task app instead.
    - anything else stays where it is, and that is fine In Obsidian they can do the same themselves: Objects turns a line into an object ("Make this line an object").
 3. **Link everything** you create to its project, Key Element, topic or person, and to the day.
 4. **Report** in a short list: what you created, what you updated, and any question last.

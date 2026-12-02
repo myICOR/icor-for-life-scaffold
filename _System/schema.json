@@ -989,7 +989,7 @@
     },
     "topic": {
       "label": "Topic",
-      "description": "A subject you follow over time.",
+      "description": "A subject you follow over time. Up to three are in focus for a quarter (`in_focus`, chosen in the quarterly review).",
       "folder": "02 My Life/Topics",
       "template": "topic.md",
       "icon": "hash",
@@ -997,6 +997,7 @@
       "required": [],
       "fields": [
         "created",
+        "in_focus",
         "related_topics",
         "tags"
       ],
@@ -1137,8 +1138,8 @@
       "path": "YYYY/MM/YYYY-MM-DD AI log.md"
     },
     "review": {
-      "label": "Weekly review",
-      "description": "One weekly review: what happened, what worked, what to refine, and the priorities for the coming week. Written with the AI in skill weekly-review.",
+      "label": "Review",
+      "description": "One review, written with the AI. Weekly (skill weekly-review, YYYY/YYYY-Www.md): what happened, what worked, what to refine, and the priorities for the coming week. Quarterly (skill quarterly-review, YYYY/YYYY-Qn.md, with `quarter` and the `week` it was held in): the goals, the three Topics in focus, and what was retired or promoted.",
       "folder": "09 AI/Reviews",
       "template": null,
       "icon": "refresh-cw",
@@ -1148,6 +1149,7 @@
       ],
       "fields": [
         "created",
+        "quarter",
         "week"
       ],
       "values": {},
