@@ -708,7 +708,7 @@
     },
     "pdf-highlight": {
       "label": "Pdf highlight",
-      "description": "",
+      "description": "A passage you highlighted in a PDF, written by ICOR PDF Annotation into 04 Notes/Highlights. source_file links to the PDF; document links to the note that holds that PDF: a document in 04 Notes or a source in 06 Sources, whichever has the PDF in its source_file.",
       "folder": null,
       "template": null,
       "icon": null,
@@ -1012,7 +1012,7 @@
     },
     "source": {
       "label": "Source",
-      "description": "Something someone else made: a book, article, video, podcast, post or paper, with your highlights. Synced by the Web Clipper or Readwise, linked to what it serves.",
+      "description": "Something someone else made: a book, article, video, podcast, post or paper, with your highlights. Synced by the Web Clipper or Readwise, linked to what it serves. When you keep its file (a PDF in 10 Files/Documents), source_file links to it, and the highlights ICOR PDF Annotation makes in that PDF link back to this source.",
       "folder": "06 Sources",
       "template": "source.md",
       "icon": "library",
@@ -1031,6 +1031,7 @@
         "people",
         "projects",
         "published",
+        "source_file",
         "source_type",
         "source_url",
         "tags",

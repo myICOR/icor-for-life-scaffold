@@ -60,7 +60,7 @@ The numbered folders follow the ICOR stages (`stages` in `_System/schema.json`):
 
 - **The person wrote it, and it has a date as its identity** (what happened, what they thought): a journal entry, `03 Journal/YYYY/MM/YYYY-MM-DD_<slug>.md`, one of four types: interaction, note, thought, milestone.
 - **The person's knowledge with a subject that keeps changing** (an idea, an outline, meeting notes, a draft): a note in `04 Notes/`, linked to its project, Key Element or topic.
-- **Someone else made it** (a book, an article, a video, a podcast, a post): a `source` in `06 Sources/`, linked to what it serves. The person's own thought about it is a journal entry or note that links to the source.
+- **Someone else made it** (a book, an article, a video, a podcast, a post): a `source` in `06 Sources/`, linked to what it serves. When the person keeps its file (a PDF of the article or paper), the file goes in `10 Files/Documents/` and the source's `source_file` links to it, with no `document` note beside it: ICOR PDF Annotation then links every highlight in that PDF back to the source. The person's own thought about it is a journal entry or note that links to the source.
 - **A fact about a person or company**: a property on their note in `05 Contacts/`. The conversation itself is a journal entry of type `interaction` that links to them.
 - **A file you keep**: the file in `10 Files/Documents/`, a `document` note in `04 Notes/` pointing at it.
 - **A video you keep** (a screen recording, a clip you filmed, a call or a talk): the file in `10 Files/Videos/`, a `video` note in `04 Notes/Videos/` that points at it with `source_file` and links to who and what it is about. A video someone else published is a `source`. Never put a video in `10 Files/Images/`.
@@ -144,6 +144,8 @@ In `09 AI/Skills/`, one folder per skill.
 ## Tools
 
 Python 3.9 or newer, no packages: the scripts in `_System/Tools/` (their `README.md` lists them). Every script prints `OK …` or `FAIL …`. Prefer a script to writing a file by hand: they know the schema, the names and the folders. Templates for every type: `_System/Templates/`.
+
+**These read-only tools run without asking**, so use them first to find things: they answer in under a second. `python3 _System/Tools/find-entity.py "<name>"` finds the note a name or alias belongs to; while Obsidian is open, `python3 _System/Tools/in-obsidian.py search "<words>"` searches the folder through Obsidian, `backlinks "<path>"` lists the notes that link to one note, and `open` and `daily` show a note; `life-snapshot.py`, `planner-week.py show` and `check-quality.py` report on the folder. With Obsidian closed, use the Grep and Glob tools (they run without asking too), never a shell `grep` or `find`. In Claude Code the list is `.claude/settings.json` (`permissions.allow`); anything that changes a note still asks first, and `.env` stays unreadable.
 
 In Obsidian, the **ICOR Objects** plugin enforces the same schema for the person: New object, `@` to link or create while writing, New object type, typed links, turning a line of the daily note into an object, and a Connections panel. You and the plugin follow one definition.
 

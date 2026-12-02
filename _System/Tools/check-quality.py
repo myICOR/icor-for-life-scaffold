@@ -99,7 +99,9 @@ METRIC_ORDER = [
     ("unconsumed_references", "Unread sources", "notes"),
     ("duplicate_entities", "Duplicate entities", "pairs"),
 ]
-SOP = "SOP-1014"
+# Where a member or an AI reads what to do about a metric. The key stays `sop` (report schema 1); its value
+# is a page in the folder, never an internal id (qualification R2-14, 2026-12-02).
+SOP = "09 AI/Skills/check-quality/SKILL.md"
 MAX_FINDINGS = 200
 # Two metrics describe one queue: how many are waiting, and how long the
 # oldest has waited. A per-file finding belongs to the count metric but
@@ -663,8 +665,8 @@ def run(root):
             values["unprocessed_captures"] += 1
             add("unprocessed_captures", rel.as_posix(),
                 "Capture has sat in the inbox for %d day(s)." % days,
-                "File it into the folder it belongs in (SOP-1002); the original "
-                "is archived, never deleted.")
+                "File it into the folder it belongs in (skill capture); the "
+                "original is archived, never deleted.")
 
     values["unprocessed_capture_oldest_days"] = max(capture_ages or [0])
 

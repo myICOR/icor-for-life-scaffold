@@ -507,6 +507,40 @@ def gitignore_case(tmp):
     check("myPKA's session state is ignored", r.returncode == 0, r.stderr)
 
 
+def pdf_source_cases(tmp):
+    """R2-10 (qualification 2026-12-02): a source keeps its PDF in source_file, so the highlights find it."""
+    print("a source with its PDF")
+    v = fresh(tmp, "pdfsrc")
+    write(v, "10 Files/Documents/A paper to read.pdf", "pdf")
+    r = run(v, "new-entity.py", "source", "A paper to read", "--set", "source_type=paper",
+            "--set", "source_file=[[A paper to read.pdf]]", "--link", "[[Knowledge Management]]", "--root", v)
+    note = v / "06 Sources/A paper to read.md"
+    check("new-entity.py makes a source with source_file", note.is_file()
+          and frontmatter_line(note, "source_file") == 'source_file: "[[A paper to read.pdf]]"', r.stdout + r.stderr)
+    write(v, "06 Sources/Clipped later.md", "---\ntype: source\nsource_type: article\ncreated: 2026-12-02\n"
+          "topics: [\"[[Knowledge Management]]\"]\ntags: []\n---\nbody\n")
+    r = run(v, "set-property.py", "06 Sources/Clipped later.md", "source_file", "[[A paper to read.pdf]]", "--root", v)
+    check("set-property.py gives an existing source its source_file", r.returncode == 0
+          and frontmatter_line(v / "06 Sources/Clipped later.md", "source_file") == 'source_file: "[[A paper to read.pdf]]"',
+          r.stdout + r.stderr)
+    cq = run(v, "check-quality.py", v, "--json")
+    rep = json.loads(cq.stdout or "{}")
+    bad = [f for f in rep.get("findings", []) if f["metric"] == "invented_fields" and "source_file" in f["message"]]
+    check("check-quality takes source_file on a source as a schema field", bool(cq.stdout) and not bad, bad or cq.stderr[-300:])
+
+
+def no_internal_ids_case(tmp):
+    """R2-14: what check-quality tells a member or an AI names no internal SOP, GL or WS id."""
+    print("no internal ids in what check-quality says")
+    import re
+    v = fresh(tmp, "ids")
+    write(v, "01 Inbox/2026-11-01 an old capture.md", "---\ntype: note\nnote_type: other\ncreated: 2026-11-01\n---\nwords\n")
+    out = run(v, "check-quality.py", v, "--json").stdout + run(v, "check-quality.py", v).stdout
+    check("check-quality reports the waiting capture", "an old capture" in out, out[-300:])
+    ids = re.findall(r"\b(?:SOP|GL|WS)-\d{3,4}\b", out)
+    check("check-quality's report names no SOP, GL or WS id", not ids, ids)
+
+
 def main():
     with tempfile.TemporaryDirectory(prefix="test-note-scripts.") as tmp:
         set_property_cases(tmp)
@@ -519,6 +553,8 @@ def main():
         reading_queue_cases(tmp)
         subfolder_cases(tmp)
         gitignore_case(tmp)
+        pdf_source_cases(tmp)
+        no_internal_ids_case(tmp)
     if BREAK:
         check("--break-me: this assertion is wrong on purpose", False, "as planned")
     if fails:

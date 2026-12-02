@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
 """Open a vault file in Obsidian, in a new tab.
 
-GL-1005: opening files is deterministic, so a script does it. Used by the
-WS-1003 guided tour (and any agent that wants to put a note in front of
-the user).
+Opening files is deterministic, so a script does it. Used by the guided
+tour (and any agent that wants to put a note in front of the person).
 
 Usage:
     python3 open-in-obsidian.py "path/inside/vault.md" [more paths ...]

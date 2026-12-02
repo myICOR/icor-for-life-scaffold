@@ -5,8 +5,8 @@ Usage:
   find-entity.py "<name or alias>" [--type person|company|...]...
   find-entity.py "<name>" --root <vault-root>
 
-The duplicate check before creating anything (SOP-1004 step 1, SOP-1005
-step 1): one thing, one note, forever. Run this before new-entity.py, and
+The duplicate check before creating anything (skill new-object, step 1):
+one thing, one note, forever. Run this before new-entity.py, and
 before the member is asked to type a name twice.
 
 What counts as a match, in the order a person would try them:

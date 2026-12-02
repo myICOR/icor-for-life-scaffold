@@ -293,6 +293,7 @@ REGISTRY = {
             ("projects", "Projects"),
             ("key_elements", "Key Elements"),
             ("consumed", "Consumed"),
+            ("source_file", "File"),
         ],
         "sort": ("file.name", "ASC"),
         "cards_image": None,

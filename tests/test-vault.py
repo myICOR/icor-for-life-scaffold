@@ -189,5 +189,77 @@ check("check-quality finds nothing in the examples but the unread sources",
       bool(cq.stdout) and all(f["metric"] == "unconsumed_references" and f["path"].startswith("06 Sources/") for f in found),
       [(f["metric"], f["path"]) for f in found if f["metric"] != "unconsumed_references"] or cq.stderr[-300:])
 
+# --- a source keeps its PDF, so the highlights find their source (R2-10, qualification run 2, 2026-12-02) -------------
+check("source takes source_file", "source_file" in types["source"]["fields"])
+check("the source template has source_file", re.search(r"^source_file:", (ROOT / "_System/Templates/source.md").read_text(), re.M) is not None)
+check("Obsidian knows source_file as text", json.loads((ROOT / ".obsidian/types.json").read_text())["types"].get("source_file") == "text")
+_sample = (ROOT / "06 Sources/Why your notes need a home.md").read_text(encoding="utf-8")
+_m = re.search(r'^source_file: "\[\[([^\]]+)\]\]"', _sample, re.M)
+check("the sample source links its PDF in source_file, and the PDF ships",
+      bool(_m) and (ROOT / "10 Files/Documents" / _m.group(1)).is_file(), _m.group(1) if _m else _sample[:200])
+check("a highlight's document is a document or a source, and the schema says so",
+      "document" in types["pdf-highlight"]["fields"] and "source" in types["pdf-highlight"]["description"]
+      and "document" in types["pdf-highlight"]["description"], types["pdf-highlight"]["description"])
+check("Sources.base shows the file", "note.source_file" in (ROOT / "06 Sources/Sources.base").read_text())
+
+# --- the first open shows core views only (R2-01): a plugin view in the layout is 'no longer active' until trusted ---
+CORE_VIEWS = {"markdown", "file-explorer", "search", "bookmarks", "tag", "all-properties", "outline", "backlink",
+              "outgoing-link", "graph", "localgraph", "empty", "canvas", "bases", "pdf", "image", "audio", "video"}
+_ws = json.loads((ROOT / ".obsidian/workspace.json").read_text(encoding="utf-8"))
+def _leaves(node):
+    if isinstance(node, dict):
+        if node.get("type") == "leaf":
+            yield node["state"]["type"]
+        for c in node.get("children", []):
+            yield from _leaves(c)
+_views = [v for side in ("main", "left", "right") for v in _leaves(_ws.get(side, {}))]
+check("the shipped layout opens only Obsidian's own views", set(_views) <= CORE_VIEWS, sorted(set(_views) - CORE_VIEWS))
+check("the shipped layout opens the README", "README.md" in json.dumps(_ws.get("main")))
+
+# --- the AI finds things fast and without asking (R2-13) ---------------------------------------------------------------
+_cs = json.loads((ROOT / ".claude/settings.json").read_text(encoding="utf-8"))
+_allow = _cs.get("permissions", {}).get("allow", [])
+WANT = {"Bash(python3 _System/Tools/find-entity.py:*)", "Bash(python3 _System/Tools/in-obsidian.py search:*)",
+        "Bash(python3 _System/Tools/in-obsidian.py backlinks:*)", "Bash(python3 _System/Tools/in-obsidian.py open:*)",
+        "Bash(python3 _System/Tools/in-obsidian.py daily:*)", "Bash(python3 _System/Tools/life-snapshot.py:*)",
+        "Bash(python3 _System/Tools/planner-week.py show:*)", "Bash(python3 _System/Tools/check-quality.py:*)",
+        "Grep", "Glob", "Read"}
+check("Claude Code's allow list is exactly the read-only tools", set(_allow) == WANT and len(_allow) == len(WANT),
+      sorted(set(_allow) ^ WANT))
+for _rule in _allow:
+    _t = re.match(r"Bash\(python3 _System/Tools/([a-z-]+\.py)", _rule)
+    if _t:
+        check(f"allowed tool exists: {_t.group(1)}", (ROOT / "_System/Tools" / _t.group(1)).is_file())
+WRITERS = ("new-entity", "set-property", "new-journal-entry", "stamp-processed", "ai-log", "add-task", "tidy-markdown",
+           "link-dates", "migrate", "new-base", "new-database", "Write", "Edit", "Bash(python3 _System/Tools/planner-week.py:")
+check("nothing that writes runs without asking", not [r for r in _allow if any(w in r for w in WRITERS)], _allow)
+check("the allow list keeps .env unreadable", any(".env" in r for r in _cs.get("permissions", {}).get("deny", [])))
+check("the path guard hook still runs before every write", "guard-paths.py" in json.dumps(_cs.get("hooks", {})))
+check(".claude/settings.json is tracked, so it ships", ".claude/settings.json" in tracked)
+check("AGENTS.md says which tools run without asking", "These read-only tools run without asking" in agents
+      and ".claude/settings.json" in agents)
+_fe = (ROOT / "09 AI/Skills/find-everything-about/SKILL.md").read_text(encoding="utf-8")
+check("find-everything-about searches through Obsidian first",
+      all(x in _fe for x in ("in-obsidian.py backlinks", "in-obsidian.py search", "find-entity.py", "Grep", "Glob")))
+
+# --- no internal ids in what a tool prints (R2-14): SOP-, GL- and WS- numbers mean nothing to a member ----------------
+import ast as _ast
+_ID = re.compile(r"\b(?:SOP|GL|WS)-\d{3,4}\b")
+_said = []
+for _py in sorted((ROOT / "_System/Tools").glob("*.py")):
+    _src = _py.read_text(encoding="utf-8")
+    _tree = _ast.parse(_src)
+    _docs = {}
+    for _n in _ast.walk(_tree):
+        if isinstance(_n, (_ast.Module, _ast.FunctionDef, _ast.AsyncFunctionDef, _ast.ClassDef)) and _n.body \
+                and isinstance(_n.body[0], _ast.Expr) and isinstance(_n.body[0].value, _ast.Constant) \
+                and isinstance(_n.body[0].value.value, str):
+            _docs[id(_n.body[0].value)] = isinstance(_n, _ast.Module)
+    for _n in _ast.walk(_tree):
+        if isinstance(_n, _ast.Constant) and isinstance(_n.value, str) and _ID.search(_n.value):
+            if id(_n) not in _docs or (_docs[id(_n)] and "print(__doc__)" in _src):
+                _said.append(f"{_py.name}:{_n.lineno}")
+check("no tool prints an SOP, GL or WS id", not _said, _said)
+
 print(f"OK {checks} cases held" if not fails else f"FAIL {len(fails)} of {checks} cases")
 sys.exit(1 if fails else 0)

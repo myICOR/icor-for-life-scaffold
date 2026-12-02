@@ -94,16 +94,6 @@
         "type": "tabs",
         "children": [
           {
-            "id": "c0ec7105a1f2b3d4",
-            "type": "leaf",
-            "state": {
-              "type": "icor-for-life-connections",
-              "state": {},
-              "icon": "waypoints",
-              "title": "Connections"
-            }
-          },
-          {
             "id": "0a696b85439449e6",
             "type": "leaf",
             "state": {
@@ -148,7 +138,7 @@
             }
           }
         ],
-        "currentTab": 0
+        "currentTab": 2
       }
     ],
     "direction": "horizontal",

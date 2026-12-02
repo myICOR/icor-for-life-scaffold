@@ -21,6 +21,8 @@ properties:
     displayName: Key Elements
   note.consumed:
     displayName: Consumed
+  note.source_file:
+    displayName: File
 views:
   - type: table
     name: Sources
@@ -32,6 +34,7 @@ views:
       - note.projects
       - note.key_elements
       - note.consumed
+      - note.source_file
     sort:
       - property: file.name
         direction: ASC

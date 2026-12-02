@@ -1,4 +1,23 @@
 {
+  "permissions": {
+    "allow": [
+      "Bash(python3 _System/Tools/find-entity.py:*)",
+      "Bash(python3 _System/Tools/in-obsidian.py search:*)",
+      "Bash(python3 _System/Tools/in-obsidian.py backlinks:*)",
+      "Bash(python3 _System/Tools/in-obsidian.py open:*)",
+      "Bash(python3 _System/Tools/in-obsidian.py daily:*)",
+      "Bash(python3 _System/Tools/life-snapshot.py:*)",
+      "Bash(python3 _System/Tools/planner-week.py show:*)",
+      "Bash(python3 _System/Tools/check-quality.py:*)",
+      "Grep",
+      "Glob",
+      "Read"
+    ],
+    "deny": [
+      "Read(./.icor-for-life/.env)",
+      "Read(**/.env)"
+    ]
+  },
   "hooks": {
     "PreToolUse": [
       {

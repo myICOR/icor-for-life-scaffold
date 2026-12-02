@@ -11,6 +11,8 @@ Every note in `06 Sources/` (and `06 Sources/Readwise/`) is a `source`: somethin
 3. **Their thought**: if `my_thought` holds one, or the person reacts to the source, that is theirs: a journal entry of type `thought` (skill **write-journal-entry**) or a note in `04 Notes/`, linking the source and the same topic. Their words verbatim.
 4. **Reading queue**: sources with `consumed: false`. When the person has read or watched one, `set-property.py "06 Sources/<file>.md" consumed true`.
 
-A **new source** by hand: `python3 _System/Tools/new-entity.py source "<Title>" --set source_type=<kind> --set source_url=<url> --link "[[<Topic>]]"`.
+A **new source** by hand: `python3 _System/Tools/new-entity.py source "<Title>" --set source_type=<kind> --set source_url=<url> --link "[[<Topic>]]"`. When the person keeps its file (the PDF of an article or a paper), put the file in `10 Files/Documents/` and add `--set source_file="[[<file>.pdf]]"`; a source that already exists gets it with `set-property.py "06 Sources/<file>.md" source_file "[[<file>.pdf]]"`. One note for the PDF: the source, never a `document` note as well.
+
+**Highlights from a PDF**: ICOR PDF Annotation writes each highlight as a note in `04 Notes/Highlights/<PDF name>/` whose `document` links to the source that holds the PDF in `source_file`. To see what the person marked in a source, read those notes (`python3 _System/Tools/in-obsidian.py backlinks "06 Sources/<file>.md"` lists them).
 
 A **scan** in `01 Inbox/Scanner Inbox/` is not a source: it is a document you keep. Move the file to `10 Files/Documents/`, make a `document` note (skill **new-object**), then stamp the inbox file with `python3 _System/Tools/stamp-processed.py "<wrapper note>" --summary "<one line>" --capture "<path in 01 Inbox>"`.

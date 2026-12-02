@@ -4,11 +4,14 @@ description: Gather everything the ICOR for Life folder holds about one person, 
 ---
 # Find everything about one thing
 
-1. **Find the note**: `python3 _System/Tools/find-entity.py "<name>"` (it knows aliases). Not found: search titles and text, and ask.
+Use the fast tools: they answer in under a second and run without asking (`.claude/settings.json` allows them). Never open the folder note by note, and never search it with a shell `grep` or `find`.
+
+1. **Find the note**: `python3 _System/Tools/find-entity.py "<name>"` (it knows aliases). Not found: `python3 _System/Tools/in-obsidian.py search "<name>"` (Obsidian's own search, so it needs Obsidian open), and ask.
 2. **Read its own properties** (its type's fields in `_System/schema.json`).
 3. **Follow the links both ways**:
    - out: the wikilinks in its frontmatter (`goal`, `key_elements`, `people`, `topics`…)
-   - in: every note whose frontmatter or text links to `[[<name>]]`. Search the folder for `[[<name>]]` and `[[<name>|`.
+   - in: `python3 _System/Tools/in-obsidian.py backlinks "<path of the note>"` lists every note that links to it, from Obsidian's own index; `python3 _System/Tools/in-obsidian.py search "<name>"` adds the notes that name it without a link.
+   - Obsidian not open (the tool says so): the Grep tool over the folder for `[[<name>]]`, `[[<name>|` and the name, and the Glob tool for file names. Both run without asking too.
 4. **Group what you found by type**, newest first: journal entries (by date), notes, people, projects and goals.
 5. **Answer** in the person's words: what it is, where it stands, the latest that happened, open questions. Link every note you mention as `[[Note]]` so they can open it.
 
