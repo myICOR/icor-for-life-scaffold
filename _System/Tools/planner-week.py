@@ -7,7 +7,7 @@ Usage:
   planner-week.py done-priority "<text>"          [--week] [--root] [--undo]
   planner-week.py set-highlight "<text>"  [--date YYYY-MM-DD] [--week] [--root]
   planner-week.py mark-highlight Y|N|_    [--date YYYY-MM-DD] [--week] [--root]
-  planner-week.py show              [--week] [--root]
+  planner-week.py show              [--week] [--root]   (read-only: never creates the note)
 
 One note per ISO week at `07 Planner/Weeks/YYYY-Www.md`, `type: planner-week`,
 per GL-1002 "Planner weeks: weekly priorities and the daily highlight".
@@ -249,7 +249,8 @@ def ensure(root, week, quiet=False):
     # (render_new), not with an offset (Brian Carroll, B2-6).
     noteio.write_note(p, render_new(
         week, datetime.datetime.now(datetime.timezone.utc)))
-    print("OK created -> %s" % p)
+    if not quiet:
+        print("OK created -> %s" % p)
     return p, True
 
 
@@ -421,9 +422,20 @@ def mark_highlight(root, week, date, marker):
 
 
 def show(root, week):
-    p, raw, _eol = load(root, week)
-    lines = lines_of(raw)
+    """Read-only. It is on the vault's allow-list (.claude/settings.json) and
+    AGENTS.md and the weekly-review skill call it read-only, so it never goes
+    through load(), which creates a missing note. A week with no note yet
+    says so and writes nothing; `ensure` is the command that creates it."""
     monday, sunday = week_bounds(week)
+    p = note_path(root, week)
+    if not p.is_file():
+        print("%s (%s to %s)" % (week, monday, sunday))
+        print("  no week note yet (`planner-week.py ensure` creates it)")
+        print("  no priorities yet")
+        print("  no highlights yet")
+        return 0
+    raw, _eol = noteio.read_note(p)
+    lines = lines_of(raw)
     print("%s (%s to %s) -> %s" % (week, monday, sunday, p))
     pr = read_priorities(lines)
     if pr:

@@ -717,6 +717,34 @@ with tempfile.TemporaryDirectory() as td:
     rooms(V)
     note = V / "07 Planner/Weeks" / ("%s.md" % week_id)
 
+    # R3-14: `show` is on the vault's read-only allow-list, so on a vault
+    # without this week's note it must say so and create nothing, not even
+    # the Weeks folder.
+    def tree(root):
+        return sorted(str(q.relative_to(root)) for q in root.rglob("*"))
+    before_tree = tree(V)
+    r = pw(V, "show")
+    check("show on a vault without the week note exits 0 and says so",
+          r.returncode == 0 and "no week note yet" in r.stdout
+          and "no priorities yet" in r.stdout
+          and "no highlights yet" in r.stdout
+          and r.stdout.startswith(week_id), r.stdout + r.stderr)
+    check("show without the week note creates nothing",
+          not note.exists() and tree(V) == before_tree
+          and "OK created" not in r.stdout,
+          "%s\n%s" % (r.stdout, sorted(set(tree(V)) - set(before_tree))))
+
+    # load() calls ensure(..., quiet=True); quiet means no "OK created" line
+    # ahead of the command's own answer.
+    Vq = TD / "pw-quiet"
+    rooms(Vq)
+    r = pw(Vq, "add-priority", "first of the week")
+    check("ensure(quiet=True) is quiet: add-priority on a new week prints one line",
+          r.returncode == 0 and "OK created" not in r.stdout
+          and r.stdout.strip().splitlines() == [
+              "OK priority added to %s: first of the week" % week_id],
+          r.stdout + r.stderr)
+
     r = pw(V, "ensure")
     check("ensure creates the note", r.returncode == 0 and note.is_file(),
           r.stderr)
