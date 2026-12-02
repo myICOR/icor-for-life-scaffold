@@ -47,7 +47,7 @@ Quotes stay verbatim, with their source. One paragraph per line, no `# Title`. K
 
 ## 4. Draft the Tone of voice section, for them to paste
 
-Write the short version, about 250 words, in the first person ("I write short sentences…"), ending with a pointer to the note: "The full map, with the evidence: [[<Name>'s Voice]]." Put it in the Workbench folder as `tone-of-voice-section.md` and show it to the person.
+Write the short version, about 250 words, in the first person ("I write short sentences…"), ending with a pointer to the note: "The full map, with the evidence: `[[<Name>'s Voice]]`." Put it in the Workbench folder as `tone-of-voice-section.md` and show it to the person.
 
 `AboutMe.md` is theirs and read-only for you: never write it, even when asked. Tell them to paste the draft under `## Tone of voice` in `AboutMe.md` themselves.
 
