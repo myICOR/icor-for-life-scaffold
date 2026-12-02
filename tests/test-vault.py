@@ -306,3 +306,18 @@ check("no tool prints an SOP, GL or WS id", not _said, _said)
 
 print(f"OK {checks} cases held" if not fails else f"FAIL {len(fails)} of {checks} cases")
 sys.exit(1 if fails else 0)
+
+# --- a canvas in the Inbox that lays out real notes is not a capture (R3-25, qualification run 3, 2026-12-02) ---------
+import shutil as _sh, tempfile as _tf
+with _tf.TemporaryDirectory() as _td:
+    _v = Path(_td) / "v"
+    _sh.copytree(ROOT, _v, ignore=_sh.ignore_patterns(".git", "node_modules", "release", "tests"))
+    (_v / "00 Inbox/Empty idea.canvas").write_text(json.dumps({"nodes": [], "edges": []}))
+    (_v / "00 Inbox/Shed plan.canvas").write_text(json.dumps({"nodes": [
+        {"id": "a", "type": "file", "file": "03 My Life/Projects/Example.md", "x": 0, "y": 0, "width": 200, "height": 100}],
+        "edges": []}))
+    _cq = subprocess.run([sys.executable, "-B", str(_v / "_System/Tools/check-quality.py"), str(_v), "--json"],
+                         capture_output=True, text=True, cwd=_v)
+    _paths = [f["path"] for f in json.loads(_cq.stdout or "{}").get("findings", []) if f["metric"] == "unprocessed_captures"]
+    check("an empty canvas in the Inbox is still an unprocessed capture", "00 Inbox/Empty idea.canvas" in _paths, _paths)
+    check("a canvas in the Inbox that lays out notes is not a capture", "00 Inbox/Shed plan.canvas" not in _paths, _paths)

@@ -141,6 +141,16 @@ SKIP_NAMES = {"README.md", "_template.md"}
 ORPHAN_TYPES = (set(ENTITY_FOLDERS) - {"source"}) | {""}
 
 
+
+def canvas_holds_notes(path):
+    """True when a .canvas file has at least one file card pointing at a note."""
+    try:
+        data = json.loads(path.read_text(encoding="utf-8") or "{}")
+    except (OSError, ValueError):
+        return False
+    return any(n.get("type") == "file" and str(n.get("file", "")).endswith(".md")
+               for n in data.get("nodes", []) if isinstance(n, dict))
+
 def entity_folder(rel):
     """The entity folder a note sits ANYWHERE under, or None.
 
@@ -678,6 +688,10 @@ def run(root):
             inbox_files.append(rel)
             front = notes.get(rel, {}).get("front", {})
             if truthy(front.get("processed", "")):
+                continue
+            if p.suffix == ".canvas" and canvas_holds_notes(p):
+                # a canvas that lays out real notes is work in progress, not a
+                # capture: its notes are filed in their own folders (R3-25)
                 continue
             days = age_days(rel, root, front, today)
             capture_ages.append(days)
