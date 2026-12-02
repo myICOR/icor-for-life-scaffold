@@ -53,7 +53,7 @@ Everything comes installed and turned on, the way we use it ourselves. Some of i
 | Optional | What it gives you | Without it |
 | --- | --- | --- |
 | ICOR Scratchpad | a floating window for today's note or a scratch note | Obsidian's Daily notes still opens today |
-| ICOR AI Chat | a chat with your AI inside the vault | your AI still works with the folder from outside |
+| ICOR Holista AI | a chat with your AI inside the vault | your AI still works with the folder from outside |
 | ICOR Connect | your app.myicor.com account in the vault | no myICOR dashboards or synced reflections |
 | ICOR Focus | a map of where your attention goes | no Focus map |
 | ICOR Canvases | ink and shapes on canvases | Obsidian's own canvases still open |

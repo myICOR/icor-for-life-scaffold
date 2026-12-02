@@ -124,7 +124,7 @@
       "folders": [
         "09 AI"
       ],
-      "about": "09 AI: what your AI did (Log), what it learned (Memory.md) and the weekly reviews (Reviews); the plugins (AI Chat, Connect, Focus) refine too"
+      "about": "09 AI: what your AI did (Log), what it learned (Memory.md) and the weekly reviews (Reviews); the plugins (Holista AI, Connect, Focus) refine too"
     }
   },
   "palette": {
@@ -1219,7 +1219,7 @@
     },
     "bot": {
       "label": "Bot",
-      "description": "One of your bots: who it is, its face, its voice and its model, with its role in plain words as the body. Its memory is the note beside it; its conversations link to it. Made by the lead bot or ICOR AI Chat.",
+      "description": "One of your bots: who it is, its face, its voice and its model, with its role in plain words as the body. Its memory is the note beside it; its conversations link to it. Made by the lead bot or ICOR Holista AI.",
       "folder": "09 AI/Bots",
       "template": null,
       "icon": "bot",
@@ -1271,7 +1271,7 @@
     },
     "conversation": {
       "label": "Conversation",
-      "description": "One conversation with the AI: a bot's day (one note a day, linked to the bot) or a saved chat. The bot, the notes it was asked about and the notes it worked on are links. Written by ICOR AI Chat as the conversation goes.",
+      "description": "One conversation with the AI: a bot's day (one note a day, linked to the bot) or a saved chat. The bot, the notes it was asked about and the notes it worked on are links. Written by ICOR Holista AI as the conversation goes.",
       "folder": "09 AI/Conversations",
       "template": null,
       "icon": "messages-square",
@@ -1299,7 +1299,7 @@
     },
     "bot-journal": {
       "label": "Bot journal",
-      "description": "One bot's journal for one day: the insights it wrote down from its own area of work after a conversation went quiet, each linked to the conversation it came from. Written by ICOR AI Chat; the person's own journal is never written by a bot.",
+      "description": "One bot's journal for one day: the insights it wrote down from its own area of work after a conversation went quiet, each linked to the conversation it came from. Written by ICOR Holista AI; the person's own journal is never written by a bot.",
       "folder": "09 AI/Bots",
       "template": null,
       "icon": "notebook-pen",
@@ -1325,7 +1325,7 @@
     },
     "ai-routine": {
       "label": "AI routine",
-      "description": "A job your AI does again and again, scheduled in ICOR AI Chat: which bot does it, when, and whether it is on. The steps are the body of the note, in plain words. A routine note without these properties only describes the job and never runs on its own. Not the Planner's routine (planner-routine), which is a block of steps for your day.",
+      "description": "A job your AI does again and again, scheduled in ICOR Holista AI: which bot does it, when, and whether it is on. The steps are the body of the note, in plain words. A routine note without these properties only describes the job and never runs on its own. Not the Planner's routine (planner-routine), which is a block of steps for your day.",
       "folder": "09 AI/Routines",
       "template": null,
       "icon": "calendar-clock",

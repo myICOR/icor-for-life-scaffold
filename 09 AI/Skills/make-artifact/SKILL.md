@@ -17,7 +17,7 @@ An artifact is one page you build on request, kept as an object: a note (`type: 
    - it works when opened as a file, in a dark and a light browser, and at the width of a phone.
 6. **Fill the note**: one or two plain lines on what the page is for, under the properties, and the history below it: `- YYYY-MM-DD, version 1: first version.` Link the people or sources it is about only if the schema gives the note a field for them.
 7. **When it changes**: raise `version` with `python3 _System/Tools/set-property.py "04 Notes/Artifacts/<Title>/<Title>.md" version <n>`, and add a dated line at the end of the history saying what changed. Set `status` to `final` when the person says it is done, and to `retired` when they stop using it. Never delete an artifact.
-8. **Say how to open it**: the page is `index.html` in the artifact's folder, and it opens in the system browser. In ICOR AI Chat the command "Open artifact" does it from the note.
+8. **Say how to open it**: the page is `index.html` in the artifact's folder, and it opens in the system browser. In ICOR Holista AI the command "Open artifact" does it from the note.
 9. **Write the log**: `python3 _System/Tools/ai-log.py --who <you> --where "04 Notes/Artifacts/<Title>" "<what you made or changed>"`.
 
 **How it is written:** no `# Title` in the note, and one line per paragraph and per list item, never hard-wrapped.

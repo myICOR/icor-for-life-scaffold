@@ -12,7 +12,7 @@ In plain words:
 
 | Part | Terms |
 |---|---|
-| The ICOR for Life plugins (`.obsidian/plugins/`) | The PolyForm Shield License 1.0.0, each from the version named in its changelog; earlier versions stay MIT. AI Chat uses Anthropic's `@anthropic-ai/claude-agent-sdk` under Anthropic's terms; using the myICOR platform through Connect follows the myICOR Terms of Service. Changes contributed from outside before the switch keep their MIT notice (`NOTICE-mit.md` in each plugin that took such changes). Each plugin's notices are in `.icor-for-life/THIRD-PARTY-NOTICES.md`. |
+| The ICOR for Life plugins (`.obsidian/plugins/`) | The PolyForm Shield License 1.0.0, each from the version named in its changelog; earlier versions stay MIT. Holista AI uses Anthropic's `@anthropic-ai/claude-agent-sdk` under Anthropic's terms; using the myICOR platform through Connect follows the myICOR Terms of Service. Changes contributed from outside before the switch keep their MIT notice (`NOTICE-mit.md` in each plugin that took such changes). Each plugin's notices are in `.icor-for-life/THIRD-PARTY-NOTICES.md`. |
 | The INKLINE theme (`.obsidian/themes/`) | CC BY-NC-ND 4.0, with its fonts under the SIL Open Font License 1.1. |
 | Names and logos | "myICOR", "ICOR", "ICOR Journey", "ICOR for Life" and "Paperless Movement" are trademarks. No licence here grants trademark rights: a fork or product of yours needs its own name. |
 
