@@ -34,6 +34,7 @@
     "end": "text",
     "end_date": "date",
     "expiry_date": "date",
+    "duration_minutes": "number",
     "external_id": "text",
     "external_links": "multitext",
     "format": "text",

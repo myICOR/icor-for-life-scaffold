@@ -175,6 +175,10 @@ untagged = [f for f in shipped if f.endswith(".md") and f.startswith(("02 My Lif
             and not f.endswith("README.md") and "example" not in (ROOT / f).read_text(encoding="utf-8")]
 check("every example note is tagged example, so a member knows what to delete", not untagged, untagged)
 
+# --- ICOR Planner 1.1.0 keeps a task's duration (I8): the schema and Obsidian know the field --------------------------
+check("planner-item takes duration_minutes, a number", "duration_minutes" in types["planner-item"]["fields"]
+      and json.loads((ROOT / ".obsidian/types.json").read_text())["types"].get("duration_minutes") == "number")
+
 # --- the examples are what check-quality asks of a member (F12, qualification 2026-12-02) -----------------------------
 # A new folder greets its member with check-quality: our own examples must pass it. The one finding we mean is the
 # reading queue: example sources left unread on purpose, to read and tick (the sample book and the sample PDF).

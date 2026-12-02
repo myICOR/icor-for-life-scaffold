@@ -836,6 +836,7 @@
         "done_local",
         "due",
         "due_string",
+        "duration_minutes",
         "external_id",
         "last_completed_due",
         "linked_note",
