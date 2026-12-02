@@ -556,6 +556,19 @@ def no_internal_ids_case(tmp):
     check("check-quality's report names no SOP, GL or WS id", not ids, ids)
 
 
+
+def find_entity_accent_cases(tmp):
+    """find-entity matches names accent-insensitively, like Obsidian 1.15.1's search (2 Dec 2026)."""
+    v = Path(tmp) / "accents"
+    shutil.copytree(ROOT, v, ignore=shutil.ignore_patterns(".git", "node_modules", "release", "tests"))
+    (v / "05 Contacts/People/Zoë Café.md").write_text("---\ntype: person\nname: Zoë Café\n---\n", encoding="utf-8")
+    for q in ("Zoe Cafe", "zoë café", "ZOE CAFÉ"):
+        o = subprocess.run([sys.executable, "-B", str(v / "_System/Tools/find-entity.py"), q, "--root", str(v)],
+                           capture_output=True, text=True)
+        j = json.loads(o.stdout or "{}")
+        check(f"find-entity finds Zoë Café for {q!r}", j.get("count") == 1, o.stdout[-300:] + o.stderr[-300:])
+
+
 def main():
     with tempfile.TemporaryDirectory(prefix="test-note-scripts.") as tmp:
         set_property_cases(tmp)
@@ -570,6 +583,7 @@ def main():
         gitignore_case(tmp)
         pdf_source_cases(tmp)
         no_internal_ids_case(tmp)
+        find_entity_accent_cases(tmp)
     if BREAK:
         check("--break-me: this assertion is wrong on purpose", False, "as planned")
     if fails:

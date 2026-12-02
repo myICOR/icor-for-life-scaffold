@@ -24,6 +24,7 @@ answer from a script.
 Exit 0 = at least one hit. Exit 2 = none (a clean "create it"). Exit 1 =
 refused: no name, an unknown --type, a root that is not a scaffold.
 """
+import unicodedata
 import argparse, json, re, sys
 from pathlib import Path
 
@@ -51,7 +52,10 @@ ROOMS = {t: f for t, f in new_entity.ROOMS.items() if t != "journal"}
 
 
 def norm(s):
-    return re.sub(r"\s+", " ", (s or "").strip()).casefold()
+    """Compare names the way Obsidian 1.15.1's search does: case- and
+    accent-insensitive, so "Zoe Cafe" finds "Zoë Café"."""
+    s = unicodedata.normalize("NFKD", re.sub(r"\s+", " ", (s or "").strip()))
+    return "".join(c for c in s if not unicodedata.combining(c)).casefold()
 
 
 def unquote(v):

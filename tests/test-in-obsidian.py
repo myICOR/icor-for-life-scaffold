@@ -148,5 +148,19 @@ if node:
                   res.get("got") == {"title": "Zahnarzt anrufen – Grüße", "when": "friday", "source": "ai"}, res.get("got"))
 
 shutil.rmtree(tmp, ignore_errors=True)
+# --- search order and accents (Obsidian 1.15.1 search, 2 Dec 2026) -----------------------------------------------------
+import importlib.util as _iu
+_sp = _iu.spec_from_file_location("in_obsidian_mod", str(Path(__file__).resolve().parents[1] / "_System/Tools/in-obsidian.py"))
+_io = _iu.module_from_spec(_sp); _sp.loader.exec_module(_io)
+_hits = ["09 AI/Conversations/2026/12/2026-12-02 Holista conversation.md", "01 Daily Notes/2026/12/2026-12-02.md",
+         "07 Planner/Manual/Buy roof felt.md", "07 Planner/Manual/Call the insurer about the shed roof.md",
+         "_System/Tools/README.md", "04 Notes/Shed build outline.md"]
+_r = _io.rank(_hits, "shed roof")
+check("search puts a note whose name holds the phrase first", _r[0].endswith("Call the insurer about the shed roof.md"), _r)
+check("search puts the AI's and the system's files last", _r[-2:] == ["09 AI/Conversations/2026/12/2026-12-02 Holista conversation.md", "_System/Tools/README.md"], _r)
+check("search keeps the CLI order among the rest", _r[1:4] == ["01 Daily Notes/2026/12/2026-12-02.md", "07 Planner/Manual/Buy roof felt.md", "04 Notes/Shed build outline.md"], _r)
+check("search ranks names accent-insensitively", _io.rank(["a/Other.md", "05 Contacts/People/Zoë Café.md"], "zoe cafe")[0].endswith("Zoë Café.md"))
+
+
 print(f"OK {checks} cases held" if not fails else f"FAIL {len(fails)} of {checks} cases")
 sys.exit(1 if fails else 0)

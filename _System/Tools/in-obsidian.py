@@ -20,6 +20,7 @@ running, it says so and makes nothing.
 `open` falls back to the obsidian:// link when there is no CLI (as open-in-obsidian.py does); the other commands
 need the CLI. Exit 0 OK, 1 Obsidian said no or is not running, 2 the path is not in the folder, 3 no Obsidian CLI.
 """
+import unicodedata
 import base64, importlib.util, json, os, subprocess, sys
 from pathlib import Path
 
@@ -127,10 +128,40 @@ def cmd_search(a):
     out = obsidian("search", f"query={a.text}", f"limit={a.limit}", "format=json", dry=a.dry_run)
     if a.dry_run:
         return
-    found = paths(out)
+    found = rank(paths(out), a.text)
     for p in found:
         print(p)
     print(f"OK {len(found)} note(s) with \"{a.text}\"")
+
+
+def fold(s):
+    """Case- and accent-insensitive, like Obsidian 1.15.1's search."""
+    s = unicodedata.normalize("NFKD", s or "")
+    return "".join(c for c in s if not unicodedata.combining(c)).casefold()
+
+
+def rank(found, text):
+    """The Obsidian CLI returns search hits without its Relevance sort, so put
+    them in an order a person would want: notes whose name holds every word
+    first (the whole phrase before the words), then the rest, and the AI's own
+    files (09 AI) and the system files (_System) last. Ties keep the CLI order."""
+    words = [w for w in fold(text).split() if w]
+    phrase = " ".join(words)
+
+    def key(item):
+        i, p = item
+        name = fold(Path(p).stem)
+        if phrase and phrase in name:
+            tier = 0
+        elif words and all(w in name for w in words):
+            tier = 1
+        elif p.startswith(("09 AI/", "_System/")):
+            tier = 3
+        else:
+            tier = 2
+        return (tier, i)
+
+    return [p for _, p in sorted(enumerate(found), key=key)]
 
 
 def cmd_backlinks(a):
