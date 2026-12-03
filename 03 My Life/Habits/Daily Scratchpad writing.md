@@ -1,5 +1,6 @@
 ---
 type: habit
+cadence: daily
 status: active
 tags: [example]
 ---
