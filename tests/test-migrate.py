@@ -138,6 +138,8 @@ def cases(tmp: Path):
     check("the Journal plugin's saved folder follows",
           json.loads((v / ".obsidian/plugins/icor-for-life-journal/data.json").read_text())["folder"] == "02 Journal")
     r = run(v)
+    tool = v / "_System/Tools/migrate-to-3.py"
+    check("a second run leaves the tool's own table alone", not tool.is_file() or '("00 Daily Notes", "01 Daily Notes")' in tool.read_text())
     check("a second run finds nothing to do", "already" in r.stdout + r.stderr, r.stdout + r.stderr)
 
     print("a Workbench folder from before the skills moved to 09 AI")
@@ -182,6 +184,7 @@ def cases(tmp: Path):
     write(v, "AboutMe.md", "me\n")
     write(v, "00 Daily Notes/2026/12/2026-12-02.md", "today: [[02 My Life/Goals/Run a marathon|the marathon]] and ![[01 Inbox/Scanner Inbox/scan.pdf]]\n")
     write(v, "01 Inbox/Scanner Inbox/scan.pdf", "pdf")
+    write(v, "00 Daily Scratchpad/Clipped post.md", "a 2.x leftover beside the 3.0 daily notes\n")
     write(v, "02 My Life/Goals/Run a marathon.md", "---\ntype: goal\nkey_elements: [\"[[02 My Life/Key Elements/Health]]\"]\n---\n")
     write(v, "02 My Life/Projects/Spring training.md", "---\ntype: project\nstatus: active\ngoal: \"[[02 My Life/Goals/Run a marathon]]\"\n---\n")
     write(v, "02 My Life/Projects/Projects.base", 'filters:\n  and:\n    - file.inFolder("02 My Life/Projects")\n')
@@ -204,8 +207,12 @@ def cases(tmp: Path):
           and (v / "02 My Life").is_dir() and not (v / "03 My Life").exists() and "OK nothing changed" in r.stdout, r.stdout + r.stderr)
     check("the dry run names the plugin settings it would rewrite",
           ".obsidian/plugins/icor-for-life-planner/data.json" in r.stdout and ".obsidian/plugins/icor-for-life-journal/data.json" in r.stdout, r.stdout)
+    check("beside a leftover 00 Daily Scratchpad, the dry run moves the daily notes themselves",
+          "folder 00 Daily Scratchpad" not in r.stdout
+          and "00 Daily Scratchpad is left as it is: 01 Daily Notes comes from 00 Daily Notes" in r.stdout, r.stdout)
     r = run(v, "--live")
     check("the live run ends OK", r.returncode == 0 and "OK done" in r.stdout, r.stdout + r.stderr)
+    check("the leftover 00 Daily Scratchpad stays as it is", (v / "00 Daily Scratchpad/Clipped post.md").is_file())
     for rel in ("00 Inbox/Scanner Inbox/scan.pdf", "01 Daily Notes/2026/12/2026-12-02.md", "02 Journal/2026/12/2026-12-02_run.md",
                 "03 My Life/Goals/Run a marathon.md", "03 My Life/Projects/Spring training.md"):
         check(f"{rel} is there", (v / rel).is_file())
@@ -237,6 +244,8 @@ def cases(tmp: Path):
     check("the report lists the rewritten files, the plugin settings among them",
           "rewritten: .obsidian/plugins/icor-for-life-planner/data.json" in log and "rewritten: 03 My Life/Projects/Spring training.md" in log, log)
     r = run(v)
+    tool = v / "_System/Tools/migrate-to-3.py"
+    check("a second run leaves the tool's own table alone", not tool.is_file() or '("00 Daily Notes", "01 Daily Notes")' in tool.read_text())
     check("a second run finds nothing to do", "already" in r.stdout + r.stderr, r.stdout + r.stderr)
 
 

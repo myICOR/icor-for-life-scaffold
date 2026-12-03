@@ -75,6 +75,8 @@ def path_files(root: Path):
             continue
         if rel.parts[0] == ".obsidian" and len(rel.parts) > 2 and rel.parts[1] == "plugins" and p.name != "data.json":
             continue
+        if rel.as_posix() == "_System/Tools/migrate-to-3.py":
+            continue          # its table names the old folders on purpose; rewriting it would break the next run
         yield p
 
 
@@ -82,8 +84,17 @@ def rename_stages(plan, old: Path):
     """Step 0: the folders move to the 3.0 layout; then every written path follows."""
     moves, taken, tidies = [], set(), []
     already = [(was, now) for was, now in MOVES if not (old / was).exists() and (old / now).is_dir()]
+    # Two old folders for one new place (a 2.x 00 Daily Scratchpad left beside a 3.0 00 Daily Notes): the newest
+    # layout wins, and MOVES lists the newer layouts later. The other stays where it is, with a note.
+    chosen = {}
+    for was, now in MOVES:
+        if (old / was).is_dir():
+            chosen[now] = was
     for was, now in MOVES:
         if not (old / was).is_dir():
+            continue
+        if chosen.get(now) != was:
+            plan.note(f"{was} is left as it is: {now} comes from {chosen[now]}. Move what is in it into {now} yourself.")
             continue
         if now in taken:
             plan.note(f"{was} is left as it is: {now} comes from another folder. Move what is in it into {now} yourself.")
@@ -305,7 +316,9 @@ def main():
     if old == NEW:
         sys.exit("FAIL that is the 3.0 download itself; give the folder you want to bring to 3.0")
     version = (old / ".icor-for-life/VERSION").read_text().strip() if (old / ".icor-for-life/VERSION").is_file() else "unknown"
-    if version.startswith("3.") and not any((old / k).is_dir() for k, _ in MOVES) and all(
+    # a leftover old folder whose new place already exists (a 2.x 00 Daily Scratchpad beside 01 Daily Notes) does not
+    # make a finished folder unfinished: it is the member's to move, and the first run said so
+    if version.startswith("3.") and not any((old / k).is_dir() and not (old / v).exists() for k, v in MOVES) and all(
             (old / f).is_dir() for f in ("08 Workbench", "09 AI/Skills")) and not (old / "_System/Skills").exists() \
             and (old / "AboutMe.md").is_file():
         sys.exit(f"OK {old.name} is already {version}")
