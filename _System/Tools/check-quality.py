@@ -51,6 +51,10 @@ DEFAULT_ROOT = HERE.parents[1]
 _spec = importlib.util.spec_from_file_location("new_base", HERE / "new-base.py")
 new_base = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(new_base)
+# A habit's check-ins are read one way everywhere: the Check-ins table at the end of the habit note (3 Dec 2026).
+_spec = importlib.util.spec_from_file_location("habit_checkins", HERE / "habit-checkins.py")
+habit_checkins = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(habit_checkins)
 
 SCHEMA = 1
 
@@ -395,8 +399,8 @@ def _shorter(a, b):
     broken on the path string so the answer never depends on walk order.
 
     With one rule in front of depth (Brian Carroll, B2-3): a candidate
-    inside SCAN_ROOTS beats one outside it. A habit and its planner-habit
-    note carry the SAME name by design, one in `07 Planner/Habits/` (three
+    inside SCAN_ROOTS beats one outside it. A 2.x Planner kept a note of
+    the SAME name as the habit, one in its `Habits/` folder (three
     segments) and one in `03 My Life/Habits/` (four). Depth
     alone therefore always picked the Planner copy, every bare `[[X]]` in
     the vault credited its backlink to a note this report does not read,
@@ -605,6 +609,16 @@ def run(root):
                         "Rename it to the %s field that means this, or "
                         "add it to %s first and then use it." % (gl(t), gl(t)))
 
+        # --- a habit's check-ins: the markers of its Check-ins table are a closed set too ---------------------
+        if t == "habit":
+            for row in habit_checkins.parse(n.get("text", ""))["rows"]:
+                if habit_checkins.state(row["mark"]) is None:
+                    values["enum_violations"] += 1
+                    add("enum_violations", posix,
+                        "The check-in of %s is `%s`, which is not one of Y, N, _ (done, not done, pending)."
+                        % (row["date"], row["mark"]),
+                        "Set that row of the Check-ins table to Y, N or _.")
+
         # --- dangling links ---------------------------------------------------
         for raw in WIKILINK.findall(n["prose"]):
             name = link_name(raw)
@@ -702,6 +716,22 @@ def run(root):
                 "original is archived, never deleted.")
 
     values["unprocessed_capture_oldest_days"] = max(capture_ages or [0])
+
+    # --- a habit log left in 07 Planner/Habits: its check-ins belong in the habit note (Tom, 2026-12-03) --------
+    # Counted with the duplicates: one habit, two notes. migrate-to-3.py moves the rows and keeps the old note.
+    for log, habit in habit_checkins.leftover_logs(root):
+        values["duplicate_entities"] += 1
+        rel = log.relative_to(root).as_posix()
+        if habit is not None:
+            add("duplicate_entities", rel,
+                "Check-ins of `%s` kept in a separate log note; a habit's check-ins live in the habit note now."
+                % habit.relative_to(root).as_posix(),
+                "Move into the habit note: run migrate-to-3.py from the 3.0 download, which adds these rows to the "
+                "habit's Check-ins table and keeps the old note in .icor-for-life/backups.")
+        else:
+            add("duplicate_entities", rel,
+                "A habit log whose habit is not in 03 My Life/Habits; a habit's check-ins live in the habit note now.",
+                "Move into the habit note: make or rename the habit in 03 My Life/Habits, then run migrate-to-3.py.")
 
     for (folder, _t, key), paths in sorted(identities.items()):
         uniq = sorted(set(paths))

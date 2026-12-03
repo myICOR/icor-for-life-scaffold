@@ -11,13 +11,14 @@ The life scripts. Run from the folder's root with `python3 _System/Tools/<script
 | `set-property.py` | sets or removes one property on one note, within the schema |
 | `stamp-processed.py` | stamps an Inbox capture or a document note as processed and archives the capture (never a scratchpad) |
 | `tidy-markdown.py` | tidies notes for Obsidian: no blank first line or title heading (`tops`, dry run first, backed up), one paragraph per line (`unwrap`, `check`) |
-| `life-snapshot.py` | goals, focus projects, the week's priorities, today's highlight, Key Elements, active topics |
-| `planner-week.py` | this week's priorities and daily highlight |
+| `life-snapshot.py` | goals, focus projects, the week's priorities, today's highlight, Key Elements, active habits with their last check-in, active topics |
+| `planner-week.py` | this week's priorities and daily highlight; `show` also lists the week's habit check-ins |
 | `check-quality.py` | links, required and invented fields, allowed values, orphans, waiting captures |
 | `link-dates-to-daily-notes.py` | turns written dates into links to that day's note |
 | `new-base.py` | writes the Bases table view for a collection; also the schema reader the other scripts use |
 | `in-obsidian.py` | works through the running Obsidian with the official Obsidian CLI: `open <path> [--newtab]`, `search "<words>"`, `backlinks <path>`, `daily`, and `add-task "<task>" [--when "tomorrow morning"] [--link <path>]`, which hands the task to ICOR Planner (never write a task file yourself); says plainly when Obsidian or the Planner is not running |
 | `open-in-obsidian.py` | opens a file in Obsidian (the CLI, or the obsidian:// link when there is none); `in-obsidian.py open` does the same and more |
-| `migrate-to-3.py` | brings a 2.x or early 3.0 folder to the 3.0 layout from this download (a 3.0 folder with the earlier folder order gets 00 Inbox, 01 Daily Notes, 02 Journal, 03 My Life): a dry run first, `--live` to do it; never deletes, never overwrites |
+| `migrate-to-3.py` | brings a 2.x or early 3.0 folder to the 3.0 layout from this download (a 3.0 folder with the earlier folder order gets 00 Inbox, 01 Daily Notes, 02 Journal, 03 My Life; an old habit log in `07 Planner/Habits` gives its rows to the habit note's Check-ins and is kept in `.icor-for-life/backups`): a dry run first, `--live` to do it; never deletes, never overwrites |
 | `new-database.py` | makes an optional database in 11 Databases, empty, from its schema in _System/Databases (`health`, `finance`); never over one that exists |
+| `habit-checkins.py` | reads a habit's check-ins, the Check-ins table at the end of its note (and an old log in `07 Planner/Habits` while one is left): `habit-checkins.py "Morning walk"`; the one reader the other tools use |
 | `noteio-icor.py` | reads and writes notes without touching bytes it did not mean to (used by the others) |

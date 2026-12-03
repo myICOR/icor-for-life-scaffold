@@ -224,6 +224,46 @@ def new_entity_cases(tmp):
     check("a video: video_type is required", r.returncode != 0 and "video_type" in r.stdout + r.stderr, r.stdout + r.stderr)
 
 
+def habit_checkin_cases(tmp):
+    """A habit's check-ins live in the habit note, the Check-ins table at its end (Tom, 2026-12-03)."""
+    print("habit check-ins: new-entity.py and check-quality.py")
+    v = fresh(tmp, "habits")
+    r = run(v, "new-entity.py", "habit", "Morning walk", "--link", "[[Run a marathon]]", "--root", v)
+    note = v / "03 My Life/Habits/Morning walk.md"
+    text = note.read_text(encoding="utf-8") if note.is_file() else ""
+    check("a new habit ends with the empty Check-ins section, ready for the Planner",
+          r.returncode == 0 and text.endswith("## Check-ins\n<!-- habit-log: schema=streak -->\n\n| Date | Y/N | Note |\n| --- | --- | --- |\n"),
+          r.stdout + r.stderr + text[-200:])
+    write(v, "07 Planner/Habits/Read log.md",
+          '---\ntype: habit-log\nhabit: "[[Read]]"\n---\n## Log\n<!-- habit-log: schema=streak -->\n| Date | Y/N | Note |\n|---|---|---|\n'
+          "| 2026-11-30 | Y | |\n| 2026-11-29 | N | tired |\n")
+    r = run(v, "new-entity.py", "habit", "Read", "--root", v)
+    text = (v / "03 My Life/Habits/Read.md").read_text(encoding="utf-8") if (v / "03 My Life/Habits/Read.md").is_file() else ""
+    check("a new habit whose old log is still in 07 Planner/Habits starts with its check-ins",
+          r.returncode == 0 and text.endswith("| --- | --- | --- |\n| 2026-11-30 | Y |  |\n| 2026-11-29 | N | tired |\n")
+          and text.count("## Check-ins") == 1 and "carried 2 check-in(s) from 07 Planner/Habits/Read log.md" in r.stdout,
+          r.stdout + r.stderr + text[-300:])
+    got = findings_for(v, "07 Planner/Habits/Read log.md")
+    check("check-quality flags the leftover log: move into the habit note",
+          len(got) == 1 and got[0]["action"].startswith("Move into the habit note") and "03 My Life/Habits/Read.md" in got[0]["message"], str(got))
+    check("check-quality no longer expects a log note: a habit without one has no finding",
+          not findings_for(v, "03 My Life/Habits/Morning walk.md"), str(findings_for(v, "03 My Life/Habits/Morning walk.md")))
+    with open(note, "a", encoding="utf-8") as fh:
+        fh.write("| 2026-12-02 | Y |  |\n| 2026-12-01 | maybe |  |\n")
+    got = [f for f in findings_for(v, "03 My Life/Habits/Morning walk.md") if f["metric"] == "enum_violations"]
+    check("check-quality reads the Check-ins in the habit note: a marker outside Y, N, _ is a finding",
+          len(got) == 1 and "2026-12-01" in got[0]["message"] and "`maybe`" in got[0]["message"], str(got))
+    HC = load("hc_hc", v / SCRIPTS / "habit-checkins.py")
+    crlf = "---\r\ntype: habit\r\n---\r\nWhy.\r\n"
+    out, n = HC.with_checkins(crlf, [{"date": "2026-11-30", "mark": "Y", "note": ""}])
+    check("a CRLF habit note keeps its line endings and every byte above the section",
+          n == 1 and out.startswith(crlf) and "\n" not in out.replace("\r\n", ""), repr(out))
+    r = run(v, "habit-checkins.py", "Read", "--root", v)
+    check("habit-checkins.py reads a habit's check-ins and names an old log still left",
+          r.returncode == 0 and r.stdout.startswith("OK 03 My Life/Habits/Read.md: 2 check-in(s)") and "Read log.md" in r.stdout,
+          r.stdout + r.stderr)
+
+
 def journal_cases(tmp):
     print("new-journal-entry.py")
     v = fresh(tmp, "nj")
@@ -573,6 +613,7 @@ def main():
     with tempfile.TemporaryDirectory(prefix="test-note-scripts.") as tmp:
         set_property_cases(tmp)
         new_entity_cases(tmp)
+        habit_checkin_cases(tmp)
         journal_cases(tmp)
         stamp_name_cases(tmp)
         stamp_capture_cases(tmp)

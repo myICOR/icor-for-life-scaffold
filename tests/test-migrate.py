@@ -250,6 +250,77 @@ def cases(tmp: Path):
     check("a second run leaves the tool's own table alone", not tool.is_file() or '("00 Daily Notes", "01 Daily Notes")' in tool.read_text())
     check("a second run finds nothing to do", "already" in r.stdout + r.stderr, r.stdout + r.stderr)
 
+    habit_cases(tmp)
+
+
+LOG_HEAD = "---\ntype: habit-log\nhabit: \"[[%s]]\"\ncreated: 2026-11-01\n---\n## Log\n<!-- habit-log: schema=streak -->\n| Date | Y/N | Note |\n|---|---|---|\n"
+
+
+def habit_cases(tmp: Path):
+    print("a 3.0 folder whose habit check-ins are still in 07 Planner/Habits (2026-12-03: they live in the habit note)")
+    v = tmp / "habits"
+    write(v, ".icor-for-life/VERSION", "3.0.0\n")
+    for d in ("00 Inbox", "01 Daily Notes", "02 Journal", "04 Notes", "05 Contacts", "06 Sources", "08 Workbench", "09 AI/Skills",
+              "10 Files", "11 Databases"):
+        (v / d).mkdir(parents=True, exist_ok=True)
+    write(v, "AboutMe.md", "me\n")
+    # a habit note of the person's, no Check-ins yet, ending without a newline: every byte of it must stay
+    walk = "---\ntype: habit\nname: Morning walk\nstatus: active\ncadence: daily\n---\n## Why it matters\nFresh air before the inbox. | not a table\n\n## How it's going\nWell, mostly."
+    (v / "03 My Life/Habits").mkdir(parents=True)
+    (v / "03 My Life/Habits/Morning walk.md").write_bytes(walk.encode("utf-8"))
+    write(v, "07 Planner/Habits/Morning walk log.md", LOG_HEAD % "03 My Life/Habits/Morning walk"
+          + "| 2026-11-30 | Y | |\n| 2026-11-29 | N | rain |\n| 2026-11-28 | Y | |\n")
+    # a habit the Planner 1.9 already writes into: one date in both, with a note on each side, and a date twice in the log
+    read = ("---\ntype: habit\nstatus: active\n---\nTwenty pages a night.\n\n## Check-ins\n<!-- habit-log: schema=streak -->\n\n"
+            "| Date | Y/N | Note |\n| --- | --- | --- |\n| 2026-12-02 | Y |  |\n| 2026-11-30 | _ | late |\n")
+    write(v, "03 My Life/Habits/Read.md", read)
+    write(v, "07 Planner/Habits/Read log.md", LOG_HEAD % "Read"
+          + "| 2026-11-30 | Y | in bed |\n| 2026-11-29 | N | tired |\n| 2026-11-29 | N | tired |\n| 2026-11-27 | Y | |\n")
+    # a log whose habit is not there
+    write(v, "07 Planner/Habits/Swim log.md", LOG_HEAD % "Swim" + "| 2026-11-30 | Y | |\n")
+    write(v, "09 AI/Log/2026/12/2026-12-01 AI log.md", "## 09:00 · Claude\n- read 07 Planner/Habits/Read log.md\n")
+    before = {p.relative_to(v).as_posix(): p.read_bytes() for p in v.rglob("*") if p.is_file()}
+
+    r = run(v)
+    check("the dry run lists each log it would move into its habit note",
+          "check-ins: 07 Planner/Habits/Morning walk log.md → the Check-ins of 03 My Life/Habits/Morning walk.md" in r.stdout
+          and "check-ins: 07 Planner/Habits/Read log.md → the Check-ins of 03 My Life/Habits/Read.md" in r.stdout, r.stdout + r.stderr)
+    check("the dry run says the log without a habit stays", "07 Planner/Habits/Swim log.md names no habit" in r.stdout, r.stdout)
+    check("the dry run changes nothing", before == {p.relative_to(v).as_posix(): p.read_bytes() for p in v.rglob("*") if p.is_file()})
+
+    r = run(v, "--live")
+    check("the live run ends OK", r.returncode == 0 and "OK done" in r.stdout, r.stdout + r.stderr)
+    got = (v / "03 My Life/Habits/Morning walk.md").read_bytes()
+    check("the habit note stays byte for byte above the new section", got.startswith(walk.encode("utf-8")), got)
+    check("the Check-ins section is added at the end, newest first",
+          got.decode() == walk + "\n\n## Check-ins\n<!-- habit-log: schema=streak -->\n\n| Date | Y/N | Note |\n| --- | --- | --- |\n"
+          "| 2026-11-30 | Y |  |\n| 2026-11-29 | N | rain |\n| 2026-11-28 | Y |  |\n", got.decode())
+    rd = (v / "03 My Life/Habits/Read.md").read_text()
+    check("into an existing Check-ins: no date twice, the note's own marker wins, both notes kept, newest first",
+          rd == read.replace("| 2026-11-30 | _ | late |\n", "| 2026-11-30 | _ | late; in bed |\n| 2026-11-29 | N | tired |\n| 2026-11-27 | Y |  |\n"), rd)
+    check("the text above the Check-ins is unchanged", rd.startswith("---\ntype: habit\nstatus: active\n---\nTwenty pages a night.\n\n## Check-ins\n"))
+    keep = v / ".icor-for-life/backups/migrate-to-3/07 Planner/Habits"
+    for name in ("Morning walk log.md", "Read log.md"):
+        check(f"{name} is kept in the backups, byte for byte", (keep / name).read_bytes() == before[f"07 Planner/Habits/{name}"])
+        check(f"{name} is gone from 07 Planner/Habits", not (v / "07 Planner/Habits" / name).exists())
+    check("the log without a habit stays where it is", (v / "07 Planner/Habits/Swim log.md").is_file())
+    check("so the folder stays", (v / "07 Planner/Habits").is_dir())
+    check("09 AI/Log is never touched", (v / "09 AI/Log/2026/12/2026-12-01 AI log.md").read_bytes() == before["09 AI/Log/2026/12/2026-12-01 AI log.md"])
+    check("the run is in its log", "check-ins: 07 Planner/Habits/Read log.md" in (v / ".icor-for-life/migrate-to-3.log").read_text())
+    cq = subprocess.run([sys.executable, "-B", str(ROOT / "_System/Tools/check-quality.py"), str(v), "--json"], capture_output=True, text=True)
+    left = [f for f in json.loads(cq.stdout or "{}").get("findings", []) if f["path"] == "07 Planner/Habits/Swim log.md"]
+    check("check-quality flags the log that is left: move into the habit note",
+          len(left) == 1 and left[0]["action"].startswith("Move into the habit note"), cq.stdout[-800:] + cq.stderr)
+
+    write(v, "03 My Life/Habits/Swim.md", "---\ntype: habit\nstatus: active\n---\n")
+    r = run(v, "--live")
+    check("once its habit is there, the next run moves the last log", r.returncode == 0 and (keep / "Swim log.md").is_file()
+          and "| 2026-11-30 | Y |  |" in (v / "03 My Life/Habits/Swim.md").read_text(), r.stdout + r.stderr)
+    check("and removes the empty 07 Planner/Habits", not (v / "07 Planner/Habits").exists() and (v / "07 Planner").is_dir())
+    check("a second move adds no row twice", (v / "03 My Life/Habits/Read.md").read_text() == rd)
+    r = run(v)
+    check("then there is nothing left to do", "already" in r.stdout + r.stderr, r.stdout + r.stderr)
+
 
 def main():
     with tempfile.TemporaryDirectory(prefix="test-migrate.") as tmp:

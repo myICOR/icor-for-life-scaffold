@@ -59,7 +59,7 @@ HIGHLIGHTS_SENTINEL = "<!-- daily-highlights: schema=highlight -->"
 HIGHLIGHT_HEADER = "| Date | Highlight | Done |"
 HIGHLIGHT_RULE = "|---|---|---|"
 
-# The marker set the habit log already defines. One vocabulary, not two.
+# The marker set a habit's Check-ins table already uses (habit-checkins.py). One vocabulary, not two.
 MARKERS = {"Y": "done", "N": "not done", "_": "pending"}
 
 ISO_WEEK = re.compile(r"^\d{4}-W\d{2}$")
@@ -147,6 +147,39 @@ class _NoteIOFallback:
 
 
 noteio = _load_noteio() or _NoteIOFallback
+
+
+def habit_week(root, monday):
+    """[(habit name, [marker or · for each day Monday to Sunday])] for the active habits, read from the Check-ins
+    table at the end of each habit note (and an old 07 Planner/Habits log while one is left). Read-only; [] where
+    habit-checkins.py is not beside this script."""
+    path = HERE / "habit-checkins.py"
+    if not path.is_file():
+        return []
+    spec = importlib.util.spec_from_file_location("habit_checkins", path)
+    hc = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(hc)
+    d = root / hc.HABITS_DIR
+    if not d.is_dir():
+        return []
+    logs = hc.leftover_logs(root)
+    days = [(monday + datetime.timedelta(days=i)).isoformat() for i in range(7)]
+    out = []
+    for p in sorted(d.glob("*.md")):
+        front = hc._front(hc.read_text(p) or "")
+        if front.get("type", "").strip("\"'") != "habit" or front.get("status", "").strip("\"'") not in ("", "active"):
+            continue
+        marks = {r["date"]: r["mark"] or "_" for r in hc.read(root, p, logs)["rows"]}
+        out.append((front.get("name", "").strip("\"'") or p.stem, [marks.get(day, "·") for day in days]))
+    return out
+
+
+def show_habits(root, monday):
+    rows = habit_week(root, monday)
+    if rows:
+        print("  habits, Monday to Sunday:")
+        for name, marks in rows:
+            print("    %s  %s" % (" ".join(marks), name))
 
 
 # --- weeks and dates --------------------------------------------------------
@@ -433,6 +466,7 @@ def show(root, week):
         print("  no week note yet (`planner-week.py ensure` creates it)")
         print("  no priorities yet")
         print("  no highlights yet")
+        show_habits(root, monday)
         return 0
     raw, _eol = noteio.read_note(p)
     lines = lines_of(raw)
@@ -450,6 +484,7 @@ def show(root, week):
                                     cells[2] if len(cells) > 2 else ""))
     else:
         print("  no highlights yet")
+    show_habits(root, monday)
     return 0
 
 

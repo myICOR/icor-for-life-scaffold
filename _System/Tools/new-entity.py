@@ -122,15 +122,12 @@ LINK_FIELDS = {
                     "company": "companies"},
 }
 # Fields that hold ONE wikilink rather than a list (GL-1002).
-SINGLE_FIELDS = {"goal", "planner_habit"}
-# Fields whose wikilink is written FULL-PATH-QUALIFIED,
-# `[[07 Planner/Habits/Morning walk]]`, rather than as the bare note name
-# (GL-1002 rows `habit` and `planner-habit`, ruling 2026-09-16). A habit and
-# its planner-habit note carry the SAME name by design, one in
-# `07 Planner/Habits/` and one in `03 My Life/Habits/`, so a bare
-# `[[Morning walk]]` cannot say which of the two it means: Obsidian resolves
-# it by proximity and every other reader has to guess (Brian Carroll, B2-3).
-QUALIFIED_FIELDS = {"planner_habit"}
+SINGLE_FIELDS = {"goal"}
+# Fields whose wikilink is written FULL-PATH-QUALIFIED rather than as the bare
+# note name. None today: the one there was, `planner_habit`, pointed at a
+# second habit note in the Planner's folder, and a habit is one note now, its
+# check-ins in its own Check-ins table (Tom, 2026-11-29 and 2026-12-03).
+QUALIFIED_FIELDS = set()
 # The link rule per type: at least one link must land in one of these
 # fields, or the note has no reason to exist (GL-1007, GL-1002).
 LINK_RULE = {
@@ -553,10 +550,47 @@ def main():
              % (", ".join(empty), a.type,
                 " ".join("--set %s=<value>" % f for f in empty)))
 
+    # A habit's check-ins live in its note (Tom, 2026-12-03). Where an old log of this habit is still in
+    # 07 Planner/Habits (a folder not migrated yet), its rows come along, so the habit starts with its history.
+    carried = []
+    if a.type == "habit":
+        hc = load_habit_checkins()
+        for log in leftover_logs_for(hc, root, title):
+            rows = hc.parse(hc.read_text(log) or "")
+            text, n = hc.with_checkins(text, rows["rows"], rows["schema"])
+            if n:
+                carried.append((log.relative_to(root).as_posix(), n))
+
     home.mkdir(parents=True, exist_ok=True)
     noteio.write_note(dest, text)
     print("OK created %s" % dest.relative_to(root))
+    for log, n in carried:
+        print("OK carried %d check-in(s) from %s into its Check-ins; migrate-to-3.py moves the old note out" % (n, log))
     return 0
+
+
+def load_habit_checkins():
+    spec = importlib.util.spec_from_file_location("habit_checkins", HERE / "habit-checkins.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def leftover_logs_for(hc, root, title):
+    """The old logs in 07 Planner/Habits that belong to a habit of this name: their `habit` link names it, or their
+    name is it plus " log"."""
+    out = []
+    d = root / hc.LOGS_DIR
+    if not d.is_dir():
+        return out
+    for log, _habit in hc.leftover_logs(root):
+        linked = hc._front(hc.read_text(log) or "").get("habit", "")
+        names = {log.stem[:-4].casefold() if log.stem.casefold().endswith(" log") else log.stem.casefold()}
+        if linked:
+            names = {hc._link(linked).casefold()}
+        if title.casefold() in names:
+            out.append(log)
+    return out
 
 
 if __name__ == "__main__":

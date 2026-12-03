@@ -4,7 +4,7 @@ description: Show where the person stands in their ICOR for Life folder - their 
 ---
 # Life snapshot
 
-`python3 _System/Tools/life-snapshot.py --brief` answers the everyday questions from the folder itself: goals (with the projects and habits that carry each one), the projects in focus (`focus_rank` 1 to 3), this week's priorities, today's highlight, Key Elements, the quarter's Topics in focus (`in_focus`, at most three) and the topics with recent attention. `--json` for the data, `--write` to save the report for the plugins.
+`python3 _System/Tools/life-snapshot.py --brief` answers the everyday questions from the folder itself: goals (with the projects and habits that carry each one), the projects in focus (`focus_rank` 1 to 3), this week's priorities, today's highlight, Key Elements, the active habits with their last check-in (from the Check-ins table at the end of each habit note), the quarter's Topics in focus (`in_focus`, at most three) and the topics with recent attention. `--json` for the data, `--write` to save the report for the plugins.
 
 Read it, then tell the person in a few lines, with `[[links]]`. To look one thing up on the way, use the fast tools of skill **find-everything-about** (`find-entity.py`, `in-obsidian.py search` and `backlinks`), never a shell search. Do not invent priorities; if the week has none, ask them for one and use skill **weekly-review**.
 

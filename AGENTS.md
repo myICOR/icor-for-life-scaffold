@@ -54,7 +54,7 @@ The numbered folders follow the ICOR stages (`stages` in `_System/schema.json`):
 
 **Inner World and Outer World** are how the folders split, not folders of their own: `02` to `05` are what went through the person (their Inner World), `06 Sources` is what others made (the Outer World).
 
-**My Life** (`03 My Life/`) is the map of the person's life: **Key Elements** (the big areas, like Health or Family), **Goals** (outcomes in a Key Element), **Projects** (work that serves a goal), **Topics** (subjects they follow) and **Habits**. Almost everything you file links to something on this map.
+**My Life** (`03 My Life/`) is the map of the person's life: **Key Elements** (the big areas, like Health or Family), **Goals** (outcomes in a Key Element), **Projects** (work that serves a goal), **Topics** (subjects they follow) and **Habits**. Almost everything you file links to something on this map. A habit is one note: its rhythm and status are its fields, and its check-ins are the **Check-ins** table at its end, a row a day, newest first, which ICOR Planner adds to. There is no separate log note and no `07 Planner/Habits/`; leave the person's words above the table as they are.
 
 ## What goes where
 

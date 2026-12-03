@@ -797,7 +797,7 @@ with tempfile.TemporaryDirectory() as td:
     check("set-highlight replaces a day's row in place, keeping the marker",
           txt.count("| %s |" % TODAY.isoformat()) == 1
           and "Record episode 3" not in txt and "Record episode 4" in txt, txt)
-    check("mark-highlight writes the habit-log marker set",
+    check("mark-highlight writes the check-ins' marker set",
           ("| %s | Venue review call | Y |" % other_day) in txt, txt)
     r = pw(V, "mark-highlight", "Q")
     check("an unknown marker is refused", r.returncode == 1, r.stderr)
@@ -998,6 +998,46 @@ with tempfile.TemporaryDirectory() as td:
     write(V, "03 My Life/Topics/Running.md", "---\ntype: topic\n---\n")
     r = run(V, "--brief")
     check("none chosen: the brief points at the quarterly review", "none chosen (skill quarterly-review)" in r.stdout, r.stdout)
+
+    # === a habit's check-ins: the Check-ins table at the end of its note (Tom, 2026-12-03) ========================
+    print("habit check-ins")
+    V = TD / "checkins"
+    rooms(V)
+    monday = TODAY - datetime.timedelta(days=TODAY.weekday())
+    write(V, "03 My Life/Habits/Morning walk.md",
+          "---\ntype: habit\nstatus: active\ncadence: daily\n---\nWhy.\n\n## Check-ins\n<!-- habit-log: schema=streak -->\n\n"
+          "| Date | Y/N | Note |\n| --- | --- | --- |\n| %s | Y | felt great |\n| %s | N |  |\n| %s | Y |  |\n"
+          % (day(0), day(1), day(9)))
+    # a folder not migrated yet: the old log in 07 Planner/Habits still counts, the note's own row winning a date
+    write(V, "03 My Life/Habits/Read.md", "---\ntype: habit\nstatus: active\n---\n")
+    write(V, "07 Planner/Habits/Read log.md",
+          "---\ntype: habit-log\nhabit: \"[[Read]]\"\n---\n## Log\n<!-- habit-log: schema=streak -->\n| Date | Y/N | Note |\n|---|---|---|\n"
+          "| %s | Y | |\n| %s | Y | |\n" % (day(2), day(3)))
+    write(V, "03 My Life/Habits/Old.md", "---\ntype: habit\nstatus: abandoned\n---\n")
+    rep, r = snap(V)
+    hb = {h["name"]: h for h in rep["habits"]["active"]} if rep else {}
+    check("the snapshot lists the active habits only", sorted(hb) == ["Morning walk", "Read"], str(hb))
+    check("check-ins are read from the habit note: last done today, 1 of the last 7 days",
+          hb.get("Morning walk", {}).get("last_done") == day(0) and hb.get("Morning walk", {}).get("done_7d") == 1
+          and hb.get("Morning walk", {}).get("check_ins") == 3, str(hb.get("Morning walk")))
+    check("and from an old log while one is left", hb.get("Read", {}).get("last_done") == day(2)
+          and hb.get("Read", {}).get("done_7d") == 2, str(hb.get("Read")))
+    check("a check-in's note never reaches the snapshot", rep is not None and "felt great" not in json.dumps(rep))
+    check("the old log is a finding: move into the habit note",
+          rep is not None and any(f["id"] == "habit_log_left" and f["path"] == "07 Planner/Habits/Read log.md"
+                                  and f["action"].startswith("Move into the habit note") for f in rep["findings"]),
+          json.dumps(rep and rep["findings"])[:400])
+    r = run(V, "--brief")
+    check("the brief names the habits and their last check-in",
+          "Habits (2 active): Morning walk (last done %s, 1 of the last 7 days)" % day(0) in r.stdout, r.stdout)
+    r = pw(V, "show")
+    want = ["·"] * 7
+    want[TODAY.weekday()] = "Y"
+    if TODAY.weekday() >= 1:
+        want[TODAY.weekday() - 1] = "N"
+    check("planner-week show lists the week's check-ins from the habit note",
+          "habits, Monday to Sunday:" in r.stdout and ("    %s  Morning walk" % " ".join(want)) in r.stdout, r.stdout)
+    check("planner-week show still creates nothing", not (V / "07 Planner/Weeks").exists())
 
     if BREAK:
         check("DELIBERATE: a session-log mention must score (it must not)",

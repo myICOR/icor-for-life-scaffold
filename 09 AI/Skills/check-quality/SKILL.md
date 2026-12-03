@@ -11,4 +11,5 @@ description: Check the ICOR for Life folder for notes that connect to nothing, m
    - an invented field: move its value into a real field, or ask
    - a value outside the allowed set: pick the right one with the person
    - a link to a missing note: create the note (skill **new-object**) or fix the spelling
+   - an old habit log in `07 Planner/Habits`: move into the habit note, where a habit's check-ins live (the Check-ins table at its end); offer to run `migrate-to-3.py` from the 3.0 download, dry run first
 4. Run the check again and report the new state in one line.

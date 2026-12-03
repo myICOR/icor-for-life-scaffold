@@ -483,7 +483,7 @@
     },
     "habit": {
       "label": "Habit",
-      "description": "A recurring rhythm with a cadence that carries your Goals. What you know about it lives here: why it matters, what counts as done, how it is going. The Planner tracks its check-ins.",
+      "description": "A recurring rhythm with a cadence that carries your Goals. What you know about it lives here: why it matters, what counts as done, how it is going. Its check-ins are in the note too: the Check-ins table at its end, a row a day, newest first, which the Planner adds to.",
       "folder": "03 My Life/Habits",
       "template": "habit.md",
       "icon": "repeat",
@@ -810,30 +810,6 @@
         "companies": {
           "to": "company",
           "many": true
-        }
-      }
-    },
-    "habit-log": {
-      "label": "Habit log",
-      "description": "A habit's check-ins, one row per day, kept by the Planner in 07 Planner/Habits.",
-      "folder": null,
-      "template": null,
-      "icon": "repeat",
-      "color": "output",
-      "owner": "plugin",
-      "required": [
-        "habit"
-      ],
-      "fields": [
-        "created",
-        "habit",
-        "tags"
-      ],
-      "values": {},
-      "links": {
-        "habit": {
-          "to": "habit",
-          "many": false
         }
       }
     },

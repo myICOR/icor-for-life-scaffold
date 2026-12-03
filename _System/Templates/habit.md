@@ -14,3 +14,9 @@ tags: []
 ## What counts as done
 
 ## How it's going
+
+## Check-ins
+<!-- habit-log: schema=streak -->
+
+| Date | Y/N | Note |
+| --- | --- | --- |

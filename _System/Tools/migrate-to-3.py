@@ -14,6 +14,10 @@ are moved to these (the Inner World's folders come up one level), and the paths 
 Obsidian settings, plugin settings (each plugin's data.json) and the folder's own tools follow. A myPKA team's files
 (06 AI Team, .mypka) are left as they are.
 
+A habit's check-ins live in the habit note (3 December 2026): each old 07 Planner/Habits/<Name> log.md gives its rows
+to the Check-ins table at the end of its habit note in 03 My Life/Habits, and the old note is kept in
+.icor-for-life/backups/migrate-to-3/07 Planner/Habits/. 09 AI/Log is never touched.
+
 A 3.0 folder with the first four folders in their earlier order (00 Daily Notes, 01 Inbox, 02 My Life, 03 Journal) gets
 the order of 2 December 2026: 00 Inbox, 01 Daily Notes, 02 Journal, 03 My Life. The dry run lists every folder it
 would rename; --live renames them and rewrites the paths, and the list of rewritten files, the plugin settings among
@@ -24,7 +28,7 @@ the new one lands beside yours as <file>.update. 06 AI Team stays where it is; w
 delete it yourself once you are happy. A folder with a myPKA team (AGENTS.md, .mypka/) keeps its team untouched:
 the 3.0 AGENTS.md lands as AGENTS.icor-for-life.md beside the team's own.
 """
-import argparse, json, re, shutil, sys
+import argparse, importlib.util, json, re, shutil, sys
 from pathlib import Path
 
 sys.dont_write_bytecode = True
@@ -246,6 +250,61 @@ def schema_colours(plan, old: Path):
     plan.do("_System/schema.json learns " + "; ".join(changes) + " (added only)", apply)
 
 
+def habit_logs(plan, old: Path):
+    """A habit's check-ins live in the habit note (Tom, 2026-12-03): each old `07 Planner/Habits/<Name> log.md` gives its
+    rows to its habit's Check-ins table (no date twice, notes kept, newest first; the section is added at the end when
+    the note has none, and nothing else in the note changes). The old note then goes to
+    .icor-for-life/backups/migrate-to-3/07 Planner/Habits/ (kept, never deleted) and the empty folder goes."""
+    spec = importlib.util.spec_from_file_location("habit_checkins", HERE / "habit-checkins.py")
+    hc = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(hc)
+    planner, habits = at(old, "07 Planner"), at(old, "03 My Life") / "Habits"
+    folder = planner / "Habits"
+    logs = hc.leftover_logs(old, folder.relative_to(old).as_posix(), habits.relative_to(old).as_posix())
+    if not logs:
+        return
+    keep_dir = old / ".icor-for-life/backups/migrate-to-3/07 Planner/Habits"
+    moved = 0
+    for log, habit in logs:
+        rel = log.relative_to(old).as_posix()
+        if habit is None:
+            plan.note(f"{rel} names no habit in 03 My Life/Habits, so it stays where it is. Make or rename the habit, "
+                      "then run this again, and its check-ins move into the habit note.")
+            continue
+        got = hc.parse(hc.read_text(log) or "")
+        text = hc.read_text(habit)
+        if text is None:
+            plan.note(f"{habit.relative_to(old).as_posix()} could not be read as text, so {rel} stays where it is.")
+            continue
+        new_text, n = hc.with_checkins(text, got["rows"], got["schema"])
+        keep = keep_dir / log.name
+        i = 2
+        while keep.exists():
+            keep = keep_dir / f"{log.stem} ({i}){log.suffix}"
+            i += 1
+        def move(log=log, habit=habit, new_text=new_text, text=text, keep=keep):
+            if new_text != text:
+                with open(habit, "w", encoding="utf-8", newline="") as fh:
+                    fh.write(new_text)
+            keep.parent.mkdir(parents=True, exist_ok=True)
+            log.rename(keep)
+        plan.do(f"check-ins: {rel} → the Check-ins of {habit.relative_to(old).as_posix()} ({n} row(s) added or "
+                f"completed, of {len(got['rows'])}); the log note to {keep.relative_to(old).as_posix()} (kept, not deleted)", move)
+        moved += 1
+    if moved == len(logs):
+        def tidy():
+            ds = folder / ".DS_Store"
+            if ds.is_file():
+                ds.unlink()
+            if folder.is_dir() and not any(folder.iterdir()):
+                folder.rmdir()
+            elif folder.is_dir():
+                print(f"      {folder.relative_to(old).as_posix()} still holds other files; it stays")
+        plan.do(f"the empty {folder.relative_to(old).as_posix()} folder is removed", tidy)
+    if moved:
+        plan.note("A link to an old habit log now leads nowhere: link the habit instead; its check-ins are at the end of its note.")
+
+
 def _names(p: Path, rx) -> bool:
     try:
         return bool(rx.search(p.read_text(encoding="utf-8")))
@@ -322,7 +381,8 @@ def main():
     # make a finished folder unfinished: it is the member's to move, and the first run said so
     if version.startswith("3.") and not any((old / k).is_dir() and not (old / v).exists() for k, v in MOVES) and all(
             (old / f).is_dir() for f in ("08 Workbench", "09 AI/Skills")) and not (old / "_System/Skills").exists() \
-            and (old / "AboutMe.md").is_file():
+            and (old / "AboutMe.md").is_file() and not any(
+            p.name.casefold().endswith(" log.md") for p in (old / "07 Planner/Habits").glob("*.md")):
         sys.exit(f"OK {old.name} is already {version}")
     agents = old / "AGENTS.md"
     team = (old / ".mypka").is_dir() or (agents.is_file() and MARK not in agents.read_text(encoding="utf-8", errors="ignore"))
@@ -332,6 +392,8 @@ def main():
     # 0. the folders follow the ICOR stages, and the schema learns the colours of 2 December 2026
     rename_stages(plan, old)
     schema_colours(plan, old)
+    # 0b. a habit's check-ins move from its old 07 Planner/Habits log into the habit note (2026-12-03)
+    habit_logs(plan, old)
     # 1. what every device needs; the skills moved from _System/Skills to 09 AI/Skills (2026-11-28), with any change of yours
     if (old / "_System/Skills").is_dir() and not (old / "09 AI/Skills").exists():
         def move_skills():

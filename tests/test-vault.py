@@ -76,7 +76,7 @@ WANT_COLOUR = {"input": ["scratchpad", "capture", "journal", "handwriting"],
                "control": ["key-element", "topic", "note", "document", "video", "source", "pdf-highlight", "person",
                            "company", "meeting", "icor-reflection", "artifact"],
                "teams": ["goal", "project"],
-               "output": ["habit", "habit-log", "planner-item", "planner-routine", "planner-week"],
+               "output": ["habit", "planner-item", "planner-routine", "planner-week"],
                "refine": ["bot", "bot-journal", "conversation", "ai-routine", "review", "log"]}
 for colour, members in WANT_COLOUR.items():
     for t in members:
@@ -303,6 +303,22 @@ for _py in sorted((ROOT / "_System/Tools").glob("*.py")):
             if id(_n) not in _docs or (_docs[id(_n)] and "print(__doc__)" in _src):
                 _said.append(f"{_py.name}:{_n.lineno}")
 check("no tool prints an SOP, GL or WS id", not _said, _said)
+
+# --- a habit's check-ins live in the habit note (Tom, 2026-12-03): no habit-log type, no 07 Planner/Habits -----------
+check("schema: no habit-log type any more", "habit-log" not in schema["types"], sorted(schema["types"]))
+check("schema: the habit says its check-ins are the Check-ins table in the note",
+      "Check-ins table" in schema["types"]["habit"]["description"], schema["types"]["habit"]["description"])
+_ht = (ROOT / "_System/Templates/habit.md").read_text(encoding="utf-8")
+check("the habit template ends with the empty Check-ins section (marker and table header, no rows)",
+      _ht.endswith("\n\n## Check-ins\n<!-- habit-log: schema=streak -->\n\n| Date | Y/N | Note |\n| --- | --- | --- |\n"), _ht[-160:])
+# a line may name 07 Planner/Habits only to say there is none, or that an old log there moves into the habit note
+_said = [f"{f}: {l[:80]}" for f in tracked if (ROOT / f).is_file() and f.endswith((".md", ".json", ".base"))
+         and f != ".icor-for-life/CHANGELOG.md"
+         for l in (ROOT / f).read_text(encoding="utf-8", errors="ignore").splitlines()
+         if re.search(r"07 Planner/Habits|type: habit-log", l) and not re.search(r"\bno\b|\bold\b", l)]
+check("no page or setting sends check-ins to 07 Planner/Habits", not _said, _said)
+for _doc in ("AGENTS.md", "03 My Life/README.md", "07 Planner/README.md"):
+    check(f"{_doc} says a habit's check-ins are in the habit note", "Check-ins" in (ROOT / _doc).read_text(encoding="utf-8"))
 
 print(f"OK {checks} cases held" if not fails else f"FAIL {len(fails)} of {checks} cases")
 sys.exit(1 if fails else 0)

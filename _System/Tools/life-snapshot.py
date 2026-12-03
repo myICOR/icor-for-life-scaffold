@@ -228,6 +228,24 @@ def _load_check_quality():
 _CQ = _load_check_quality()
 
 
+def _load_habit_checkins():
+    """The one reader of a habit's check-ins (the Check-ins table at the end of its note), or None where it is not
+    beside this script; the snapshot then says so in `degraded` instead of guessing."""
+    path = HERE / "habit-checkins.py"
+    if not path.is_file():
+        return None
+    try:
+        spec = importlib.util.spec_from_file_location("habit_checkins", path)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        return mod if all(hasattr(mod, n) for n in ("read", "leftover_logs", "state")) else None
+    except Exception:
+        return None
+
+
+_HC = _load_habit_checkins()
+
+
 def _fb_split_front(text):
     """(frontmatter text, body). Both may be empty; never raises."""
     if not text.startswith("---\n"):
@@ -915,6 +933,18 @@ def run(root, today=None):
         st = str(n["front"].get("status", "")).strip().strip("\"'").lower()
         if st in OPEN_STATUS["project"]:
             carried("projects", rel, n["front"], first_field(n["front"], "project_goal"))
+    # A habit's check-ins are the Check-ins table at the end of its note (Tom, 2026-12-03), with the rows of an old
+    # 07 Planner/Habits log while one is left. Dates and counts only: a check-in's note never reaches the snapshot.
+    habits = []
+    logs = _HC.leftover_logs(root) if _HC else []
+    if _HC is None:
+        degrade("habit_checkins", "_System/Tools/habit-checkins.py is not beside this script",
+                "habits show no check-ins")
+    for log, habit in logs:
+        find("habit_log_left", log.relative_to(root).as_posix(),
+             "A habit's check-ins kept in a separate log note; they live in the habit note now.",
+             "Move into the habit note: run migrate-to-3.py from the 3.0 download.")
+    week_ago = (today - datetime.timedelta(days=6)).isoformat()
     for rel in walk_md(root, ROOMS["habits"], flat=True):
         n = read_note(root, rel)
         if n is None or str(n["front"].get("type", "")).strip().strip("\"'") != "habit":
@@ -922,6 +952,17 @@ def run(root, today=None):
         st = str(n["front"].get("status", "")).strip().strip("\"'").lower()
         if st in ("", "active"):
             carried("habits", rel, n["front"], as_list(n["front"].get("goals", "")))
+            rows = _HC.read(root, root / rel, logs)["rows"] if _HC else []
+            done = sorted(r["date"] for r in rows if _HC.state(r["mark"]) == "done" and r["date"] <= today.isoformat())
+            habits.append({
+                "name": display_name(rel, n["front"]),
+                "path": rel.as_posix(),
+                "cadence": str(n["front"].get("cadence", "")).strip().strip("\"'") or None,
+                "last_done": done[-1] if done else None,
+                "done_7d": sum(1 for d in done if d >= week_ago),
+                "check_ins": len(rows),
+            })
+    habits.sort(key=lambda h: norm(h["name"]))
     for g in goals_open:
         for kind in ("projects", "habits"):
             g["carriers"][kind].sort(key=norm)
@@ -1066,6 +1107,11 @@ def run(root, today=None):
         },
         "findings": findings,
         "degraded": degraded,
+        # added 2026-12-03 at the end, so no field before it moves: the active habits and their check-ins
+        "habits": {
+            "active": habits,
+            "order_rule": "name",
+        },
     }
 
 
@@ -1164,6 +1210,12 @@ def brief(report, elapsed=None):
     ke = report["key_elements"]
     L.append("Key elements (%d): %s"
              % (len(ke), join_short([k["name"] for k in ke], 8)))
+
+    hb = (report.get("habits") or {}).get("active") or []
+    if hb:
+        L.append("Habits (%d active): %s" % (len(hb), join_short([
+            "%s (%s)" % (x["name"], "last done %s, %d of the last 7 days" % (x["last_done"], x["done_7d"])
+                         if x["last_done"] else "no check-in done yet") for x in hb], 6)))
 
     tif = report["topics"].get("in_focus") or []
     L.append("Topics in focus this quarter: %s"

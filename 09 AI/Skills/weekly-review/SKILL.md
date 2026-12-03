@@ -6,7 +6,7 @@ description: Run the ICOR weekly review in the person's ICOR for Life folder - l
 
 Fifteen minutes. Six looks back, one forward, and one page to keep it. Ask, do not decide for them.
 
-Look things up with the fast tools, which run without asking: `python3 _System/Tools/in-obsidian.py search "<words>"` and `backlinks "<path>"` while Obsidian is open, `python3 _System/Tools/find-entity.py "<name>"` for a name, `python3 _System/Tools/planner-week.py show` for the week's priorities, and the Glob and Grep tools for a folder (the week's journal entries: `02 Journal/YYYY/MM/`). Never a shell `grep` or `find`.
+Look things up with the fast tools, which run without asking: `python3 _System/Tools/in-obsidian.py search "<words>"` and `backlinks "<path>"` while Obsidian is open, `python3 _System/Tools/find-entity.py "<name>"` for a name, `python3 _System/Tools/planner-week.py show` for the week's priorities and habit check-ins, and the Glob and Grep tools for a folder (the week's journal entries: `02 Journal/YYYY/MM/`). Never a shell `grep` or `find`.
 
 1. **Leftovers**: new sources in `06 Sources` that link to nothing yet (skill **process-outer-world**). Ask whether anything from the week's scratchpad days is worth carrying on (skill **process-scratchpad**); leaving it is fine.
 2. **The Workbench**: each folder in `08 Workbench/` (not `Done/`). Read its `brief.md`: is it done, waiting, or still going? For finished work, file what lasts as objects (skill **new-object**: a note, a project update, a source) and move the folder, its hidden `.work/` with it, to `08 Workbench/Done/`. Update the "Next" line of the rest.
