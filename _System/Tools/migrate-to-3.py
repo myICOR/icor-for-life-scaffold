@@ -75,6 +75,8 @@ def path_files(root: Path):
             continue
         if rel.parts[0] == ".obsidian" and len(rel.parts) > 2 and rel.parts[1] == "plugins" and p.name != "data.json":
             continue
+        if rel.parts[:2] == ("09 AI", "Log"):
+            continue          # an earlier log entry is never edited (AGENTS.md): it names the folders as they were
         if rel.as_posix() == "_System/Tools/migrate-to-3.py":
             continue          # its table names the old folders on purpose; rewriting it would break the next run
         yield p

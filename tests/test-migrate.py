@@ -185,6 +185,7 @@ def cases(tmp: Path):
     write(v, "00 Daily Notes/2026/12/2026-12-02.md", "today: [[02 My Life/Goals/Run a marathon|the marathon]] and ![[01 Inbox/Scanner Inbox/scan.pdf]]\n")
     write(v, "01 Inbox/Scanner Inbox/scan.pdf", "pdf")
     write(v, "00 Daily Scratchpad/Clipped post.md", "a 2.x leftover beside the 3.0 daily notes\n")
+    write(v, "09 AI/Log/2026/12/2026-12-01 AI log.md", "## 09:00 · Claude\n- filed a scan from 01 Inbox into 02 My Life/Projects\n")
     write(v, "02 My Life/Goals/Run a marathon.md", "---\ntype: goal\nkey_elements: [\"[[02 My Life/Key Elements/Health]]\"]\n---\n")
     write(v, "02 My Life/Projects/Spring training.md", "---\ntype: project\nstatus: active\ngoal: \"[[02 My Life/Goals/Run a marathon]]\"\n---\n")
     write(v, "02 My Life/Projects/Projects.base", 'filters:\n  and:\n    - file.inFolder("02 My Life/Projects")\n')
@@ -213,6 +214,7 @@ def cases(tmp: Path):
     r = run(v, "--live")
     check("the live run ends OK", r.returncode == 0 and "OK done" in r.stdout, r.stdout + r.stderr)
     check("the leftover 00 Daily Scratchpad stays as it is", (v / "00 Daily Scratchpad/Clipped post.md").is_file())
+    check("an earlier log entry keeps the folder names it had", "from 01 Inbox into 02 My Life/Projects" in (v / "09 AI/Log/2026/12/2026-12-01 AI log.md").read_text())
     for rel in ("00 Inbox/Scanner Inbox/scan.pdf", "01 Daily Notes/2026/12/2026-12-02.md", "02 Journal/2026/12/2026-12-02_run.md",
                 "03 My Life/Goals/Run a marathon.md", "03 My Life/Projects/Spring training.md"):
         check(f"{rel} is there", (v / rel).is_file())
