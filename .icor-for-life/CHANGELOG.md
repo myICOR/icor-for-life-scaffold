@@ -9,6 +9,14 @@ where it went.
 preinstalled and turned on again. The AI team's room is gone: agents live outside the folder and learn it from
 `AGENTS.md`, the skills and the schema.
 
+### A file name says what it is on its own (2026-12-03)
+
+- **No more `brief.md`, `draft.md` or `plan.md`.** A name like that says nothing outside its folder, and fills search and the graph with notes of one name (Tom, 2026-12-03). A role word alone (brief, draft, plan, handoff, handover, spec, proposal, review, report, notes, status, research, script, mockup, design, index, implementation, inventory, test-report and the like) gets its subject after it: `<role> - <subject>.md`, like `brief - ICOR for Life paper.md` or `draft - Your data remains yours.md`. In a Workbench folder the subject is the folder's name without its date. `README.md`, `AGENTS.md`, `CLAUDE.md`, `LICENSE.md`, `SKILL.md` and anything in a hidden `.work/` folder keep their names, because tools need them. AGENTS.md says so under "How a note is written"; a work folder starts with `brief - <name>.md`.
+- **The skills and READMEs make descriptive names.** `08 Workbench/README.md`, the README and the capture, weekly-review, process-handwriting, tone-of-voice and check-quality skills say `brief - <name>.md` and name the files beside it for what they are.
+- **`check-quality.py` lists the generic names** under a new metric at the end of the report, "Generic file names" (`generic_names`), a warning that never turns broken, each with the name it should have. Numbered ones (`00-index.md`, `draft 2.md`) count too.
+- **`descriptive-names.py`, a new tool.** `plan` (the default) lists every rename as `old → new`, never a name another note has (it adds ` 2`); `apply` renames through the running Obsidian with the Obsidian CLI (`obsidian move`), so every link follows, and refuses when Obsidian is not running on this folder or does not update links on a rename. `--folder` limits it to one folder. `_System/`, `01 Daily Notes/`, `07 Planner/`, `09 AI/Log/` and hidden folders are left alone.
+- **`migrate-to-3.py` counts them**, and its report says how to rename them with `descriptive-names.py`. It renames nothing itself.
+
 ### Weekly Goals replace weekly priorities (2026-12-03)
 
 - **The week is planned with Weekly Goals, the ICOR way.** A Weekly Goal is a task, already linked to the project or habit it moves (and so to a Goal), marked `weekly_goal: true` on its task note: up to five a week, one per workday, and they are the week's highest priorities. The Highlight of the Day is the Weekly Goal planned on today. PEA (Plan, Execute, Align) replaces priority labels. There are no separate weekly priorities and no free-text highlight any more, and a Weekly Goal does not repeat its goal or project: its task links to them (ICOR Journey lessons 29 and 44; Tom, 2026-12-03). ICOR Planner 1.10.0 and later work this way.

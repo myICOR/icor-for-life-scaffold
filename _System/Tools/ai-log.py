@@ -2,7 +2,7 @@
 """ai-log.py: adds one entry to today's AI log, 09 AI/Log/YYYY/MM/YYYY-MM-DD AI log.md.
 
     python3 _System/Tools/ai-log.py --who Claude --where "08 Workbench/2026-11-28 Webinar outline" \
-        "Drafted outline.md from the brief" "Changed nothing outside the Workbench"
+        "Drafted outline - Webinar outline.md from the brief" "Changed nothing outside the Workbench"
 
 Every AI that changes something in this folder logs it here: when, who, where, and one line per change. The file is
 made on the first entry of the day; later entries are appended under their own heading. Earlier entries are never

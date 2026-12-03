@@ -43,7 +43,7 @@ When the person writes in a language that is not their first, sort what you find
 - **Never put in their mouth**: phrases with zero hits that people or older notes attribute to them, AI cadence (the signs in step 1), numbers or facts they never said.
 - **Where the evidence is thin**: registers or topics with too little text, and what would fill the gap.
 
-Quotes stay verbatim, with their source. One paragraph per line, no `# Title`. Keep the counting, the samples and any script in `08 Workbench/<YYYY-MM-DD> <Name>'s Voice/.work/`; what the person reads stays beside `brief.md`.
+Quotes stay verbatim, with their source. One paragraph per line, no `# Title`. Keep the counting, the samples and any script in `08 Workbench/<YYYY-MM-DD> <Name>'s Voice/.work/`; what the person reads stays beside the brief, `brief - <Name>'s Voice.md`.
 
 ## 4. Draft the Tone of voice section, for them to paste
 

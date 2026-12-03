@@ -2,11 +2,13 @@
 
 Where you work. One folder per piece of work, dated: `2026-11-28 Webinar outline/`. Anything goes inside: drafts, canvases, sketches, research, files your AI makes. It is the one place where messy is the point, so the rest of the folder can stay clean.
 
-Every work folder starts with `brief.md`:
+Every work folder starts with its brief, `brief - <name>.md` (`brief - Webinar outline.md`):
 
 - **What** this is, in a line or two.
 - **For** the My Life item it serves, as a link: `[[Spain Holidays]]`.
 - **Next** the next step, for you or for your AI. Write it before you stop, and your AI can carry on while you are away.
+
+Every file in it says what it is on its own, so it still makes sense in search and in the graph: `draft - Your data remains yours.md`, `plan - Webinar outline.md`, never a bare `draft.md` or `plan.md`. The subject is the folder's name without its date, unless a better one fits.
 
 Heavy and generated files (frames, renders, audio and video work files, raw captures, caches, `node_modules`, build output) go in a hidden folder inside the work folder, `.work/`. Obsidian does not show a folder whose name starts with a dot, and Obsidian Sync does not copy it, so your phone only gets the brief and what you read. On a phone you can also leave the whole Workbench out: Settings, Sync, Excluded folders, `08 Workbench`.
 
