@@ -167,6 +167,33 @@ for sk in skills:
     for other in set(re.findall(r"skill \*\*([a-z-]+)\*\*", md)):
         check(f"skill {sk.name}: the skill it names, {other}, exists", (ROOT / "09 AI/Skills" / other).is_dir())
 
+# The skill copies where AI tools look (.agents/skills, .claude/skills) are 09 AI/Skills byte for byte: the release
+# builder makes both from it and blocks a zip where they differ, and on a device the Objects plugin keeps them in step.
+def _tree(d):
+    return {q.relative_to(d).as_posix(): q.read_bytes() for q in d.rglob("*") if q.is_file()} if d.is_dir() else None
+_canon = _tree(ROOT / "09 AI/Skills")
+_builder = (ROOT / "release/build-zip.py").read_text(encoding="utf-8")
+for _target in (".agents/skills", ".claude/skills"):
+    _copy = _tree(ROOT / _target)
+    check(f"{_target}: where it is here, it is 09 AI/Skills byte for byte", _copy is None or _copy == _canon,
+          sorted(set(_copy or {}) ^ set(_canon)) or [k for k in _canon if (_copy or {}).get(k) != _canon[k]][:5])
+check("the release builder copies 09 AI/Skills to both places and blocks a zip where a copy differs",
+      'for target in (".agents/skills", ".claude/skills"):\n            shutil.copytree(stage / "09 AI/Skills", stage / target)' in _builder
+      and 'differs from 09 AI/Skills' in _builder)
+
+# Weekly Goals replace weekly priorities (Tom, 2026-12-03): no skill, routine or README plans the week with priorities
+_wr = (ROOT / "09 AI/Skills/weekly-review/SKILL.md").read_text(encoding="utf-8")
+check("weekly-review plans the week with Weekly Goals set on tasks, and names today's Highlight",
+      "planner-week.py set-goal" in _wr and "Weekly Goal" in _wr and "today's Highlight" in _wr
+      and "one per workday" in _wr and "up to five" in _wr)
+_old_words = re.compile(r"add-priority|done-priority|set-highlight|mark-highlight|[Ww]eekly priorit|week's priorities|"
+                        r"today's highlight|[Dd]aily highlight")
+_said = [f for f in ("09 AI/Skills/weekly-review/SKILL.md", "09 AI/Skills/life-snapshot/SKILL.md",
+                     "09 AI/Skills/quarterly-review/SKILL.md", "09 AI/Routines/Weekly review.md", "09 AI/README.md",
+                     "_System/Tools/README.md", "AGENTS.md")
+         if _old_words.search((ROOT / f).read_text(encoding="utf-8"))]
+check("no skill, routine or README speaks of weekly priorities or a free-text highlight", not _said, _said)
+
 # --- the Obsidian settings agree with what ships ---------------------------------------------------------------------
 lock = json.loads((ROOT / "release/plugins.lock.json").read_text(encoding="utf-8"))
 enabled = json.loads((ROOT / ".obsidian/community-plugins.json").read_text(encoding="utf-8"))

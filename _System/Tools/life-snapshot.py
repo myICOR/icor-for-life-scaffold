@@ -10,11 +10,14 @@ Usage:
              session-start hook, the skill prerun and the Holista AI plugin read
   --brief    the short brief only (about 20 lines), for the hook
 
-The six questions: my goals, the projects I should focus on, my weekly
-priorities, my highlight today, my key elements, the topics with my recent attention.
-Five of the six are a script answer. The sixth (focus) is a script reading a
-decision the user made and stored as `focus_rank`; this script never decides
-which projects are in focus and never picks a highlight.
+The six questions: my goals, the projects I should focus on, my Weekly
+Goals, my Highlight of the Day, my key elements, the topics with my recent
+attention. Five of the six are a script answer. The sixth (focus) is a script
+reading a decision the user made and stored as `focus_rank`; this script never
+decides which projects are in focus and never picks a Weekly Goal or a
+Highlight. A Weekly Goal is a task marked `weekly_goal: true` in 07 Planner,
+up to five a week; the Highlight of the Day is the one planned on today. Both
+are read through planner-week.py, the one reader of the week.
 
 check-quality.py answers "is what is in the vault any good". This answers
 "what is in my life right now". Two questions, two scripts, on purpose.
@@ -139,13 +142,12 @@ SKIP_PARTS = {"06 AI Team", "03 WiP", "10 Files", "11 Databases", "00 Inbox",
 WIKILINK = re.compile(r"!?\[\[([^\]\n]+)\]\]")
 DATE_PREFIX = re.compile(r"^(\d{4}-\d{2}-\d{2})")
 ISO_WEEK = re.compile(r"^\d{4}-W\d{2}$")
-# The two sentinels in the week note. Names are Iris's ruling of
-# 2026-09-15: a weekly outcome is a Weekly Priority, the day one is the
-# Daily Highlight, and the bare word "highlight" stays with the PDF
-# sense it already had. GL-1002 "Planner weeks" is the SSOT.
+# The two sentinels in a week note from before 3.0. Since 3.0 the week is
+# planned with Weekly Goals (tasks with `weekly_goal: true`), and the
+# Highlight of the Day is the Weekly Goal planned on today (Tom,
+# 2026-12-03). An old week note's lines are read as legacy, never written.
 PRIORITIES_SENTINEL = "<!-- weekly-priorities: schema=checklist -->"
 HIGHLIGHTS_SENTINEL = "<!-- daily-highlights: schema=highlight -->"
-CHECKBOX = re.compile(r"^\s*-\s*\[([ xX])\]\s*(.*\S)\s*$")
 
 # Token shapes that must never reach the file. LIFTED VERBATIM from
 # `_SECRET_PATTERNS` in write-guard.py (which lifted it from
@@ -244,6 +246,24 @@ def _load_habit_checkins():
 
 
 _HC = _load_habit_checkins()
+
+
+def _load_planner_week():
+    """The one reader of the week's Weekly Goals (planner-week.py), or None where it is not beside this script; the
+    snapshot then says so in `degraded` instead of guessing."""
+    path = HERE / "planner-week.py"
+    if not path.is_file():
+        return None
+    try:
+        spec = importlib.util.spec_from_file_location("planner_week", path)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        return mod if all(hasattr(mod, n) for n in ("week_report", "WEEKLY_GOAL_LIMIT")) else None
+    except Exception:
+        return None
+
+
+_PW = _load_planner_week()
 
 
 def _fb_split_front(text):
@@ -762,7 +782,7 @@ def run(root, today=None):
     week_start = today - datetime.timedelta(days=today.isoweekday() - 1)
     week_end = week_start + datetime.timedelta(days=6)
     week_rel = Path(ROOMS["planner_weeks"]) / ("%s.md" % week_id)
-    week_note = read_note(root, week_rel) if (root / week_rel).is_file() else None
+    week_note = (root / week_rel).is_file() and not (root / week_rel).is_symlink()
 
     # --- goals -------------------------------------------------------------
     goals_open = []
@@ -871,46 +891,81 @@ def run(root, today=None):
                 "guideline, the decision is not made",
                 "the focus answer is a proposal, never a stored decision")
 
-    # --- weekly goals and the highlight ------------------------------------
-    weekly_items, highlight_rows = [], []
-    if week_note is None:
-        reason = "no note at %s" % week_rel.as_posix()
-        degrade("planner_week", reason,
-                "weekly_goals and highlight are empty")
+    # --- Weekly Goals and the Highlight of the Day ----------------------------
+    # A Weekly Goal is a task marked `weekly_goal: true` (ICOR Planner 1.10.0), up to five a week, one per workday;
+    # the Highlight of the Day is the Weekly Goal planned on today (Tom, 2026-12-03). `text` and `done` lead each item,
+    # as they did when the items were the week note's priorities, so a reader of schema 1 keeps working; the rest is
+    # additive. A week note from before 3.0 is read under `legacy`, as written.
+    weekly_items, wk, reason = [], None, None
+    if _PW is None:
+        reason = "_System/Tools/planner-week.py is not beside this script"
+        degrade("weekly_goals", reason, "weekly_goals and highlight are empty")
+    elif not (root / ROOMS["planner"]).is_dir():
+        reason = "no folder at %s" % ROOMS["planner"]
     else:
-        reason = None
-        weekly_items = parse_checklist(week_note["body"])
-        highlight_rows = parse_highlights(week_note["body"])
+        wk = _PW.week_report(root, week_id, today)
+        for g in wk["goals"]:
+            ln = g["link"]
+            weekly_items.append({
+                "text": g["title"],
+                "done": g["done"],
+                "path": g["path"],
+                "planned_day": g["planned_day"].isoformat() if g["planned_day"] else None,
+                "linked": ln["name"] if ln else None,
+                "linked_type": ln["type"] if ln else None,
+                "aligned": g["aligned"],
+            })
+            if not g["aligned"]:
+                find("weekly_goal_not_linked", g["path"],
+                     "The Weekly Goal `%s` is linked to no project or habit." % g["title"],
+                     "Link it to the project or habit it moves (its menu in ICOR Planner), so it serves a Goal.")
+        if not weekly_items:
+            reason = "no task is a Weekly Goal for %s yet" % week_id
         if len(weekly_items) > THRESHOLDS["weekly_goals_max"]:
-            find("weekly_goals_over_max", week_rel.as_posix(),
-                 "%d weekly goals for %s; the limit is %d."
+            find("weekly_goals_over_max", ROOMS["planner"],
+                 "%d Weekly Goals for %s; the limit is %d, one per workday."
                  % (len(weekly_items), week_id, THRESHOLDS["weekly_goals_max"]),
-                 "Move one to next week; the week does not get longer.")
+                 "Make one of them no longer a Weekly Goal, or move it to next week; the week does not get longer.")
+        days = {}
+        for it in weekly_items:
+            if it["planned_day"]:
+                days.setdefault(it["planned_day"], []).append(it["text"])
+        for d, names in sorted(days.items()):
+            if len(names) > 1:
+                find("weekly_goals_same_day", ROOMS["planner"],
+                     "%d Weekly Goals are planned on %s: %s." % (len(names), d, ", ".join(names)),
+                     "One Weekly Goal per workday: give each its own day on the Planner's board.")
 
+    legacy = wk["legacy"] if wk else None
     weekly_goals = {
         "week": week_id,
-        "path": week_rel.as_posix() if week_note is not None else None,
+        "path": ROOMS["planner"] if wk is not None else None,
         "items": weekly_items,
         "done_count": sum(1 for i in weekly_items if i["done"]),
         "reason": reason,
+        # additive within schema 1 (2026-12-03)
+        "count": len(weekly_items),
+        "limit": THRESHOLDS["weekly_goals_max"],
+        "legacy": None if not legacy else {
+            "note": "from before 3.0, read only",
+            "path": legacy["path"],
+            "priorities": legacy["priorities"],
+            "highlights": [{"date": h["date"], "text": h["text"],
+                            "done": True if h["marker"].upper() == "Y" else (False if h["marker"].upper() == "N" else None)}
+                           for h in legacy["highlights"]],
+        },
     }
 
-    today_row = None
-    recent = []
-    for row in highlight_rows:
-        if row["date"] == today.isoformat():
-            today_row = row
-        elif row["date"] < today.isoformat():
-            recent.append(row)
-    recent.sort(key=lambda r: r["date"], reverse=True)
+    hl = wk["highlight"] if wk else None
+    recent = sorted(({"date": i["planned_day"], "text": i["text"], "done": i["done"]} for i in weekly_items
+                     if i["planned_day"] and i["planned_day"] < today.isoformat()),
+                    key=lambda r: r["date"], reverse=True)
     highlight = {
         "date": today.isoformat(),
-        "text": today_row["text"] if today_row else None,
-        "done": today_row["done"] if today_row else None,
-        "path": week_rel.as_posix() if week_note is not None else None,
-        "reason": (reason if week_note is None else
-                   (None if today_row else
-                    "no row for %s in the highlights table" % today.isoformat())),
+        "text": hl["title"] if hl else None,
+        "done": hl["done"] if hl else None,
+        "path": hl["path"] if hl else None,
+        "reason": None if hl else (reason or "no Weekly Goal is planned on %s" % today.isoformat()),
         "recent": recent[:7],
     }
 
@@ -1075,7 +1130,7 @@ def run(root, today=None):
             "iso": week_id,
             "start": week_start.isoformat(),
             "end": week_end.isoformat(),
-            "note": week_rel.as_posix() if week_note is not None else None,
+            "note": week_rel.as_posix() if week_note else None,
         },
         "thresholds": dict(THRESHOLDS),
         "goals": {
@@ -1115,56 +1170,6 @@ def run(root, today=None):
     }
 
 
-# --- the two sentinel blocks ------------------------------------------------
-
-def _after_sentinel(body, sentinel):
-    i = body.find(sentinel)
-    if i == -1:
-        return []
-    return body[i + len(sentinel):].splitlines()[1:]
-
-
-def parse_checklist(body):
-    """The `## Weekly priorities` checklist. A line that is not a checkbox
-    is not a priority: it is left alone and reported by nobody."""
-    items = []
-    for line in _after_sentinel(body, PRIORITIES_SENTINEL):
-        s = line.strip()
-        if s.startswith("#"):
-            break
-        m = CHECKBOX.match(line)
-        if m:
-            items.append({"text": m.group(2).strip(),
-                          "done": m.group(1).lower() == "x"})
-        elif s == "" and items:
-            break
-    return items
-
-
-def parse_highlights(body):
-    """The `## Daily highlights` table: Date | Highlight | Done. `Y` done, `N` not
-    done, `_` or blank pending, the marker set the habit log already uses."""
-    rows = []
-    for line in _after_sentinel(body, HIGHLIGHTS_SENTINEL):
-        s = line.strip()
-        if s.startswith("#"):
-            break
-        if not s.startswith("|"):
-            if rows:
-                break
-            continue
-        cells = [c.strip() for c in s.strip("|").split("|")]
-        if len(cells) < 2:
-            continue
-        d = iso_date(cells[0])
-        if d is None:
-            continue        # the header row and the dashes
-        marker = (cells[2].strip().upper() if len(cells) > 2 else "")
-        done = True if marker == "Y" else (False if marker == "N" else None)
-        rows.append({"date": d.isoformat(), "text": cells[1], "done": done})
-    return rows
-
-
 # --- the brief --------------------------------------------------------------
 
 def brief(report, elapsed=None):
@@ -1193,19 +1198,25 @@ def brief(report, elapsed=None):
 
     w = report["weekly_goals"]
     if w["items"]:
-        L.append("Weekly priorities %s (%d of %d done): %s"
-                 % (w["week"], w["done_count"], len(w["items"]),
-                    " . ".join("[%s] %s" % ("x" if i["done"] else " ", i["text"])
-                               for i in w["items"])))
+        L.append("Weekly Goals %s (%d of %d, %d done): %s"
+                 % (w["week"], len(w["items"]), w.get("limit", 5), w["done_count"],
+                    " . ".join("[%s] %s (%s%s)" % (
+                        "x" if i["done"] else " ", i["text"],
+                        datetime.date.fromisoformat(i["planned_day"]).strftime("%a") if i.get("planned_day") else "no day yet",
+                        "" if i.get("aligned") else ", not linked")
+                        for i in w["items"])))
     else:
-        L.append("Weekly priorities %s: none (%s)" % (w["week"], w["reason"] or "empty"))
+        L.append("Weekly Goals %s: none (%s)" % (w["week"], w["reason"] or "empty"))
+    lg = w.get("legacy")
+    if lg and lg["priorities"]:
+        L.append("From before 3.0: %d weekly priorit%s in %s (read only)"
+                 % (len(lg["priorities"]), "y" if len(lg["priorities"]) == 1 else "ies", lg["path"]))
 
     h = report["highlight"]
     if h["text"]:
-        state = {True: "done", False: "not done", None: "pending"}[h["done"]]
-        L.append("Daily highlight: %s (%s)" % (h["text"], state))
+        L.append("Highlight of the Day: %s (%s)" % (h["text"], "done" if h["done"] else "open"))
     else:
-        L.append("Daily highlight: none recorded (%s)" % (h["reason"] or "empty"))
+        L.append("Highlight of the Day: none (%s)" % (h["reason"] or "empty"))
 
     ke = report["key_elements"]
     L.append("Key elements (%d): %s"

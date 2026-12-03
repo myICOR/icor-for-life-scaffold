@@ -42,8 +42,8 @@ _spec = importlib.util.spec_from_file_location("life_snapshot", SCRIPT)
 LS = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(LS)
 
-# The two writers this suite also covers: the week note and the frontmatter
-# setter. Loaded by path for their constants; run as subprocesses for their
+# The two writers this suite also covers: the Weekly Goal on a task note and
+# the frontmatter setter. Loaded by path for their constants; run as subprocesses for their
 # behaviour, the same way life-snapshot.py is.
 PW_SCRIPT = HERE / "planner-week.py"
 SP_SCRIPT = HERE / "set-property.py"
@@ -172,6 +172,23 @@ def by_name(items, name):
         if i["name"] == name:
             return i
     return None
+
+def task(root, title, planned_day=None, weekly_goal=False, status="open", linked_note=None, key=True, eol="\n",
+         folder="Manual"):
+    """A task note the way ICOR Planner writes one (manualItemText), in 07 Planner/<folder>/."""
+    slug = "manual-" + "".join(c for c in title.lower() if c.isalnum())[:20]
+    lines = ["---", "type: planner-item", "source: manual", 'external_id: "%s"' % slug, "title: %s" % json.dumps(title),
+             "status: %s" % status, "due: null", "priority: 5", "url: null", "tags: []", "source_status: null",
+             "planned_day: %s" % (planned_day or "null"), "planned_half: am", "planned_order: 0"]
+    if key:
+        lines.append("weekly_goal: %s" % ("true" if weekly_goal else "false"))
+    lines += ["done_local: false", "linked_note: %s" % (json.dumps(linked_note) if linked_note else "null"),
+              "duration_minutes: null", "kind: task", "created_at: 2026-12-01T09:00:00.000Z", "---", "",
+              "What it is about.", ""]
+    p = root / "07 Planner" / folder / ("%s (%s).md" % (title, slug))
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_bytes(eol.join(lines).encode("utf-8"))
+    return p
 
 
 with tempfile.TemporaryDirectory() as td:
@@ -378,24 +395,36 @@ with tempfile.TemporaryDirectory() as td:
           (r.stderr or str(rep["degraded"] if rep else None)))
     check("exit 0 with a missing room", r.returncode == 0, str(r.returncode))
 
-    # === case group 6: the weekly note ====================================
-    print("weekly note")
+    # === case group 6: Weekly Goals and the Highlight of the Day ==========
+    # Since 3.0 a Weekly Goal is a task marked `weekly_goal: true` in 07 Planner, up to five a week; the Highlight of
+    # the Day is the Weekly Goal planned on today (Tom, 2026-12-03). A week note from before 3.0 is legacy, read only.
+    print("weekly goals")
     V = TD / "no-week"
     rooms(V)
     rep, r = snap(V)
-    check("no weekly note: weekly_goals.reason is filled",
-          rep["weekly_goals"]["reason"], str(rep["weekly_goals"]))
-    check("no weekly note: highlight.reason is filled",
-          rep["highlight"]["reason"], str(rep["highlight"]))
-    check("no weekly note: degraded names planner_week",
-          "planner_week" in [d["source"] for d in rep["degraded"]],
+    check("no Weekly Goals: weekly_goals.reason is filled",
+          rep["weekly_goals"]["reason"] and rep["weekly_goals"]["items"] == [], str(rep["weekly_goals"]))
+    check("no Weekly Goals: highlight.reason is filled",
+          rep["highlight"]["reason"] and rep["highlight"]["text"] is None, str(rep["highlight"]))
+    check("no Weekly Goals is not a degraded source (no week note is needed any more)",
+          not {"planner_week", "weekly_goals"} & {d["source"] for d in rep["degraded"]},
           str(rep["degraded"]))
-    check("no weekly note: exit is still 0", r.returncode == 0, str(r.returncode))
+    check("no Weekly Goals: exit is still 0", r.returncode == 0, str(r.returncode))
 
     V = TD / "week"
     rooms(V)
     y, w, _ = TODAY.isocalendar()
     week_id = "%04d-W%02d" % (y, w)
+    monday = TODAY - datetime.timedelta(days=TODAY.weekday())
+    other = monday if monday != TODAY else monday + datetime.timedelta(days=1)
+    write(V, "03 My Life/Projects/Garden Shed.md", "---\ntype: project\nstatus: active\n---\n")
+    write(V, "03 My Life/Habits/Morning walk.md", "---\ntype: habit\nstatus: active\n---\n")
+    task(V, "Record episode 3", planned_day=TODAY.isoformat(), weekly_goal=True, linked_note="[[Garden Shed]]")
+    task(V, "Venue review call", planned_day=other.isoformat(), weekly_goal=True, status="done",
+         linked_note="[[Morning walk]]")
+    task(V, "Not a goal", planned_day=TODAY.isoformat())
+    task(V, "Next week's goal", planned_day=(monday + datetime.timedelta(days=8)).isoformat(), weekly_goal=True)
+    # a week note from before 3.0: read as legacy, never counted as a Weekly Goal
     write(V, "07 Planner/Weeks/%s.md" % week_id,
           "---\ntype: planner-week\nweek: %s\n---\n\n"
           "## Weekly priorities\n%s\n"
@@ -404,33 +433,51 @@ with tempfile.TemporaryDirectory() as td:
           "a plain line that is not a priority\n\n"
           "## Daily highlights\n%s\n"
           "| Date | Highlight | Done |\n|---|---|---|\n"
-          "| %s | Record episode 3 | _ |\n"
-          "| %s | Venue review call | Y |\n"
-          % (week_id, LS.PRIORITIES_SENTINEL, LS.HIGHLIGHTS_SENTINEL,
-             TODAY.isoformat(), day(1)))
+          "| %s | An old highlight | Y |\n"
+          % (week_id, LS.PRIORITIES_SENTINEL, LS.HIGHLIGHTS_SENTINEL, TODAY.isoformat()))
     rep, r = snap(V)
     wg = rep["weekly_goals"]
-    check("the checklist reads 2 priorities, 1 done, the plain line ignored",
-          len(wg["items"]) == 2 and wg["done_count"] == 1, str(wg))
-    check("no planner_week degraded entry when the note is there",
-          "planner_week" not in [d["source"] for d in rep["degraded"]],
-          str(rep["degraded"]))
+    check("this week's Weekly Goals are the tasks marked weekly_goal in this week: 2, 1 done",
+          [i["text"] for i in wg["items"]] == sorted(["Record episode 3", "Venue review call"],
+                                                     key=lambda t: (TODAY if t.startswith("Record") else other))
+          and wg["done_count"] == 1 and wg["count"] == 2 and wg["limit"] == 5, str(wg))
+    check("each Weekly Goal says its day and the project or habit it links to",
+          {(i["text"], i["planned_day"], i["linked"], i["linked_type"], i["aligned"]) for i in wg["items"]}
+          == {("Record episode 3", TODAY.isoformat(), "Garden Shed", "project", True),
+              ("Venue review call", other.isoformat(), "Morning walk", "habit", True)}, str(wg["items"]))
+    check("the old priority lines are legacy, read as written, and never Weekly Goals",
+          wg["legacy"] and [p["text"] for p in wg["legacy"]["priorities"]]
+          == ["Ship the explainer video", "Book the sleep lab follow-up"]
+          and wg["legacy"]["note"] == "from before 3.0, read only"
+          and wg["legacy"]["highlights"] == [{"date": TODAY.isoformat(), "text": "An old highlight", "done": True}],
+          str(wg["legacy"]))
     h = rep["highlight"]
-    check("highlight.text is today's row", h["text"] == "Record episode 3", str(h))
-    check("highlight.done is null for the `_` marker", h["done"] is None, str(h))
-    check("recent holds yesterday, marked done",
-          len(h["recent"]) == 1 and h["recent"][0]["done"] is True, str(h["recent"]))
+    check("the Highlight of the Day is the Weekly Goal planned on today",
+          h["text"] == "Record episode 3" and h["done"] is False and h["path"].startswith("07 Planner/"), str(h))
+    check("recent holds the Weekly Goals of earlier days this week",
+          h["recent"] == ([{"date": other.isoformat(), "text": "Venue review call", "done": True}] if other < TODAY else []),
+          str(h["recent"]))
+    check("aligned Weekly Goals raise no finding",
+          "weekly_goal_not_linked" not in [f["id"] for f in rep["findings"]], str(rep["findings"]))
+    r = run(V, "--brief")
+    check("the brief names the Weekly Goals and the Highlight of the Day",
+          ("Weekly Goals %s (2 of 5, 1 done)" % week_id) in r.stdout
+          and "Highlight of the Day: Record episode 3 (open)" in r.stdout
+          and ("From before 3.0: 2 weekly priorities in 07 Planner/Weeks/%s.md (read only)" % week_id) in r.stdout,
+          r.stdout)
+    check("the brief never calls them priorities any more",
+          "Weekly priorities" not in r.stdout and "Daily highlight" not in r.stdout, r.stdout)
 
     V = TD / "week-over-max"
     rooms(V)
-    write(V, "07 Planner/Weeks/%s.md" % week_id,
-          "---\ntype: planner-week\nweek: %s\n---\n\n## Weekly priorities\n%s\n%s\n"
-          % (week_id, LS.PRIORITIES_SENTINEL,
-             "\n".join("- [ ] priority %d" % i for i in range(1, 8))))
+    for i in range(1, 8):
+        task(V, "goal %d" % i, planned_day=TODAY.isoformat(), weekly_goal=True)
     rep, r = snap(V)
-    check("more than the weekly cap is a finding",
-          "weekly_goals_over_max" in [f["id"] for f in rep["findings"]],
-          str(rep["findings"]))
+    ids = [f["id"] for f in rep["findings"]]
+    check("more than five Weekly Goals is a finding", "weekly_goals_over_max" in ids, str(ids))
+    check("two Weekly Goals on one day is a finding: one per workday", "weekly_goals_same_day" in ids, str(ids))
+    check("a Weekly Goal linked to no project or habit is a finding (Align)",
+          ids.count("weekly_goal_not_linked") == 7, str(ids))
 
     # === case group 7: the planner ========================================
     print("planner")
@@ -462,8 +509,8 @@ with tempfile.TemporaryDirectory() as td:
           rep["goals"]["open"] == [] and rep["projects"]["active"] == []
           and rep["key_elements"] == [] and rep["topics"]["hot"] == [],
           json.dumps({"g": rep["goals"]["open"], "p": rep["projects"]["active"]}))
-    check("empty vault: the only degraded source is the missing week note",
-          [d["source"] for d in rep["degraded"]] == ["planner_week"],
+    check("empty vault: nothing is degraded, the week needs no week note any more",
+          [d["source"] for d in rep["degraded"]] == [],
           str(rep["degraded"]))
     check("empty vault: no findings", rep["findings"] == [], str(rep["findings"]))
 
@@ -517,8 +564,8 @@ with tempfile.TemporaryDirectory() as td:
     check("--brief is short enough to read (<= 25 lines)",
           0 < len(lines) <= 25, str(len(lines)))
     check("--brief names the six answers",
-          all(k in r.stdout for k in ("Goals (", "Focus (", "Weekly priorities",
-                                      "Daily highlight", "Key elements (",
+          all(k in r.stdout for k in ("Goals (", "Focus (", "Weekly Goals",
+                                      "Highlight of the Day", "Key elements (",
                                       "Hot topics")), r.stdout)
     check("--brief says whether it is fresh or stale",
           "(fresh)" in r.stdout or "(stale)" in r.stdout, r.stdout)
@@ -711,152 +758,164 @@ with tempfile.TemporaryDirectory() as td:
         check("F: a symlinked VERSION is never read",
               rep["scaffold_version"] == "unknown", str(rep["scaffold_version"]))
 
-    # === case group 15: planner-week.py, the writer ======================
+    # === case group 15: planner-week.py, Weekly Goals on the Planner's task notes ===
+    # It sets or clears ONE frontmatter line, `weekly_goal`, on one task note in 07 Planner, the way ICOR Planner
+    # writes it; `show` reads the week. Nothing writes a week note any more (Tom, 2026-12-03).
     print("planner-week.py")
     V = TD / "pw"
     rooms(V)
-    note = V / "07 Planner/Weeks" / ("%s.md" % week_id)
+    write(V, "03 My Life/Projects/Garden Shed.md", "---\ntype: project\nstatus: active\n---\n")
+    write(V, "03 My Life/Habits/Morning walk.md", "---\ntype: habit\nstatus: active\n---\n")
+    write(V, "04 Notes/Loose idea.md", "---\ntype: idea\n---\n")
+    monday = TODAY - datetime.timedelta(days=TODAY.weekday())
+    wd = [(monday + datetime.timedelta(days=i)).isoformat() for i in range(7)]
 
-    # R3-14: `show` is on the vault's read-only allow-list, so on a vault
-    # without this week's note it must say so and create nothing, not even
-    # the Weeks folder.
     def tree(root):
         return sorted(str(q.relative_to(root)) for q in root.rglob("*"))
+
+    def bytes_of(root):
+        return {str(q.relative_to(root)): q.read_bytes() for q in root.rglob("*") if q.is_file()}
+
+    # show: read-only, on the allow-list, on a folder with no Weekly Goals and no week note
     before_tree = tree(V)
     r = pw(V, "show")
-    check("show on a vault without the week note exits 0 and says so",
-          r.returncode == 0 and "no week note yet" in r.stdout
-          and "no priorities yet" in r.stdout
-          and "no highlights yet" in r.stdout
-          and r.stdout.startswith(week_id), r.stdout + r.stderr)
-    check("show without the week note creates nothing",
-          not note.exists() and tree(V) == before_tree
-          and "OK created" not in r.stdout,
-          "%s\n%s" % (r.stdout, sorted(set(tree(V)) - set(before_tree))))
+    check("show with no Weekly Goals exits 0 and says 0 of 5",
+          r.returncode == 0 and r.stdout.startswith(week_id) and "Weekly Goals: 0 of 5" in r.stdout
+          and ("Highlight of the Day (%s): none" % TODAY.isoformat()) in r.stdout, r.stdout + r.stderr)
+    check("show creates nothing, not even the Weeks folder", tree(V) == before_tree,
+          sorted(set(tree(V)) - set(before_tree)))
 
-    # load() calls ensure(..., quiet=True); quiet means no "OK created" line
-    # ahead of the command's own answer.
-    Vq = TD / "pw-quiet"
-    rooms(Vq)
-    r = pw(Vq, "add-priority", "first of the week")
-    check("ensure(quiet=True) is quiet: add-priority on a new week prints one line",
-          r.returncode == 0 and "OK created" not in r.stdout
-          and r.stdout.strip().splitlines() == [
-              "OK priority added to %s: first of the week" % week_id],
+    t1 = task(V, "Record episode 3", planned_day=TODAY.isoformat(), linked_note="[[Garden Shed]]")
+    t2 = task(V, "Walk five kilometres", planned_day=wd[0] if wd[0] != TODAY.isoformat() else wd[1],
+              linked_note="[[Morning walk]]")
+    t3 = task(V, "Ship the draft", planned_day=wd[4], linked_note=None)
+    t4 = task(V, "Sketch the idea", planned_day=wd[2], linked_note="[[Loose idea]]")
+    t5 = task(V, "Book the venue", key=False)                       # an older note with no weekly_goal key
+    t6 = task(V, "Call the plumber", planned_day=wd[3], linked_note="[[Garden Shed]]")
+    t7 = task(V, "Sixth one", planned_day=wd[5], linked_note="[[Garden Shed]]")
+
+    # set-goal: exactly one line changes, to what the Planner writes
+    before = t1.read_bytes()
+    r = pw(V, "set-goal", "Record episode 3")
+    after = t1.read_bytes()
+    check("set-goal by title says OK, 1 of 5",
+          r.returncode == 0 and ("OK a Weekly Goal in %s (1 of 5): Record episode 3" % week_id) in r.stdout,
           r.stdout + r.stderr)
+    check("set-goal writes `weekly_goal: true`, the Planner's own line",
+          b"\nweekly_goal: true\n" in after and b"weekly_goal: false" not in after, after.decode())
+    check("set-goal changes that one line and no other byte",
+          before.replace(b"weekly_goal: false", b"weekly_goal: true") == after, after.decode())
+    check("a task linked to a project gets no Align warning", "WARN" not in r.stdout, r.stdout)
+    r = pw(V, "set-goal", str(t1.relative_to(V)))
+    check("set-goal by path on a Weekly Goal is OK and writes nothing",
+          r.returncode == 0 and "OK already a Weekly Goal" in r.stdout and t1.read_bytes() == after, r.stdout + r.stderr)
 
-    r = pw(V, "ensure")
-    check("ensure creates the note", r.returncode == 0 and note.is_file(),
-          r.stderr)
-    body = note.read_text(encoding="utf-8")
-    check("ensure writes both sentinels, under Iris's headings",
-          PW.PRIORITIES_SENTINEL in body and PW.HIGHLIGHTS_SENTINEL in body
-          and "## Weekly priorities" in body and "## Daily highlights" in body,
-          body)
-    check("ensure writes type and the ISO week",
-          "type: planner-week" in body and ("week: %s" % week_id) in body, body)
-    before = note.read_bytes()
-    r = pw(V, "ensure")
-    check("ensure is idempotent and never overwrites",
-          r.returncode == 0 and note.read_bytes() == before, r.stdout)
+    r = pw(V, "set-goal", "walk five")
+    check("a task linked to a habit is aligned too", r.returncode == 0 and "WARN" not in r.stdout, r.stdout + r.stderr)
+    r = pw(V, "set-goal", "Ship the draft")
+    check("a task linked to nothing is set, with the unlinked warning",
+          r.returncode == 0 and "WARN it links to no project or habit" in r.stdout
+          and b"weekly_goal: true" in t3.read_bytes(), r.stdout + r.stderr)
+    r = pw(V, "set-goal", "Sketch the idea")
+    check("a task linked to a note that is no project or habit warns too",
+          r.returncode == 0 and "WARN it links to Loose idea, which is not a project or habit" in r.stdout, r.stdout)
+    body5 = t5.read_bytes()
+    r = pw(V, "set-goal", "Book the venue")
+    txt5 = t5.read_text(encoding="utf-8")
+    check("a note without the key gets one line at the end of its frontmatter",
+          r.returncode == 0 and "\nweekly_goal: true\n---\n" in txt5
+          and t5.read_bytes().replace(b"weekly_goal: true\n", b"", 1) == body5, txt5)
+    check("a task with no day yet is set, with the warning to plan it",
+          "WARN it is not planned on a day yet" in r.stdout and ("(5 of 5)" in r.stdout), r.stdout)
 
-    pw(V, "add-priority", "Ship the explainer video")
-    pw(V, "add-priority", "Book the sleep lab follow-up")
-    r = pw(V, "add-priority", "ship the EXPLAINER video")
-    check("a duplicate priority is not added twice",
-          note.read_text(encoding="utf-8").count("Ship the explainer video") == 1,
-          note.read_text(encoding="utf-8"))
-    r = pw(V, "done-priority", "sleep lab")
-    check("done-priority ticks exactly the matching line",
-          "- [x] Book the sleep lab follow-up" in note.read_text(encoding="utf-8")
-          and "- [ ] Ship the explainer video" in note.read_text(encoding="utf-8"),
-          note.read_text(encoding="utf-8"))
-    r = pw(V, "done-priority", "no such thing")
-    check("done-priority on a line that is not there refuses",
-          r.returncode == 1 and "FAIL" in r.stderr, r.stderr + r.stdout)
+    # the limit: five a week, one per workday
+    before7 = t7.read_bytes()
+    r = pw(V, "set-goal", "Sixth one")
+    check("a sixth Weekly Goal is refused, exit 1, nothing written",
+          r.returncode == 1 and "has 5 Weekly Goals already" in r.stderr and t7.read_bytes() == before7,
+          r.stdout + r.stderr)
+    r = pw(V, "set-goal", "Sixth one", "--force")
+    check("--force lets the sixth in, and says it is more than one per workday",
+          r.returncode == 0 and b"weekly_goal: true" in t7.read_bytes() and "WARN" in r.stdout
+          and "more than one per workday" in r.stdout, r.stdout + r.stderr)
 
-    # The second row must stay inside the current ISO week: `day(1)` on a
-    # Monday is the previous week's Sunday, and the row would land in that
-    # week's note instead. Anchor it to this week's Monday; on a Monday
-    # itself take Tuesday, which also exercises a row added for a later day.
-    monday = TODAY - datetime.timedelta(days=TODAY.weekday())
-    other = monday if monday != TODAY else monday + datetime.timedelta(days=1)
-    other_day = other.isoformat()
-    pw(V, "set-highlight", "Record episode 3")
-    pw(V, "set-highlight", "Venue review call", "--date", other_day)
-    txt = note.read_text(encoding="utf-8")
-    newer, older = (("Venue review call", "Record episode 3") if other > TODAY
-                    else ("Record episode 3", "Venue review call"))
-    check("set-highlight writes one row per date, newest on top",
-          txt.count("| %s |" % TODAY.isoformat()) == 1
-          and txt.count("| %s |" % other_day) == 1
-          and txt.index(newer) < txt.index(older), txt)
-    pw(V, "mark-highlight", "Y", "--date", other_day)
-    pw(V, "set-highlight", "Record episode 4")
-    txt = note.read_text(encoding="utf-8")
-    check("set-highlight replaces a day's row in place, keeping the marker",
-          txt.count("| %s |" % TODAY.isoformat()) == 1
-          and "Record episode 3" not in txt and "Record episode 4" in txt, txt)
-    check("mark-highlight writes the check-ins' marker set",
-          ("| %s | Venue review call | Y |" % other_day) in txt, txt)
-    r = pw(V, "mark-highlight", "Q")
-    check("an unknown marker is refused", r.returncode == 1, r.stderr)
-    r = pw(V, "set-highlight", "out of range", "--date", day(40),
-           "--week", week_id)
-    check("a date outside the named week is refused", r.returncode == 1,
-          r.stderr)
+    # clear-goal
+    r = pw(V, "clear-goal", "Sixth one")
+    check("clear-goal writes `weekly_goal: false`, the line the Planner writes, and only that",
+          r.returncode == 0 and "OK no longer a Weekly Goal: Sixth one" in r.stdout and t7.read_bytes() == before7,
+          r.stdout + r.stderr)
+    r = pw(V, "clear-goal", "Sixth one")
+    check("clear-goal on a task that is no Weekly Goal is OK and writes nothing",
+          r.returncode == 0 and "OK already not a Weekly Goal" in r.stdout and t7.read_bytes() == before7, r.stdout)
 
-    # the reader and the writer agree on the same file
+    # show reads what set-goal wrote
+    r = pw(V, "show")
+    out = r.stdout
+    check("show counts the week's Weekly Goals against five", "Weekly Goals: 5 of 5" in out, out)
+    check("show gives each its day, its title and the project or habit it links to",
+          ("Record episode 3  -> Garden Shed (project)" in out) and ("Walk five kilometres  -> Morning walk (habit)" in out)
+          and ("Ship the draft  -> not linked" in out) and ("Sketch the idea  -> not linked (Loose idea is not a project or habit)" in out)
+          and ("not planned on a day yet  Book the venue" in out), out)
+    check("show names today's Highlight: the Weekly Goal planned on today",
+          ("Highlight of the Day (%s): Record episode 3" % TODAY.isoformat()) in out, out)
+    t1.write_bytes(t1.read_bytes().replace(b"status: open", b"status: done"))
+    out = pw(V, "show").stdout
+    check("show marks a done Weekly Goal and a done Highlight",
+          "[x] %s %s  Record episode 3" % (TODAY.strftime("%a"), TODAY.isoformat()) in out
+          and ("Highlight of the Day (%s): Record episode 3 (done)" % TODAY.isoformat()) in out, out)
     rep, _r = snap(V)
     check("life-snapshot reads what planner-week wrote",
-          len(rep["weekly_goals"]["items"]) == 2
-          and rep["weekly_goals"]["done_count"] == 1
-          and rep["highlight"]["text"] == "Record episode 4", str(rep["highlight"]))
+          rep["weekly_goals"]["count"] == 5 and rep["weekly_goals"]["done_count"] == 1
+          and rep["highlight"]["text"] == "Record episode 3" and rep["highlight"]["done"] is True
+          and sum(1 for f in rep["findings"] if f["id"] == "weekly_goal_not_linked") == 3, str(rep["weekly_goals"]))
 
-    # Axon 10.1: a plain line under the sentinel is not a priority and is
-    # untouched by the next write.
-    V = TD / "pw-plain"
-    rooms(V)
+    # what the tool refuses
+    r = pw(V, "set-goal", "04 Notes/Loose idea.md")
+    check("a note outside 07 Planner is refused", r.returncode == 1 and "is not in 07 Planner/" in r.stderr, r.stderr)
+    write(V, "07 Planner/README.md", "---\ntype: folder-readme\n---\nThe Planner's folder.\n")
+    r = pw(V, "set-goal", "07 Planner/README.md")
+    check("a note in 07 Planner that is no task is refused", r.returncode == 1 and "is not a task" in r.stderr, r.stderr)
+    task(V, "Ship the draft v2", planned_day=wd[4])
+    r = pw(V, "set-goal", "ship the")
+    check("words that match two open tasks are refused, with both paths",
+          r.returncode == 1 and "matches 2 tasks" in r.stderr, r.stderr)
+    r = pw(V, "set-goal", "no such task at all")
+    check("words that match no task are refused", r.returncode == 1 and "no task" in r.stderr, r.stderr)
+    snapshot_bytes = bytes_of(V)
+    for gone in ("ensure", "add-priority", "done-priority", "set-highlight", "mark-highlight"):
+        r = pw(V, gone, "x")
+        check("`%s` is gone since 3.0: exit 1, nothing written" % gone,
+              r.returncode == 1 and "gone since 3.0" in r.stderr and bytes_of(V) == snapshot_bytes, r.stderr)
+
+    # a CRLF task note stays CRLF
+    tc = task(V, "A CRLF task", planned_day=wd[6], eol="\r\n", folder="Todoist")
+    pw(V, "clear-goal", "Walk five kilometres")
+    r = pw(V, "set-goal", "A CRLF task")
+    raw = tc.read_bytes()
+    check("CRLF: set-goal writes `weekly_goal: true` and not one lone LF",
+          r.returncode == 0 and b"\r\nweekly_goal: true\r\n" in raw and raw.count(b"\n") == raw.count(b"\r\n"),
+          repr(raw[:200]) + r.stdout + r.stderr)
+
+    # the week note from before 3.0: shown as legacy, never written
     note = V / "07 Planner/Weeks" / ("%s.md" % week_id)
     note.parent.mkdir(parents=True, exist_ok=True)
     note.write_text("---\ntype: planner-week\nweek: %s\n---\n\n"
-                    "## Weekly priorities\n%s\n- [ ] one\n"
-                    "a plain line that is not a priority\n"
-                    % (week_id, PW.PRIORITIES_SENTINEL), encoding="utf-8")
-    pw(V, "add-priority", "two")
-    txt = note.read_text(encoding="utf-8")
-    check("the plain line survives a write, byte for byte",
-          "a plain line that is not a priority" in txt, txt)
-    rep, _r = snap(V)
-    check("and the reader counts 2, not 3",
-          len(rep["weekly_goals"]["items"]) == 2, str(rep["weekly_goals"]))
-
-    # Axon 10.1: the CRLF case.
-    V = TD / "pw-crlf"
-    rooms(V)
-    note = V / "07 Planner/Weeks" / ("%s.md" % week_id)
-    note.parent.mkdir(parents=True, exist_ok=True)
-    crlf = ("---\r\ntype: planner-week\r\nweek: %s\r\n---\r\n\r\n"
-            "## Weekly priorities\r\n%s\r\n- [ ] one\r\n\r\n"
-            "## Daily highlights\r\n%s\r\n"
-            "| Date | Highlight | Done |\r\n|---|---|---|\r\n"
-            % (week_id, PW.PRIORITIES_SENTINEL, PW.HIGHLIGHTS_SENTINEL))
-    note.write_bytes(crlf.encode("utf-8"))
-    pw(V, "set-highlight", "a CRLF highlight")
-    pw(V, "add-priority", "two")
-    raw = note.read_bytes()
-    check("CRLF: not one lone LF was introduced",
-          raw.count(b"\n") == raw.count(b"\r\n"),
-          "%d LF, %d CRLF" % (raw.count(b"\n"), raw.count(b"\r\n")))
-    check("CRLF: the added lines are there",
-          b"- [ ] two" in raw and b"a CRLF highlight" in raw, str(raw[:80]))
-    rep, _r = snap(V)
-    check("CRLF: the reader still reads it",
-          rep["highlight"]["text"] == "a CRLF highlight", str(rep["highlight"]))
-
-    r = pw(V, "add-priority", "rotate " + "sk" + "_live_" + "C" * 26)
-    check("planner-week refuses a secret-shaped priority",
-          r.returncode == 1 and "secret-shaped" in r.stderr, r.stderr)
+                    "## Weekly priorities\n%s\n- [x] An old priority\n- [ ] rotate %s\n"
+                    "a plain line that is not a priority\n\n"
+                    "## Daily highlights\n%s\n| Date | Highlight | Done |\n|---|---|---|\n| %s | An old highlight | Y |\n"
+                    % (week_id, PW.PRIORITIES_SENTINEL, "sk" + "_live_" + "C" * 26, PW.HIGHLIGHTS_SENTINEL,
+                       TODAY.isoformat()), encoding="utf-8")
+    week_before = note.read_bytes()
+    out = pw(V, "show").stdout
+    check("show lists an old week note's lines as from before 3.0",
+          ("from before 3.0 (07 Planner/Weeks/%s.md, read only):" % week_id) in out
+          and "priority [x] An old priority" in out
+          and ("highlight %s  An old highlight  Y" % TODAY.isoformat()) in out
+          and "a plain line" not in out, out)
+    check("show never prints a secret-shaped old line", "sk_live_" not in out and "secret-shaped" in out, out)
+    pw(V, "set-goal", "Sixth one", "--force")
+    pw(V, "clear-goal", "Sixth one")
+    check("nothing writes the week note any more", note.read_bytes() == week_before)
 
     # === case group 16: set-property.py, the closed set ==================
     print("set-property.py")

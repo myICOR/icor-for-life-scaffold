@@ -11,8 +11,8 @@ The life scripts. Run from the folder's root with `python3 _System/Tools/<script
 | `set-property.py` | sets or removes one property on one note, within the schema |
 | `stamp-processed.py` | stamps an Inbox capture or a document note as processed and archives the capture (never a scratchpad) |
 | `tidy-markdown.py` | tidies notes for Obsidian: no blank first line or title heading (`tops`, dry run first, backed up), one paragraph per line (`unwrap`, `check`) |
-| `life-snapshot.py` | goals, focus projects, the week's priorities, today's highlight, Key Elements, active habits with their last check-in, active topics |
-| `planner-week.py` | this week's priorities and daily highlight; `show` also lists the week's habit check-ins |
+| `life-snapshot.py` | goals, focus projects, the week's Weekly Goals, today's Highlight, Key Elements, active habits with their last check-in, active topics |
+| `planner-week.py` | the week's Weekly Goals (tasks with `weekly_goal`, up to five, one per workday) and today's Highlight, the Weekly Goal planned on today: `show` lists them with their day and the project or habit each links to, and the week's habit check-ins; `set-goal "<task>"` and `clear-goal "<task>"` change only the `weekly_goal` line of one task note in `07 Planner/`, the way ICOR Planner writes it (a sixth is refused without `--force`, a task linked to no project or habit gets a warning); a week note's priorities from before 3.0 are shown, never written |
 | `check-quality.py` | links, required and invented fields, allowed values, orphans, waiting captures |
 | `link-dates-to-daily-notes.py` | turns written dates into links to that day's note |
 | `new-base.py` | writes the Bases table view for a collection; also the schema reader the other scripts use |
