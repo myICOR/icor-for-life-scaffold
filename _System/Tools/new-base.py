@@ -343,8 +343,20 @@ def _schema(root):
 
 
 def gl002_fields(root):
+    # A type's own fields, the ones every note has (`common`) and the ones any type may carry when they apply
+    # (`shared`: `from`, the note an object was made in). A schema from before `shared` has none.
     s = _schema(root)
-    return {t: set(v["fields"]) | set(s["common"]) for t, v in s["types"].items()}
+    return {t: set(v["fields"]) | set(s["common"]) | set(s.get("shared") or []) for t, v in s["types"].items()}
+
+
+def shared_fields(root):
+    """The fields any type may carry without listing them (`shared` in the schema): `from`."""
+    return set(_schema(root).get("shared") or [])
+
+
+def quick_fields(root):
+    """Per type, the fields shown while writing (`quick` in the schema), in order; a type without one is left out."""
+    return {t: list(v["quick"]) for t, v in _schema(root)["types"].items() if v.get("quick")}
 
 
 def gl002_required(root):

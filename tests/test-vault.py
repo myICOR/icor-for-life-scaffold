@@ -98,6 +98,31 @@ for t_, spec in schema["types"].items():
             check(f"{t_}: optional_when {f} keys on a field with those values", set(vals) <= set(spec["values"].get(cf, [])), (cf, vals))
     for f, labels in (spec.get("labels") or {}).items():
         check(f"{t_}: a label for every value of {f}", set(labels) == set(spec["values"].get(f, [])), labels)
+# --- inline objects (Tom, 2026-12-04): the journal's title, the fields shown while writing, the note it was made in ----
+for t_, spec in schema["types"].items():
+    q = spec.get("quick")
+    if q is None:
+        continue
+    check(f"{t_}: quick names one to three of its own fields", isinstance(q, list) and 1 <= len(q) <= 3
+          and len(set(q)) == len(q) and set(q) <= set(spec["fields"]) and "type" not in q, q)
+made = sorted(t_ for t_, s in schema["types"].items() if s["owner"] == "you" and s["folder"] and t_ not in ("scratchpad", "capture"))
+check("every type a person makes has its quick list", all(schema["types"][t_].get("quick") for t_ in made),
+      [t_ for t_ in made if not schema["types"][t_].get("quick")])
+check("the mockup's quick lists: journal, meeting, project, note, person",
+      [schema["types"][t_].get("quick") for t_ in ("journal", "meeting", "project", "note", "person")]
+      == [["key_element", "linked_people", "journal_type"], ["people", "projects"], ["goal", "key_elements"],
+          ["projects", "topics"], ["companies", "relation"]])
+check("journal: title is an optional field, the first", schema["types"]["journal"]["fields"][0] == "title"
+      and "title" not in schema["types"]["journal"]["required"], schema["types"]["journal"]["fields"])
+check("the journal template has title", re.search(r"^title:", (ROOT / "_System/Templates/journal.md").read_text(encoding="utf-8"), re.M) is not None)
+check("from is shared by every type, and no type lists it", schema.get("shared") == ["from"]
+      and not [t_ for t_, s in schema["types"].items() if "from" in s["fields"]], schema.get("shared"))
+check("from is in no template (ICOR Objects writes it)",
+      not [p.name for p in (ROOT / "_System/Templates").glob("*.md") if re.search(r"^from:", p.read_text(encoding="utf-8"), re.M)])
+check("the schema says what quick and shared are", "`quick`" in schema["$comment"] and "`shared`" in schema["$comment"])
+_ag = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
+check("AGENTS.md: a line the person turns into an object is their own change in the daily note", "inline objects" in _ag and "not the AI writing in the daily note" in _ag)
+check("AGENTS.md: says what quick and from are", "`quick`" in _ag and "`from`" in _ag)
 j = schema["types"]["journal"]
 check("journal: pinned is an optional field", "pinned" in j["fields"] and "pinned" not in j["required"], j["fields"])
 ptypes = json.loads((ROOT / ".obsidian/types.json").read_text())["types"]

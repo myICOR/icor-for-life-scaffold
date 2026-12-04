@@ -1,5 +1,6 @@
 ---
 type: journal
+title: 
 date: {{date}}
 journal_type: 
 created: {{date}}

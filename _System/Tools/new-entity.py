@@ -4,6 +4,7 @@
 Usage:
   new-entity.py <type> "<Title>" [--link "[[Target]]"]...
   new-entity.py journal "<Title>" --journal-type thought --original "..."
+  new-entity.py <type> "<Title>" --from "[[2026-12-04]]"
   new-entity.py --list
   new-entity.py <type> "<Title>" --root <vault-root>
 
@@ -30,6 +31,12 @@ Guards (GL-1005: a rule a machine can check is a check, not a sentence):
   - `note` without at least one of projects / key_elements / topics is
     refused (GL-1007: a note that links to nothing failed the Capturing
     Beast and should not exist)
+  - a --from whose note does not exist, or names more than one, is
+    refused: `from` links to the note the object was made in (a line of
+    a daily note), and is written for every type, the schema's `shared`
+  - a journal entry's title is the person's line, word for word: it fills
+    `title` and names the file by its slug, so it may hold a colon or a
+    question mark that a file name cannot
   - `project` without a goal is refused (GL-1002: no project without a
     goal)
   - a --set names a field GL-1002 does not declare for this type, or a
@@ -371,6 +378,8 @@ def main():
                     help='a note to link, "[[Target]]" or Target; repeatable')
     ap.add_argument("--set", action="append", default=[], metavar="FIELD=VALUE",
                     dest="sets", help="fill a scalar field, e.g. --set note_type=outline")
+    ap.add_argument("--from", dest="made_from", metavar="NOTE",
+                    help='the note it was made in, "[[2026-12-04]]"; fills `from` (any type)')
     ap.add_argument("--list", action="store_true", help="show the types and their folders")
     ap.add_argument("--root", default=None)
     # journal only: new-entity.py hands these straight to new-journal-entry.py
@@ -396,14 +405,32 @@ def main():
     title = a.title.strip()
     if not title:
         fail("empty title")
-    bad = sorted(set(title) & BAD_TITLE_CHARS)
+    # A journal entry is named by its slug, and its title is the person's line word for word (`title`), so a colon
+    # or a question mark in it is theirs to keep. Every other type is named by its title.
+    bad = sorted(set(title) & BAD_TITLE_CHARS) if a.type != "journal" else []
+    if a.type == "journal" and "\n" in title:
+        fail("a journal entry's title is one line")
     if bad:
         fail("title breaks the naming rule: %s cannot be in a note name (%r)"
              % (" ".join(repr(c) for c in bad), title))
-    if title != a.title or title.startswith(".") or title.endswith("."):
+    if title != a.title or (a.type != "journal" and (title.startswith(".") or title.endswith("."))):
         fail("title breaks the naming rule: no leading or trailing space or dot (%r)" % a.title)
-    if title.lower().endswith(".md"):
+    if a.type != "journal" and title.lower().endswith(".md"):
         fail("title breaks the naming rule: give the title, not the filename (%r)" % title)
+
+    # --from: the note this object was made in, resolved like a --link before anything is written.
+    made_from = None
+    if a.made_from is not None:
+        name = link_target(a.made_from)
+        if not name:
+            fail("empty --from")
+        hits = find_note(root, name)
+        if not hits:
+            fail("--from note does not exist: [[%s]] (it names the note the object was made in)" % name)
+        if len(hits) > 1:
+            fail("--from [[%s]] matches %d notes: %s"
+                 % (name, len(hits), ", ".join(str(h.relative_to(root)) for h in hits)))
+        made_from = "[[%s]]" % hits[0].stem
 
     journal_only = {"--journal-type": a.journal_type, "--original": a.original,
                     "--date": a.date, "--format": a.format}
@@ -429,7 +456,9 @@ def main():
                 "--root", str(root),
                 "--date", a.date or datetime.date.today().isoformat(),
                 "--slug", slug, "--journal-type", a.journal_type,
-                "--original", a.original]
+                "--original", a.original, "--title", title]
+        if made_from:
+            argv += ["--from", made_from]
         if a.format:
             argv += ["--format", a.format]
         return subprocess.run(argv).returncode
@@ -499,6 +528,8 @@ def main():
             fail("--set takes FIELD=VALUE, got %r" % pair)
         field, value = pair.split("=", 1)
         field, value = field.strip(), value.strip()
+        if field == "from":
+            fail("`from` is the note the object was made in; use --from \"[[<note>]]\", not --set")
         if field not in declared:
             fail("%r is not a field in the schema for type %r; declared: %s"
                  % (field, a.type, ", ".join(sorted(declared))))
@@ -538,6 +569,15 @@ def main():
         text = text.replace(line, render_set(field, line, value), 1)
 
     text = prune_by_note_type(text, read_frontmatter(text).get("note_type", ""))
+
+    # `from` is a shared field: no template carries it, so its line goes at the end of the properties.
+    if made_from:
+        end = text.find("\n---\n", 4) if text.startswith("---\n") else -1
+        if end == -1:
+            fail("Templates/%s.md has no properties to add `from` to" % a.type)
+        if template_line(text, "from") is not None:
+            fail("Templates/%s.md has a `from` line of its own; leave it out, --from writes it" % a.type)
+        text = text[:end] + "\nfrom: %s" % json.dumps(made_from, ensure_ascii=False) + text[end:]
 
     # Every field GL-1002 marks required for this type must now carry a
     # value. Some arrive from the template (a project's status), some from

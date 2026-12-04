@@ -110,6 +110,7 @@ Never make a new folder next to the numbered folders. In Obsidian the Objects pl
 
 - **No H1 title.** Obsidian shows the file name as the note's title, so a note starts right after its properties: with its first section or its first words. No blank line first, no `# Title`.
 - **Never hard-wrap Markdown here: one paragraph per line.** Obsidian shows every newline as a break, so a paragraph or a list item stays on one line, however long. `_System/Tools/tidy-markdown.py check` finds wrapped ones.
+- **The fields shown while writing, and where an object came from.** A type's `quick` in the schema lists the two or three fields ICOR Objects shows on an object made inline in a note; the rest stay in the Properties panel. An object made from a line of a note links that note in `from`, which any type may carry (`shared` in the schema); a journal entry keeps that line, word for word, in `title`. ICOR Objects writes both; `new-entity.py --from "[[<note>]]"` does the same.
 
 ## What's core, what's optional
 
@@ -154,7 +155,7 @@ In Obsidian, the **ICOR Objects** plugin enforces the same schema for the person
 - `.obsidian/`: the person's Obsidian settings, plugins and theme.
 - `.icor-for-life/`: this computer's machine files and `.env` (API keys). Never read `.env` out loud or copy it.
 - `07 Planner/`: the Planner plugin's notes.
-- `01 Daily Notes/`: read it, never write in it.
+- `01 Daily Notes/`: read it, never write in it. A line the person turns into an object themselves (with ICOR Objects' inline objects) becomes an embed or a link in their daily note: that is the person's own change, not the AI writing in the daily note.
 - `09 AI/Log/`: add today's entries; never change an earlier one.
 - `AboutMe.md`: the person's own page, read-only. Read it and take it into account; never write it, even when asked to: tell the person what to add and let them write it. What you learn about how they like you to work goes in `09 AI/Memory.md`.
 - The top folder: nothing new goes there (see "Where files go").

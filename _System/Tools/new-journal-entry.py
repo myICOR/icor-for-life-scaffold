@@ -4,6 +4,10 @@
 Usage:
   new-journal-entry.py --date 2026-08-27 --slug morning-run-in-the-rain \
       --journal-type thought --original "the user's exact words"
+  ... --title "Morning run in the rain" --from "[[2026-08-27]]"
+
+`--title` fills the entry's `title` (the line it was made from, word for
+word); `--from` fills `from`, the link to the note it was made in.
 
 Deterministic parts owned here: path (YYYY/MM/), filename, frontmatter
 skeleton per GL-1002, the Original Text section written verbatim.
@@ -11,7 +15,7 @@ Judgement parts NOT here: choosing the journal_type (GL-1003 teaches the
 four), the expansion and the connections; the model adds those to the
 created file afterwards.
 """
-import argparse, datetime, importlib.util, re, sys
+import argparse, datetime, importlib.util, json, re, sys
 from pathlib import Path
 
 # NO BYTECODE IN THE TREE WE ARE POINTED AT. This script importlib-loads a
@@ -50,6 +54,8 @@ ap.add_argument("--slug", required=True)
 ap.add_argument("--journal-type", required=True)
 ap.add_argument("--format", help="how the entry arrived; absent = text")
 ap.add_argument("--original", required=True)
+ap.add_argument("--title", help="the entry's title, word for word (the line it was made from); fills `title`")
+ap.add_argument("--from", dest="made_from", help='the note it was made in, as a wikilink ("[[2026-08-27]]"); fills `from`')
 ap.add_argument("--root", help="operate on another scaffold root (new-entity.py and the red tests pass it)")
 ap.add_argument("--mtime-from", help="source file whose modification time this entry must carry (imports: ALWAYS pass it; recency surfaces read filesystem mtime)")
 a = ap.parse_args()
@@ -67,12 +73,20 @@ if a.format is not None and a.format not in FORMATS:
     sys.exit(f"FAIL format must be one of {sorted(FORMATS)}")
 if not a.original.strip():
     sys.exit("FAIL empty --original; the user's words are required")
+if a.title is not None and (not a.title.strip() or "\n" in a.title):
+    sys.exit("FAIL --title is one line of words, not empty")
+if a.made_from is not None and not re.fullmatch(r"\[\[[^\[\]\n]+\]\]", a.made_from.strip()):
+    sys.exit(f"FAIL --from is a wikilink to the note it was made in, like \"[[2026-08-27]]\": {a.made_from}")
 
 dest = ROOT / "02 Journal" / f"{d:%Y}" / f"{d:%m}" / f"{d}_{a.slug}.md"
 if dest.exists():
     sys.exit(f"FAIL entry already exists: {dest}")
 dest.parent.mkdir(parents=True, exist_ok=True)
 format_line = f"format: {a.format}\n" if a.format else ""
+# The title is the person's line word for word, so it is written as a JSON string, which YAML reads as the same
+# string whatever it holds (a colon, a #, quotes). `from` is a wikilink, double-quoted like every link value.
+title_line = f"title: {json.dumps(a.title, ensure_ascii=False)}\n" if a.title is not None else ""
+from_line = f"from: {json.dumps(a.made_from.strip(), ensure_ascii=False)}\n" if a.made_from else ""
 # a.original lands EXACTLY as the member said it. Until 2026-09-15 it was
 # written through .strip(), which quietly ate a deliberate leading indent or
 # a trailing blank line out of the one section GL-1003 calls sacred (Brian
@@ -80,13 +94,13 @@ format_line = f"format: {a.format}\n" if a.format else ""
 # where it is asking a question rather than changing the text.
 noteio.write_note(dest, f"""---
 type: journal
-date: {d}
+{title_line}date: {d}
 journal_type: {a.journal_type}
 {format_line}created: {d}
 linked_people: []
 linked_topics: []
 linked_projects: []
----
+{from_line}---
 ## Original Text
 
 {a.original}

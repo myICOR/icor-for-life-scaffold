@@ -9,6 +9,14 @@ where it went.
 preinstalled and turned on again. The AI team's room is gone: agents live outside the folder and learn it from
 `AGENTS.md`, the skills and the schema.
 
+### Inline objects: the schema for objects made while writing (2026-12-04)
+
+- **A line of a note becomes an object, and the schema knows it.** ICOR Objects' inline objects turn a line of the daily note into an object (a journal entry, a project, a person, a meeting…) where the person writes; the line stays theirs and becomes an embed or a link in the note (Tom, 2026-12-04). AGENTS.md says that this is the person's own change in their daily note, not the AI writing in it.
+- **The journal has a `title`.** The line an entry was made from, word for word, in the new optional `title` field (first in the journal's fields, and in the journal template). `new-entity.py journal` fills it from the title it is given, which may keep a colon or a question mark, since the file is named by its slug; `new-journal-entry.py` takes `--title`.
+- **Each type names the fields shown while writing.** A type's `quick` lists two or three of its fields, the ones ICOR Objects shows on an object made inline: the journal its Key Element, people and journal type; a meeting its people and projects; a project its goal and Key Elements; a note its projects and topics; a person their companies and relation; and every other type a person makes its own two or three. `check-quality.py` reports a `quick` field the type does not have.
+- **`from`: the note an object was made in.** The schema's new `shared` names the fields any type may carry without listing them; `from`, a link to the note the object was made in, is the first. ICOR Objects writes it; `new-entity.py --from "[[<note>]]"` and `new-journal-entry.py --from` do the same, and `set-property.py` sets it on any type. `check-quality.py` accepts it everywhere and reports one that is not a single link (and, like any link, one whose note is gone).
+- **`migrate-to-3.py` adds none of it.** A folder whose schema lacks `from`, the journal's `title` or the `quick` lists is told so, in the dry run and the live run; its schema stays as it is, and the shipped one waits beside it as `schema.json.update` (the journal template as `journal.md.update`).
+
 ### Weekly Goals replace weekly priorities (2026-12-03)
 
 - **The week is planned with Weekly Goals, the ICOR way.** A Weekly Goal is a task, already linked to the project or habit it moves (and so to a Goal), marked `weekly_goal: true` on its task note: up to five a week, one per workday, and they are the week's highest priorities. The Highlight of the Day is the Weekly Goal planned on today. PEA (Plan, Execute, Align) replaces priority labels. There are no separate weekly priorities and no free-text highlight any more, and a Weekly Goal does not repeat its goal or project: its task links to them (ICOR Journey lessons 29 and 44; Tom, 2026-12-03). ICOR Planner 1.10.0 and later work this way.
