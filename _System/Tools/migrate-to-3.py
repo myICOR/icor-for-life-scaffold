@@ -408,7 +408,12 @@ def main():
     copy_tree(plan, NEW / "06 Sources", at(old, "06 Sources"), "06 Sources (README, Web Clipper template, Readwise, Sources.base)")
     copy_tree(plan, NEW / "08 Workbench", old / "08 Workbench", "08 Workbench (where you work)")
     copy_tree(plan, NEW / "09 AI", old / "09 AI", "09 AI (your AI's skills, memory, log and weekly reviews)")
-    if not (old / "AboutMe.md").exists():
+    # an ICOR Objects older than 0.10.1 (28 Nov 2026) moved a top-level AboutMe.md into the Inbox; it goes back home
+    strayed = at(old, "00 Inbox") / "AboutMe.md"
+    if not (old / "AboutMe.md").exists() and strayed.is_file():
+        plan.do(f"AboutMe.md back to the top folder (an older ICOR Objects had moved it to {strayed.parent.name})",
+                lambda: shutil.move(str(strayed), str(old / "AboutMe.md")))
+    elif not (old / "AboutMe.md").exists():
         plan.do("AboutMe.md (who you are, for your AI: fill it in)", lambda: shutil.copy2(NEW / "AboutMe.md", old / "AboutMe.md"))
     # 3. how any AI reads the folder
     if team:

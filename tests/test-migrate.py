@@ -158,6 +158,16 @@ def cases(tmp: Path):
     r = run(v, "--live")
     check("a second run leaves it alone", "already" in r.stdout + r.stderr and (v / "AboutMe.md").read_text() == "me\n", r.stdout + r.stderr)
 
+    print("an AboutMe.md that an older ICOR Objects moved into the Inbox goes back to the top folder")
+    v = tmp / "aboutme-inbox"
+    vault_30(v)
+    write(v, "01 Inbox/AboutMe.md", "my own page\n")
+    r = run(v, "--live")
+    check("the stray AboutMe.md is back at the top, the person's words unchanged",
+          r.returncode == 0 and (v / "AboutMe.md").read_text() == "my own page\n"
+          and not (v / "00 Inbox/AboutMe.md").exists() and not (v / "01 Inbox/AboutMe.md").exists(), r.stdout + r.stderr)
+    check("no empty template is put beside it", not list(v.glob("AboutMe.md.*")))
+
     print("a run that stopped part way is finished by the next one")
     v = tmp / "resumed"
     vault_30(v)
