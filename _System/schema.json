@@ -1311,7 +1311,7 @@
     },
     "conversation": {
       "label": "Conversation",
-      "description": "One conversation with the AI: a bot's day (one note a day, linked to the bot) or a saved chat. The bot, the notes it was asked about and the notes it worked on are links. Written by ICOR Holista AI as the conversation goes.",
+      "description": "One conversation with the AI: a bot's day (one note a day, linked to the bot) or a saved chat. The bot, the notes it was asked about and the notes it worked on are links. Written by ICOR Holista AI as the conversation goes. A nested session of a bot has its name in `session` and the conversation it was started from in `parent`; a group session has its bots in `bots`.",
       "folder": "09 AI/Conversations",
       "template": null,
       "icon": "messages-square",
@@ -1326,13 +1326,24 @@
         "bot",
         "provider",
         "source",
-        "session_ids"
+        "session_ids",
+        "session",
+        "parent",
+        "bots"
       ],
       "values": {},
       "links": {
         "bot": {
           "to": "bot",
           "many": false
+        },
+        "parent": {
+          "to": "conversation",
+          "many": false
+        },
+        "bots": {
+          "to": "bot",
+          "many": true
         }
       },
       "path": "YYYY/MM/YYYY-MM-DD <name>.md"

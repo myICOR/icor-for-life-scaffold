@@ -9,6 +9,10 @@ where it went.
 preinstalled and turned on again. The AI team's room is gone: agents live outside the folder and learn it from
 `AGENTS.md`, the skills and the schema.
 
+### Nested and group sessions in conversations (2026-12-04)
+
+- **A conversation knows its session.** A bot's nested session (a named conversation for one narrower job, with the bot's memory) keeps its name in the conversation's new `session` field and the conversation it was started from in `parent` (a link to a conversation); a group session (one conversation with several bots, each answering from its own note) keeps its bots in `bots` (links to bots). ICOR Holista AI 1.8 writes them (Tom, 2026-12-03: a bot is a profile, a session a conversation that loads it). AGENTS.md says where these notes are.
+
 ### Inline objects: the schema for objects made while writing (2026-12-04)
 
 - **A line of a note becomes an object, and the schema knows it.** ICOR Objects' inline objects turn a line of the daily note into an object (a journal entry, a project, a person, a meeting…) where the person writes; the line stays theirs and becomes an embed or a link in the note (Tom, 2026-12-04). AGENTS.md says that this is the person's own change in their daily note, not the AI writing in it.
