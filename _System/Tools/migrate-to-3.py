@@ -250,6 +250,36 @@ def schema_colours(plan, old: Path):
     plan.do("_System/schema.json learns " + "; ".join(changes) + " (added only)", apply)
 
 
+def schema_inline_report(plan, old: Path):
+    """Inline objects (4 December 2026) read three things from the schema: the journal's `title`, a `quick` list per type
+    (the fields shown while writing) and the shared `from` (the note an object was made in). A schema without them is
+    only reported, never changed: they are the person's to take from schema.json.update, and so is the journal
+    template's `title:` line."""
+    mine_p, ship_p = old / "_System/schema.json", NEW / "_System/schema.json"
+    if not mine_p.is_file() or not ship_p.is_file():
+        return
+    try:
+        mine, ship = json.loads(mine_p.read_text(encoding="utf-8")), json.loads(ship_p.read_text(encoding="utf-8"))
+    except (ValueError, OSError):
+        return
+    types = mine.get("types") if isinstance(mine.get("types"), dict) else {}
+    lacks = []
+    if "from" in (ship.get("shared") or []) and "from" not in (mine.get("shared") or []):
+        lacks.append("the shared field `from`")
+    journal = types.get("journal") if isinstance(types.get("journal"), dict) else None
+    if journal is not None and "title" in ship.get("types", {}).get("journal", {}).get("fields", []) \
+            and "title" not in (journal.get("fields") or []):
+        lacks.append("the journal's `title`")
+    no_quick = sorted(k for k, v in types.items() if isinstance(v, dict) and "quick" not in v
+                      and (ship.get("types", {}).get(k) or {}).get("quick"))
+    if no_quick:
+        lacks.append("a `quick` list for " + ", ".join(no_quick))
+    if lacks:
+        plan.note("Inline objects (ICOR Objects) read " + "; ".join(lacks) + ", which your _System/schema.json does not have "
+                  "yet. Nothing was added: compare it with _System/schema.json.update (and the journal template with "
+                  "journal.md.update) and take them over when you like.")
+
+
 def habit_logs(plan, old: Path):
     """A habit's check-ins live in the habit note (Tom, 2026-12-03): each old `07 Planner/Habits/<Name> log.md` gives its
     rows to its habit's Check-ins table (no date twice, notes kept, newest first; the section is added at the end when
@@ -392,6 +422,7 @@ def main():
     # 0. the folders follow the ICOR stages, and the schema learns the colours of 2 December 2026
     rename_stages(plan, old)
     schema_colours(plan, old)
+    schema_inline_report(plan, old)
     # 0b. a habit's check-ins move from its old 07 Planner/Habits log into the habit note (2026-12-03)
     habit_logs(plan, old)
     # 1. what every device needs; the skills moved from _System/Skills to 09 AI/Skills (2026-11-28), with any change of yours

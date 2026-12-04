@@ -523,6 +523,17 @@ def run(root):
         findings.append({"metric": metric, "severity": None,
                          "path": path, "message": message, "action": action})
 
+    # --- the fields a type shows while writing (`quick`) are its own -----------
+    # ICOR Objects shows them on an object made inline in a note; a name that is
+    # not one of the type's fields would show a row nothing reads.
+    for t, quick in sorted(new_base.quick_fields(root).items()):
+        for field in quick:
+            if field not in declared.get(t, set()) or field == "type":
+                values["invented_fields"] += 1
+                add("invented_fields", "_System/schema.json",
+                    "`quick` of type `%s` names `%s`, which is not one of its fields." % (t, field),
+                    "Name one of the type's fields in its `quick`, or add the field to the type first.")
+
     # Backlinks over the WHOLE vault: a link from a Workstream or a Planner
     # note counts. A note that links to itself is not linked to.
     linked_to = set()
@@ -608,6 +619,19 @@ def run(root):
                         "`%s` is not a %s field for type `%s`." % (field, gl(t), t),
                         "Rename it to the %s field that means this, or "
                         "add it to %s first and then use it." % (gl(t), gl(t)))
+
+        # --- from: the note this object was made in, one link --------------------
+        # ICOR Objects writes it on an object made from a line of a note (inline
+        # objects); `shared` in the schema lets every type carry it.
+        made_from = as_list(front.get("from", ""))
+        if made_from:
+            raw = str(made_from[0]).strip()
+            if len(made_from) > 1 or not re.fullmatch(r"!?\[\[[^\]\n]+\]\]", raw):
+                values["enum_violations"] += 1
+                add("enum_violations", posix,
+                    "`from` is `%s`, which is not one link to a note." % ", ".join(str(x) for x in made_from),
+                    "Set `from` to the link of the note it was made in, like \"[[2026-12-04]]\".")
+            # a link to a note that is gone is a dangling link, counted with the rest below
 
         # --- a habit's check-ins: the markers of its Check-ins table are a closed set too ---------------------
         if t == "habit":

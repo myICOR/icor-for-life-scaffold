@@ -279,6 +279,60 @@ def journal_cases(tmp):
                if f.get("metric") == "invented_fields"])
 
 
+def inline_object_cases(tmp):
+    """Inline objects (Tom, 2026-12-04): an object made from a line of a note carries `from`, the link to that note,
+    on every type (the schema's `shared`); a journal entry's title is the line, word for word; the fields a type shows
+    while writing (`quick`) are its own."""
+    print("inline objects: from, the journal's title, quick")
+    v = fresh(tmp, "io")
+    write(v, "01 Daily Notes/2026/12/2026-12-04.md", "Lunch with Ana: the plan?\n")
+    r = run(v, "new-entity.py", "journal", "Lunch with Ana: the plan?", "--journal-type", "interaction", "--original", "words",
+            "--date", "2026-12-04", "--from", "[[2026-12-04]]", "--root", v)
+    entry = v / "02 Journal/2026/12/2026-12-04_lunch-with-ana-the-plan.md"
+    check("new-entity: a journal entry from a line keeps the line as its title, colon and question mark included",
+          entry.is_file() and frontmatter_line(entry, "title") == 'title: "Lunch with Ana: the plan?"', r.stdout + r.stderr)
+    check("new-entity: the journal entry links the note it was made in",
+          entry.is_file() and frontmatter_line(entry, "from") == 'from: "[[2026-12-04]]"')
+    r = run(v, "new-entity.py", "note", "Plan for Ana", "--set", "note_type=idea", "--link", "[[Health]]", "--from", "2026-12-04", "--root", v)
+    note = v / "04 Notes/Plan for Ana.md"
+    check("new-entity: --from on any type writes from, the template untouched",
+          note.is_file() and frontmatter_line(note, "from") == 'from: "[[2026-12-04]]"'
+          and "from:" not in (v / "_System/Templates/note.md").read_text(encoding="utf-8"), r.stdout + r.stderr)
+    r = run(v, "new-entity.py", "note", "Nowhere", "--set", "note_type=idea", "--link", "[[Health]]", "--from", "[[1999-01-01]]", "--root", v)
+    check("new-entity: --from a note that does not exist is refused, nothing written",
+          r.returncode != 0 and "does not exist" in r.stdout + r.stderr and not (v / "04 Notes/Nowhere.md").exists(), r.stdout + r.stderr)
+    r = run(v, "new-entity.py", "note", "Via set", "--set", "note_type=idea", "--link", "[[Health]]", "--set", "from=[[2026-12-04]]", "--root", v)
+    check("new-entity: from goes through --from, not --set", r.returncode != 0 and "--from" in r.stdout + r.stderr, r.stdout + r.stderr)
+    r = run(v, "new-entity.py", "person", "Odd: name", "--root", v)
+    check("new-entity: a colon is still refused in a name that names a file", r.returncode != 0 and "naming rule" in r.stdout + r.stderr)
+    check("check-quality: from is no invented field on a journal entry or a note",
+          not [f for rel in (entry, note) for f in findings_for(v, rel.relative_to(v).as_posix()) if f["metric"] == "invented_fields"])
+    goal = write(v, "03 My Life/Goals/Cook more.md", "---\ntype: goal\nstatus: not-achieved\n---\n")
+    r = run(v, "set-property.py", goal, "from", "[[2026-12-04]]", "--root", v)
+    check("set-property: from may be set on any type, quoted like every link",
+          r.returncode == 0 and frontmatter_line(goal, "from") == 'from: "[[2026-12-04]]"', r.stdout + r.stderr)
+
+    write(v, "04 Notes/Odd from.md", "---\ntype: note\nnote_type: idea\nkey_elements: [\"[[Health]]\"]\nfrom: today\n---\nx\n")
+    write(v, "04 Notes/Gone from.md", "---\ntype: note\nnote_type: idea\nkey_elements: [\"[[Health]]\"]\nfrom: \"[[1999-01-01]]\"\n---\nx\n")
+    odd = findings_for(v, "04 Notes/Odd from.md")
+    check("check-quality: a from that is no link is reported", any(f["metric"] == "enum_violations" and "`from`" in f["message"] for f in odd), odd)
+    gone = findings_for(v, "04 Notes/Gone from.md")
+    check("check-quality: a from whose note is gone is a dangling link", any(f["metric"] == "dangling_links" for f in gone), gone)
+
+    import json
+    sp = v / "_System/schema.json"
+    schema = json.loads(sp.read_text(encoding="utf-8"))
+    schema["types"]["topic"]["quick"] = ["related_topics", "colour"]
+    sp.write_text(json.dumps(schema, indent=2), encoding="utf-8")
+    bad = findings_for(v, "_System/schema.json")
+    check("check-quality: a quick field the type does not have is reported on the schema",
+          any(f["metric"] == "invented_fields" and "`colour`" in f["message"] and "`topic`" in f["message"] for f in bad), bad)
+    schema["shared"] = []
+    sp.write_text(json.dumps(schema, indent=2), encoding="utf-8")
+    check("check-quality: without shared, from is an invented field (the schema is the law)",
+          any(f["metric"] == "invented_fields" and "`from`" in f["message"] for f in findings_for(v, note.relative_to(v).as_posix())))
+
+
 def stamp_name_cases(tmp):
     """3.0 (Tom, 2026-11-23): a scratchpad is never stamped. Every name shape, a day or a quick note, is refused with
     a FAIL line and the note is left byte for byte as it was."""
@@ -615,6 +669,7 @@ def main():
         new_entity_cases(tmp)
         habit_checkin_cases(tmp)
         journal_cases(tmp)
+        inline_object_cases(tmp)
         stamp_name_cases(tmp)
         stamp_capture_cases(tmp)
         quality_cases(tmp)

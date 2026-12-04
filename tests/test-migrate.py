@@ -211,6 +211,9 @@ def cases(tmp: Path):
     check("beside a leftover 00 Daily Scratchpad, the dry run moves the daily notes themselves",
           "folder 00 Daily Scratchpad" not in r.stdout
           and "00 Daily Scratchpad is left as it is: 01 Daily Notes comes from 00 Daily Notes" in r.stdout, r.stdout)
+    check("the dry run reports what inline objects read and the schema lacks: from, the journal's title, quick lists",
+          "Inline objects (ICOR Objects) read the shared field `from`; the journal's `title`; a `quick` list for goal, habit, journal" in r.stdout
+          and "Nothing was added" in r.stdout, r.stdout)
     r = run(v, "--live")
     check("the live run ends OK", r.returncode == 0 and "OK done" in r.stdout, r.stdout + r.stderr)
     check("the leftover 00 Daily Scratchpad stays as it is", (v / "00 Daily Scratchpad/Clipped post.md").is_file())
@@ -237,6 +240,10 @@ def cases(tmp: Path):
           sch.get("palette", {}).get("teams") == "#8863F3" and sch["types"]["goal"]["color"] == "teams"
           and sch["types"]["journal"]["color"] == "input" and sch["types"]["habit"]["color"] == "#123456", sch)
     check("the shipped schema still waits beside it", (v / "_System/schema.json.update").is_file())
+    check("inline objects' fields are reported, never added: no shared, no quick, no journal title",
+          "shared" not in sch and not any("quick" in t_ for t_ in sch["types"].values())
+          and "title" not in sch["types"]["journal"].get("fields", []), sch)
+    check("the live run reports them too", "Inline objects (ICOR Objects) read" in r.stdout, r.stdout[-600:])
     check("the folder's own tools follow", 'FOLDER = "03 My Life/Projects"' in (v / "_System/Tools/my-tool.py").read_text())
     check("Daily notes opens 01 Daily Notes", json.loads((v / ".obsidian/daily-notes.json").read_text())["folder"] == "01 Daily Notes")
     pl = json.loads((v / ".obsidian/plugins/icor-for-life-planner/data.json").read_text())

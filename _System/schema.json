@@ -1,10 +1,13 @@
 {
-  "$comment": "The structure of an ICOR for Life folder: every type of note, where it lives, its fields, the values a field allows and which types its links point to. Plugins, scripts, skills and any AI read this one file. Change the structure here first. Colours: a type's `color` names a key of `palette`; a folder wears its stage's colour, and a type's own folder (its `folder`) wears its type's colour. A type's `labels` gives the words shown for a field's values (a project's `status: active` reads Started); `optional_when` names a required field a note may leave empty while another field has one of the listed values (a draft project may have no goal yet).",
+  "$comment": "The structure of an ICOR for Life folder: every type of note, where it lives, its fields, the values a field allows and which types its links point to. Plugins, scripts, skills and any AI read this one file. Change the structure here first. Colours: a type's `color` names a key of `palette`; a folder wears its stage's colour, and a type's own folder (its `folder`) wears its type's colour. A type's `labels` gives the words shown for a field's values (a project's `status: active` reads Started); `optional_when` names a required field a note may leave empty while another field has one of the listed values (a draft project may have no goal yet). A type's `quick` lists the fields shown while writing, two or three at most: the properties ICOR Objects offers on an object made inline in a note, the rest stay in the Properties panel. `shared` names the fields any type may carry without listing them: `from` links to the note an object was made in (a line of a daily note turned into an object), written by ICOR Objects, never required.",
   "schema": 1,
   "common": [
     "type",
     "created",
     "tags"
+  ],
+  "shared": [
+    "from"
   ],
   "folders": {
     "00 Inbox": "scans (Scanner Inbox/) and anything not yet sorted",
@@ -193,6 +196,10 @@
         "website",
         "location"
       ],
+      "quick": [
+        "people",
+        "industry"
+      ],
       "values": {},
       "links": {
         "people": {
@@ -231,6 +238,11 @@
         "source_file",
         "tags",
         "topics"
+      ],
+      "quick": [
+        "doc_type",
+        "people",
+        "projects"
       ],
       "values": {
         "doc_type": [
@@ -294,6 +306,11 @@
         "key_elements",
         "topics",
         "tags"
+      ],
+      "quick": [
+        "video_type",
+        "people",
+        "projects"
       ],
       "values": {
         "video_type": [
@@ -415,6 +432,10 @@
         "tags",
         "topics"
       ],
+      "quick": [
+        "projects",
+        "topics"
+      ],
       "values": {
         "ink_mode": [
           "notebook",
@@ -468,6 +489,10 @@
         "tags",
         "target_date"
       ],
+      "quick": [
+        "key_elements",
+        "target_date"
+      ],
       "values": {
         "status": [
           "not-achieved",
@@ -501,6 +526,10 @@
         "started_on",
         "status",
         "tags"
+      ],
+      "quick": [
+        "cadence",
+        "goals"
       ],
       "values": {
         "status": [
@@ -574,6 +603,7 @@
         "journal_type"
       ],
       "fields": [
+        "title",
         "created",
         "date",
         "format",
@@ -586,6 +616,11 @@
         "pinned",
         "source",
         "tags"
+      ],
+      "quick": [
+        "key_element",
+        "linked_people",
+        "journal_type"
       ],
       "values": {
         "journal_type": [
@@ -648,6 +683,10 @@
         "people",
         "tags"
       ],
+      "quick": [
+        "goals",
+        "people"
+      ],
       "values": {},
       "links": {
         "people": {
@@ -686,6 +725,10 @@
         "topics",
         "transcribed_by",
         "transcript"
+      ],
+      "quick": [
+        "projects",
+        "topics"
       ],
       "values": {
         "note_type": [
@@ -793,6 +836,10 @@
         "tags",
         "phone",
         "location"
+      ],
+      "quick": [
+        "companies",
+        "relation"
       ],
       "values": {
         "relation": [
@@ -958,6 +1005,10 @@
         "status",
         "tags"
       ],
+      "quick": [
+        "goal",
+        "key_elements"
+      ],
       "values": {
         "status": [
           "draft",
@@ -1034,6 +1085,10 @@
         "related_topics",
         "tags"
       ],
+      "quick": [
+        "related_topics",
+        "in_focus"
+      ],
       "values": {},
       "links": {
         "related_topics": {
@@ -1068,6 +1123,11 @@
         "source_type",
         "source_url",
         "tags",
+        "topics"
+      ],
+      "quick": [
+        "source_type",
+        "author",
         "topics"
       ],
       "values": {
@@ -1125,6 +1185,10 @@
         "projects",
         "key_elements",
         "topics"
+      ],
+      "quick": [
+        "people",
+        "projects"
       ],
       "values": {},
       "links": {

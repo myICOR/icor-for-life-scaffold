@@ -32,7 +32,34 @@ with tempfile.TemporaryDirectory() as td:
     check("the words, verbatim", f"## Original Text\n\n{words}\n" in body, body)
     check("the AI's section is AI Expansion", re.search(r"^## AI Expansion$", body, re.M) and not re.search(r"^## Expansion$", body, re.M), body)
 
+    # made from a line of a daily note (inline objects, 2026-12-04): the line is the title, the daily note is `from`
+    line = 'Lunch with Ana: "the plan", #2?'
+    r = subprocess.run([sys.executable, "-B", str(ROOT / "_System/Tools/new-journal-entry.py"), "--root", str(v), "--date", "2026-12-04",
+                        "--slug", "lunch-with-ana", "--journal-type", "interaction", "--original", "words",
+                        "--title", line, "--from", "[[2026-12-04]]"], capture_output=True, text=True)
+    text = (v / "02 Journal/2026/12/2026-12-04_lunch-with-ana.md").read_text(encoding="utf-8") if r.returncode == 0 else r.stderr
+    front = text.split("\n---\n", 1)[0]
+    m = re.search(r"^title: (.*)$", front, re.M)
+    check("--title lands as the line, word for word", bool(m) and json.loads(m.group(1)) == line, front)
+    check("--from lands as a quoted link", 'from: "[[2026-12-04]]"' in front, front)
+    try:
+        import yaml
+    except ImportError:
+        pass
+    else:
+        y = yaml.safe_load(front[4:])
+        check("a YAML reader reads the same title and from", y.get("title") == line and y.get("from") == "[[2026-12-04]]", y)
+    r = subprocess.run([sys.executable, "-B", str(ROOT / "_System/Tools/new-journal-entry.py"), "--root", str(v), "--date", "2026-12-04",
+                        "--slug", "bad-from", "--journal-type", "note", "--original", "words", "--from", "2026-12-04"],
+                       capture_output=True, text=True)
+    check("--from that is no wikilink is refused", r.returncode != 0 and "FAIL" in r.stdout + r.stderr, r.stdout + r.stderr)
+    r = subprocess.run([sys.executable, "-B", str(ROOT / "_System/Tools/new-journal-entry.py"), "--root", str(v), "--date", "2026-12-04",
+                        "--slug", "no-title", "--journal-type", "note", "--original", "words"], capture_output=True, text=True)
+    plain = (v / "02 Journal/2026/12/2026-12-04_no-title.md").read_text(encoding="utf-8")
+    check("without --title and --from, neither line is written", "\ntitle:" not in plain and "\nfrom:" not in plain, plain)
+
 tpl = (ROOT / "_System/Templates/journal.md").read_text(encoding="utf-8")
+check("the template has title, right under type", tpl.startswith("---\ntype: journal\ntitle: \n"), tpl[:60])
 check("the template starts its body right under the properties", tpl.split("\n---\n", 1)[1].startswith("## Original Text\n"), tpl)
 check("the template's AI section is AI Expansion", "\n## AI Expansion\n" in tpl and "\n## Expansion\n" not in tpl, tpl)
 journal = json.loads((ROOT / "_System/schema.json").read_text(encoding="utf-8"))["types"]["journal"]
