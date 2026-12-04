@@ -1,213 +1,186 @@
 {
-  "$comment": "What the ICOR for Life download bundles. release/build-zip.py copies exactly these files and refuses any whose sha256 differs. A local source is a build on the maintainer's computer (local testing); a release uses GitHub releases only.",
+  "$comment": "What the ICOR for Life download bundles. release/build-zip.py copies exactly these files and refuses any whose sha256 differs. A local source is a build on the maintainer's computer (local testing); a release uses GitHub releases only. An entry with \"test_build\": true pins a test build (a pre-release version, not for a public release).",
   "theme": {
     "name": "ICOR for Life - INKLINE",
-    "version": "2.2.2",
+    "version": "2.3.7",
     "source": {
-      "local": "/Users/tom/projects/icor-for-life-vault-build/plugins-staging/icor-for-life-inkline",
-      "github": "myICOR/icor-for-life-inkline",
-      "tag": "2.2.2"
+      "local": "/Users/tom/projects/icor-for-life-vault-build/plugins-staging/icor-for-life-inkline"
     },
     "files": {
-      "theme.css": "af4cc2677079ef64df0993533752d0fcc20f535289a090adba897b1c90731629",
-      "manifest.json": "ed6e2ae1e650a394fc3585dd50739f262a015d516c30b3e3c5758f25b1cdb501"
+      "theme.css": "242d8b1a721c93eead10b7f4379fcde5661fc2d5f9664d30f12c1fa0c28f20ed",
+      "manifest.json": "42ebc55d93b40a7ace21eabb9199e105e4c16d8ebd43f19edecc8e9ea004404e"
     }
   },
   "plugins": [
     {
       "id": "icor-for-life-canvases",
-      "version": "1.0.1",
+      "version": "1.3.2",
       "source": {
-        "local": "/Users/tom/projects/icor-for-life-vault-build/plugins-staging/icor-for-life-canvases",
-        "github": "myICOR/icor-for-life-canvases",
-        "tag": "1.0.1"
+        "local": "/Users/tom/projects/icor-for-life-vault-build/plugins-staging/icor-for-life-canvases"
       },
       "files": {
-        "main.js": "6fc7da4003da931afe100b0d54933660400b15b4cae63544fa7854ed6cd64958",
-        "manifest.json": "8a17f6dadebfa5fbb0a669b8c4d5977682826d8fa2c87ba4a2de4af450f6d20d",
-        "styles.css": "1dd1ab14e5556ab20e1e2036748b4adf44674b1c46828f444bfb532ea7159afd"
+        "main.js": "54bc4411358c68fc57a7f55c9355baf1a4cf42611a429b9aad629df5b03fbc13",
+        "manifest.json": "a94c4f83404c8fb42804bdeb8f82b4b6ab4c36d56de74386e64e58d077583df8",
+        "styles.css": "103ce65bf799e9f7513d82632913c0cb444c741ae040865d744d3163bb51a539"
       }
     },
     {
       "id": "icor-for-life-chat",
-      "version": "1.2.9",
+      "version": "1.8.0-test.12.1",
       "source": {
         "local": "/Users/tom/projects/icor-for-life-vault-build/plugins-staging/icor-for-life-chat"
       },
       "files": {
-        "main.js": "094b18706745a263f69607532b8a14cbe03e8a3e0bffc6cf1f090e4504047587",
-        "manifest.json": "9a445744e70baba0ce351e30a661b11a026a451f23520dc5b8c4b5c96569690a",
-        "styles.css": "c861614756531e0f839f737a6c4e629b5af04178105f6e4a3732418d9fb09762"
-      }
+        "main.js": "81a344012ef892f52fb07d044c64306f0c261f1faf7cc4efd867c039e236f18b",
+        "manifest.json": "b0b2bffa330262d8fad28f745a9b0babd698c681daab2e7978fa5cfab52dc257",
+        "styles.css": "43185a800b7e4f67c918aedc6a6a752dea313dca656821de888d31c5beba3322"
+      },
+      "test_build": true
     },
     {
       "id": "icor-for-life-connect",
-      "version": "1.0.1",
+      "version": "1.4.2",
       "source": {
-        "local": "/Users/tom/projects/icor-for-life-vault-build/plugins-staging/icor-for-life-connect",
-        "github": "myICOR/icor-for-life-connect",
-        "tag": "1.0.1"
+        "local": "/Users/tom/projects/icor-for-life-vault-build/plugins-staging/icor-for-life-connect"
       },
       "files": {
-        "main.js": "075e76a7b5fa545fb05ae86c2f9e43daa7e7db666b923d623ca031bf57eb421f",
-        "manifest.json": "1d63daccf56cda2807fff832b8bbef268ef25b294db5baf664cb0d69af1ccb35",
-        "styles.css": "cd0f72021829881761392f7ef7e35ca3b1586d54200dbea94926839dae22e13d"
+        "main.js": "2b87678236e8300544f23825e455a4a407616cc0556da5721e7eb8854bbc4715",
+        "manifest.json": "591e45571412df9f650a80f6860d2520b2ea94365e7b3d4abf9f4af04b2d8f16",
+        "styles.css": "42d5b931ebfc2a462cdcba4dcc65bcacf5f2d2f356d346bcb3a5693e5b63a84f"
       }
     },
     {
       "id": "icor-for-life-focus",
-      "version": "1.0.1",
+      "version": "2.4.0",
       "source": {
-        "local": "/Users/tom/projects/icor-for-life-vault-build/plugins-staging/icor-for-life-focus",
-        "github": "myICOR/icor-for-life-focus",
-        "tag": "1.0.1"
+        "local": "/Users/tom/projects/icor-for-life-vault-build/plugins-staging/icor-for-life-focus"
       },
       "files": {
-        "main.js": "27ce54ab1112dfd61b189976252f267a88edd467606f93a9dc99ca591a7c54e3",
-        "manifest.json": "0bcb65916752cbda02e837f4ade57f2992bc03070aef5f4a17a8f36eaa27f396",
-        "styles.css": "e92d0ca3466a855b4c374c98e1b71e3431477e92c2ee48ee34bd4fc32ec76363"
+        "main.js": "0235c8d8eb8e2f4c9b67bd73a13b98e67cb2225078b25fc37305919ed6cf13aa",
+        "manifest.json": "a87a8e3d58f1ac4ffdc0264d75b3d0619815974c3191943f9612bddaacae4ff4",
+        "styles.css": "d52b56f3bebd204d323d6157bb0860dcca6ca6402ecc567406348c52ed6f8790"
       }
     },
     {
       "id": "icor-for-life-ink",
-      "version": "1.15.4",
+      "version": "1.18.1",
       "source": {
-        "local": "/Users/tom/projects/icor-for-life-vault-build/plugins-staging/icor-for-life-ink",
-        "github": "myICOR/icor-for-life-ink",
-        "tag": "1.15.4"
+        "local": "/Users/tom/projects/icor-for-life-vault-build/plugins-staging/icor-for-life-ink"
       },
       "files": {
-        "main.js": "5361da767b4ce4df5f80d73f25c954cb57384d34ad7943dc2c0c2ed067f33f25",
-        "manifest.json": "43ff4f1064d2e5c94bd0c280a190cd3e08fd6c703927aed186e2199e6ff4308a",
-        "styles.css": "61c022fc7ce36bd9f94f09dde7ff4d6045d0a28074c5ee9eabec2b81c9d78e59"
+        "main.js": "7ec9f9e742c9a03975a80fa938b5265d2a4dd213c6b2ed0e0bde6483983ea861",
+        "manifest.json": "6d93d3cff10075cf23b2bb04030e8fc6d1a8fa1765553cbef5cd604eebfa8d0c",
+        "styles.css": "74e9d8af7eba3960085a3c4f6a47530960c8dd21b245c67b54ee19fae40741da"
       }
     },
     {
       "id": "icor-for-life-interface",
-      "version": "1.0.1",
+      "version": "1.5.3",
       "source": {
-        "local": "/Users/tom/projects/icor-for-life-vault-build/plugins-staging/icor-for-life-interface",
-        "github": "myICOR/icor-for-life-interface",
-        "tag": "1.0.1"
+        "local": "/Users/tom/projects/icor-for-life-vault-build/plugins-staging/icor-for-life-interface"
       },
       "files": {
-        "main.js": "db0991c9d2554c55c417b332b381673f3c6b42234ad2ae19215ff1dd1b59da04",
-        "manifest.json": "282859d7928ee08c2878b8edaf8d48afba218de2951939b92d672e0fc730b013",
-        "styles.css": "c37e237e6cc22f76880a84527086e6ad21976e5f88e840868d9e329a5b245785"
+        "main.js": "dbb8078410a24ccae6745a1d6fc47cf6e6d8afe33fd408a718f26c81573c583b",
+        "manifest.json": "ddc02d010f421c88f38db9e57390f79b2c09d0ae7ff3ff29258b21d4c0727a03",
+        "styles.css": "4565eae3f6f99f325cdc9d5a753e3a4ee0accfefae03710c76b8f4cf9694a8ac"
       }
     },
     {
       "id": "icor-for-life-journal",
-      "version": "1.0.1",
+      "version": "1.5.3",
       "source": {
-        "local": "/Users/tom/projects/icor-for-life-vault-build/plugins-staging/icor-for-life-journal",
-        "github": "myICOR/icor-for-life-journal",
-        "tag": "1.0.1"
+        "local": "/Users/tom/projects/icor-for-life-vault-build/plugins-staging/icor-for-life-journal"
       },
       "files": {
-        "main.js": "66c138e331a203812789baa8f57363fdc56cf918c547c62cdf5abb3d2ca20cab",
-        "manifest.json": "214b792cb8c5331fab6820a1a4b92b98dcdf86f60bf0f045d358d4df66ca6dc3",
-        "styles.css": "7a6e5151c0a785914f68c586eab53d5a4e0daf6f02e637a4ecf985df4825e3d3"
+        "main.js": "f53f9a50a739687bdc193f51f64ea5a6e5875aae43596386a3919d8f0b93f2be",
+        "manifest.json": "1806f4185a86ff066479d4e0dcdf14bb9e5b9730ffc37915e4ba36b6e70a768f",
+        "styles.css": "45dea28238e0c55e56460bf7819806179505583669e541d17a7b2b5ca853bb82"
       }
     },
     {
       "id": "icor-for-life-objects",
-      "version": "1.0.2",
+      "version": "1.9.2",
       "source": {
-        "local": "/Users/tom/projects/icor-for-life-vault-build/plugins-staging/icor-for-life-objects",
-        "github": "myICOR/icor-for-life-objects",
-        "tag": "1.0.2"
+        "local": "/Users/tom/projects/icor-for-life-vault-build/plugins-staging/icor-for-life-objects"
       },
       "files": {
-        "main.js": "7ade083c90076949abdb6d973739bcfefc4a63e61d254029c3ac9152280595df",
-        "manifest.json": "f2c6ffb4241210925b8896349a53773cbafc3ec23735863b9c602a6fb4ec6200",
-        "styles.css": "a5b21bd021b8e35459b0c0e07e0ae45c0fc54c3a1aa89fa360df4b4fccfc51f0"
+        "main.js": "ec63e0491a8a4adfc5b05c9b8122a88979fc363c52f09acb2c1fd3320f110c33",
+        "manifest.json": "d6a9932429b9038dd27257abfcaf32d282ac76e3f5aeb63a06a873ebe8eeb2e4",
+        "styles.css": "bc046b8c5435144ef4c7bb525330a89bf43538e4630d5c00f66a6f2fcbcd303b"
       }
     },
     {
       "id": "icor-for-life-outliner",
-      "version": "1.0.1",
+      "version": "1.2.2",
       "source": {
-        "local": "/Users/tom/projects/icor-for-life-vault-build/plugins-staging/icor-for-life-outliner",
-        "github": "myICOR/icor-for-life-outliner",
-        "tag": "1.0.1"
+        "local": "/Users/tom/projects/icor-for-life-vault-build/plugins-staging/icor-for-life-outliner"
       },
       "files": {
-        "main.js": "5f9e79b7a343ff795ad5025dd63b5a6e7788bf7e3c186395718e84affcd4791e",
-        "manifest.json": "29efc1a440daa639a154f7eb2072c98c8fd461f9ab27f32d696ac1650852fcd8",
-        "styles.css": "87240ff7ddba80af9e643b8912e2274454bc3e5d974262573a0c533018c792a6"
+        "main.js": "38854fac0025be191d572bcc538a9c0d999c82d1ad104596611bcc4ea9040122",
+        "manifest.json": "d926471f26ec6e8f852e57b4958823c1da8390e7e55109869ed376d550071c92",
+        "styles.css": "1b51dd563c188a6d0c4f71b019087df966d05cb8b0512c2db2336da182e82178"
       }
     },
     {
       "id": "icor-for-life-pdf-annotation",
-      "version": "1.0.1",
+      "version": "1.3.2",
       "source": {
-        "local": "/Users/tom/projects/icor-for-life-vault-build/plugins-staging/icor-for-life-pdf-annotation",
-        "github": "myICOR/icor-for-life-pdf-annotation",
-        "tag": "1.0.1"
+        "local": "/Users/tom/projects/icor-for-life-vault-build/plugins-staging/icor-for-life-pdf-annotation"
       },
       "files": {
-        "main.js": "1e6b00ee06c3d2f51ad9fce05fc3870350625dac9f2a25862594ff41b5b7f127",
-        "manifest.json": "acc3faafde9cbd0d38200541f40009799130fd1d453c3b82eed2a4c99ab479ad",
-        "styles.css": "7cb2ad3a3d7c630657c439c0a525f53178f0405bc14d15070ad9391c5b182fd2"
+        "main.js": "971cc5e9db1517327d09bc5345f8c5fefdfb62ce113052cf369ce7954b0dbcac",
+        "manifest.json": "3a974874848c989c8d7dcd391fe9d215981b125077642a854135b061b98584b9",
+        "styles.css": "fc5a60de7acddfc851db8aeeae895d298083ec02730b58adad9dc4f9d2cd0e19"
       }
     },
     {
       "id": "icor-for-life-planner",
-      "version": "1.0.1",
+      "version": "1.13.1",
       "source": {
-        "local": "/Users/tom/projects/icor-for-life-vault-build/plugins-staging/icor-for-life-planner",
-        "github": "myICOR/icor-for-life-planner",
-        "tag": "1.0.1"
+        "local": "/Users/tom/projects/icor-for-life-vault-build/plugins-staging/icor-for-life-planner"
       },
       "files": {
-        "main.js": "88679360985d2c9cfe09af2e4dca2a5840464da14170700a51082e643341b04d",
-        "manifest.json": "d0d4e6dca1fd05b051dc72cf499eeab4f69668e45c000f2981711153edc6538c",
-        "styles.css": "3ec7eaaefeaf1cabf2cb4f14b1be3646a7109a9de0dc9b2188e6c46346fd4399"
+        "main.js": "22427ca1902961d6bac0d2a834347e259a5568e507354bbdee8a3f41b0d5febf",
+        "manifest.json": "f39c54c229ee1475265b74155ceae16542c74e33aae74efc56110d03ca74a42b",
+        "styles.css": "ad9c83d46f07cace152b1026484eb16c7fbb37f77892aa7248007d5da3c3ff29"
       }
     },
     {
       "id": "icor-for-life-scratchpad",
-      "version": "1.0.1",
+      "version": "1.3.2",
       "source": {
-        "local": "/Users/tom/projects/icor-for-life-vault-build/plugins-staging/icor-for-life-scratchpad",
-        "github": "myICOR/icor-for-life-scratchpad",
-        "tag": "1.0.1"
+        "local": "/Users/tom/projects/icor-for-life-vault-build/plugins-staging/icor-for-life-scratchpad"
       },
       "files": {
-        "main.js": "823109038f19aa3e79a9c53e7d1a06581fad7b5a7e96c1a041dbc39898912933",
-        "manifest.json": "e85725510185dc990191093a43a99a8d8582f9e14ad967c0712e0929da94aec0",
-        "styles.css": "b03b9f23debc40d6a37615b271118e5108dd537674bd361417f6cafc74fc0bc0"
+        "main.js": "81f85117a2a5d165f04999681c789f2798484a9cc31caf9af6af6bbe020cd807",
+        "manifest.json": "c57292fe9391c63b96cbbbd51ba323233b204164a3b98d10bb11c850286e9007",
+        "styles.css": "5185ad1bf2a642fb17bf25aef703ac83db75e619b0243867eae5a2359de0e994"
       }
     },
     {
       "id": "icor-for-life-sqlite-viewer",
-      "version": "1.0.1",
+      "version": "1.2.1",
       "source": {
-        "local": "/Users/tom/projects/icor-for-life-vault-build/plugins-staging/icor-for-life-sqlite-viewer",
-        "github": "myICOR/icor-for-life-sqlite-viewer",
-        "tag": "1.0.1"
+        "local": "/Users/tom/projects/icor-for-life-vault-build/plugins-staging/icor-for-life-sqlite-viewer"
       },
       "files": {
-        "main.js": "184d3ddf55bcc5a54d1bddb08d13fc2a9ba6b704cfafe17786cb342d42b222c8",
-        "manifest.json": "dad68535ee592b4bf6acbe4d635abd02521762cf78316b0c21f01f7c0906b7fd",
-        "styles.css": "05c8528db2e07f820e03f77bfc2883c5a66e18e19418c1fa07ce4dffc9e4808f",
+        "main.js": "d84d0e97dcf7152702cc99cb2118bb4248b23d0ab344b347f85dc477cf8f1a59",
+        "manifest.json": "ade5dd27ff4e6ae5fa66fd76c5c932ca37584e10f2251d91709681bb954acf38",
+        "styles.css": "cf3d6dcdff42192a1b71bc9dce41f2126d54132b6b856fdcf595b871c9960e3c",
         "sql-wasm.js": "694ca5b36aa3e6e71f417819d7df390b65343665fcfa5c69015ca33d93d291b3",
         "sql-wasm.wasm": "0734155c83e493983d1f2ff5b09a4fab6e35a32e9449c7e4e545756439f62d73"
       }
     },
     {
       "id": "icor-for-life-terminal",
-      "version": "1.0.1",
+      "version": "1.2.1",
       "source": {
-        "local": "/Users/tom/projects/icor-for-life-vault-build/plugins-staging/icor-for-life-terminal",
-        "github": "myICOR/icor-for-life-terminal",
-        "tag": "1.0.1"
+        "local": "/Users/tom/projects/icor-for-life-vault-build/plugins-staging/icor-for-life-terminal"
       },
       "files": {
-        "main.js": "90f9f02e7eb41d2f73f79a3a746919b6a6673431bbe773ece397baf2938cb228",
-        "manifest.json": "9d29d0d3c9a513426ca719b270cf5bfb4538bd4cca86654cdc98786234f37dd4",
-        "styles.css": "3952b11d6e34e8b4c66f99361bf1b2f557b8fc2d79672172b4e635f855d59a11"
+        "main.js": "dff07229bbba781e533f35eca9b5f002ca245872cdaee50a0dc97c6f38e68860",
+        "manifest.json": "a9ecf697a3cb25c8ada3c7542c2d6a83623dd0764b6bdaad0be31644216f32fa",
+        "styles.css": "90a6f70330a6d88a5380d75bc949ae886b18a438d73eda8535915e6ca9643853"
       }
     }
   ]
