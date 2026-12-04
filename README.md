@@ -34,7 +34,7 @@ Each stage has its colour in the file tree: Input blue, Control green, Output pi
 
 **Inner World and Outer World.** `02` to `05` are what went through you: your Inner World. `06 Sources` is what others made: the Outer World. The split is in the order of the folders, not in an extra level.
 
-**Work in the Workbench, keep what lasts.** Start a folder in `08 Workbench` for anything you are working on: a plan, a draft, a sketch, research for a decision. Write a `brief.md` first (what it is, what it serves, the next step). When it is done, what lasts becomes a note, a journal entry or a project update, and the folder moves to `Done/`.
+**Work in the Workbench, keep what lasts.** Start a folder in `08 Workbench` for anything you are working on: a plan, a draft, a sketch, research for a decision. Write a brief first, `brief - <name>.md` (what it is, what it serves, the next step), and give every file a name that says what it is on its own: `draft - Your data remains yours.md`, not `draft.md`. When it is done, what lasts becomes a note, a journal entry or a project update, and the folder moves to `Done/`.
 
 **Your AI keeps a log.** Any AI that works here writes what it did in `09 AI/Log/`, one file a day, and keeps what it learned about you in `09 AI/Memory.md` and what you decided in `09 AI/Decisions.md`. The jobs it does again and again, like the daily inbox sort, the weekly review and the quarterly review, are described in `09 AI/Routines/`. `AGENTS.md` says what it may do on its own and what it asks you first. Change AI tools and the record stays with you.
 

@@ -55,6 +55,10 @@ _spec.loader.exec_module(new_base)
 _spec = importlib.util.spec_from_file_location("habit_checkins", HERE / "habit-checkins.py")
 habit_checkins = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(habit_checkins)
+# A note's file name says what it is without its folder (Tom, 3 Dec 2026): descriptive-names.py holds the rule.
+_spec = importlib.util.spec_from_file_location("descriptive_names", HERE / "descriptive-names.py")
+descriptive_names = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(descriptive_names)
 
 SCHEMA = 1
 
@@ -86,6 +90,8 @@ THRESHOLDS = {
     "unconsumed_references": {"attention": 1, "broken": 30},
     # one thing, one note: a duplicate pair splits a subject in half
     "duplicate_entities": {"attention": 1, "broken": 5},
+    # a name like brief.md or draft.md says nothing outside its folder; a warning, never broken
+    "generic_names": {"attention": 1, "broken": 10 ** 9},
 }
 
 # The metric order IS the contract with the plugin; never reorder.
@@ -102,6 +108,7 @@ METRIC_ORDER = [
     ("unprocessed_capture_oldest_days", "Oldest unprocessed capture", "days"),
     ("unconsumed_references", "Unread sources", "notes"),
     ("duplicate_entities", "Duplicate entities", "pairs"),
+    ("generic_names", "Generic file names", "notes"),       # added 3 Dec 2026, at the end: the order is the contract
 ]
 # Where a member or an AI reads what to do about a metric. The key stays `sop` (report schema 1); its value
 # is a page in the folder, never an internal id (qualification R2-14, 2026-12-02).
@@ -765,6 +772,15 @@ def run(root):
                 "`%s` names the same thing as %s." % (key, ", ".join(uniq[1:])),
                 "Decide which note stays, fold the other one's facts into it, "
                 "and remove the one that goes.")
+
+    # --- generic file names: brief.md, draft.md, 00-index.md say nothing outside their folder (Tom, 2026-12-03) --
+    # The suggested name is the one descriptive-names.py would give, so the two never disagree.
+    for old, new in descriptive_names.plan(root):
+        values["generic_names"] += 1
+        add("generic_names", old,
+            "`%s` says nothing outside its folder." % Path(old).name,
+            "Rename it `%s`: with Obsidian open, `python3 _System/Tools/descriptive-names.py apply` renames it "
+            "and keeps every link." % Path(new).name)
 
     # --- orphans: nothing in the vault links here -------------------------------
     # Only things that are MEANT to be linked to: entities and Notes. A

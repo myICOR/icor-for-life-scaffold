@@ -555,6 +555,18 @@ def main():
                   "No AI team lives there: once you are happy with 3.0, you can delete it (its templates and tools are in _System now; "
                   "your AI keeps its log and memory in 09 AI)."))
 
+    # 9. names that say nothing outside their folder (Tom, 2026-12-03): counted, never renamed here. A rename outside
+    # Obsidian would break the links, so descriptive-names.py does it through the running Obsidian.
+    spec = importlib.util.spec_from_file_location("descriptive_names", HERE / "descriptive-names.py")
+    dn = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(dn)
+    generic = dn.plan(old)
+    if generic:
+        plan.note(f"{len(generic)} note(s) have a name that says nothing outside their folder ({', '.join(sorted({Path(o).name for o, _ in generic})[:5])}…). "
+                  "Nothing was renamed. With Obsidian open on your folder, `python3 _System/Tools/descriptive-names.py` "
+                  "lists the new names (`brief.md` → `brief - <subject>.md`) and `descriptive-names.py apply` renames "
+                  "them through Obsidian, so every link follows.")
+
     for i, s in enumerate(plan.steps, 1):
         print(f"  {i:2}. {s}")
     if plan.notes:

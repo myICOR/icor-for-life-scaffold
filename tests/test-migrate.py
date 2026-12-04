@@ -85,7 +85,11 @@ def cases(tmp: Path):
                                                          ("04 Inner World/Notes", "04 Notes"), ("05 Assets", "10 Files"))),
           r.stdout + r.stderr)
     check("the dry run changes nothing", (v / "04 Inner World").is_dir() and not (v / "04 Notes").exists(), r.stdout)
+    check("the report counts the generic names and points at descriptive-names.py (a team's notes.md not among them)",
+          "1 note(s) have a name that says nothing outside their folder (draft.md" in r.stdout
+          and "descriptive-names.py apply" in r.stdout, r.stdout)
     r = run(v, "--live")
+    check("a generic name is never renamed by the migration", (v / "03 WiP/draft.md").is_file())
     check("the live run ends OK", r.returncode == 0 and "OK done" in r.stdout, r.stdout + r.stderr)
     for name in ("01 Daily Notes", "04 Notes", "10 Files", "07 Planner", "08 Workbench", "09 AI"):
         check(f"{name} exists", (v / name).is_dir())
