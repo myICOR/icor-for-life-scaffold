@@ -1,0 +1,62 @@
+filters:
+  and:
+    - file.inFolder("03 My Life/Goals")
+    - file.ext == "md"
+    - note.type == "goal"
+properties:
+  file.name:
+    displayName: Name
+  note.status:
+    displayName: Status
+  note.target_date:
+    displayName: Target
+  note.key_elements:
+    displayName: Key Elements
+views:
+  - type: table
+    name: All goals
+    groupBy:
+      property: status
+      direction: ASC
+    groupOrder:
+      - not-achieved
+      - achieved
+      - 
+    order:
+      - file.name
+      - target_date
+      - key_elements
+    sort:
+      - property: target_date
+        direction: ASC
+    columnSize:
+      file.name: 340
+      note.target_date: 180
+  - type: cards
+    name: Board
+    groupBy:
+      property: status
+      direction: ASC
+    groupOrder:
+      - not-achieved
+      - achieved
+      - 
+    order:
+      - file.name
+      - target_date
+      - key_elements
+    sort:
+      - property: target_date
+        direction: ASC
+    cardSize: 280
+  - type: list
+    name: Compact
+    filters:
+      and:
+        - note.status != "achieved"
+    order:
+      - file.name
+      - target_date
+    sort:
+      - property: target_date
+        direction: ASC

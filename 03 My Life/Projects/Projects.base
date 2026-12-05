@@ -9,34 +9,47 @@ filters:
 properties:
   file.name:
     displayName: Name
-  note.focus_rank:
-    displayName: Focus
   note.status:
     displayName: Status
   note.goal:
     displayName: Goal
-  note.start_date:
-    displayName: Started
-  note.end_date:
-    displayName: Ended
   note.key_elements:
     displayName: Key Elements
+  note.end_date:
+    displayName: Ends
+  note.focus_rank:
+    displayName: Focus
+  note.start_date:
+    displayName: Started
 views:
   - type: table
-    name: Projects
+    name: By status
+    groupBy:
+      property: note.status
+      direction: ASC
+    groupOrder:
+      - active
+      - paused
+      - draft
+      - done
+      - dropped
+      - null
     order:
       - file.name
-      - note.focus_rank
-      - note.status
       - note.goal
-      - note.start_date
-      - note.end_date
       - note.key_elements
+      - note.end_date
+      - note.focus_rank
     sort:
-      - property: file.name
+      - property: note.end_date
         direction: ASC
+    columnSize:
+      file.name: 340
+      note.goal: 280
+      note.end_date: 150
+      note.focus_rank: 80
   - type: table
-    name: Active
+    name: Focus
     filters:
       and:
         - note.status == "active"
@@ -44,8 +57,44 @@ views:
       - file.name
       - note.focus_rank
       - note.goal
-      - note.start_date
+      - note.end_date
       - note.key_elements
     sort:
       - property: note.focus_rank
+        direction: ASC
+    columnSize:
+      file.name: 340
+      note.focus_rank: 80
+      note.goal: 280
+  - type: cards
+    name: Board
+    groupBy:
+      property: note.status
+      direction: ASC
+    groupOrder:
+      - active
+      - paused
+      - draft
+      - done
+      - dropped
+      - null
+    order:
+      - file.name
+      - note.goal
+      - note.end_date
+      - note.focus_rank
+    sort:
+      - property: note.end_date
+        direction: ASC
+    cardSize: 280
+  - type: list
+    name: Compact
+    filters:
+      and:
+        - note.status == "active"
+    order:
+      - file.name
+      - note.end_date
+    sort:
+      - property: note.end_date
         direction: ASC

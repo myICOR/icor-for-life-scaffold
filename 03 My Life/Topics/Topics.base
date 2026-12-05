@@ -23,6 +23,8 @@ views:
     sort:
       - property: file.name
         direction: ASC
+    columnSize:
+      file.name: 240
   - type: table
     name: In focus
     filters:

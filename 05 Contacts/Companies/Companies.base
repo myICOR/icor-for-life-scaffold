@@ -26,3 +26,15 @@ views:
     sort:
       - property: file.name
         direction: ASC
+    columnSize:
+      file.name: 240
+  - type: cards
+    name: Cards
+    order:
+      - file.name
+      - note.industry
+      - note.people
+    sort:
+      - property: file.name
+        direction: ASC
+    cardSize: 240

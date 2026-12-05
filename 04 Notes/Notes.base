@@ -21,7 +21,7 @@ properties:
     displayName: Source
 views:
   - type: table
-    name: Notes
+    name: Recent
     order:
       - file.name
       - note.note_type
@@ -30,8 +30,10 @@ views:
       - note.topics
       - note.source_url
     sort:
-      - property: file.name
-        direction: ASC
+      - property: file.mtime
+        direction: DESC
+    columnSize:
+      file.name: 320
   - type: table
     name: Open ideas
     filters:
@@ -46,3 +48,13 @@ views:
     sort:
       - property: file.name
         direction: ASC
+    columnSize:
+      file.name: 320
+  - type: list
+    name: Compact
+    order:
+      - file.name
+      - note.note_type
+    sort:
+      - property: file.mtime
+        direction: DESC

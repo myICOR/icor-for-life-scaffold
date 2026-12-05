@@ -22,9 +22,16 @@ properties:
 views:
   - type: table
     name: Habits
+    groupBy:
+      property: note.status
+      direction: ASC
+    groupOrder:
+      - active
+      - paused
+      - abandoned
+      - null
     order:
       - file.name
-      - note.status
       - note.cadence
       - note.goals
       - note.key_elements
@@ -32,3 +39,5 @@ views:
     sort:
       - property: file.name
         direction: ASC
+    columnSize:
+      file.name: 260
