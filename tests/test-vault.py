@@ -75,9 +75,9 @@ for t, v in schema["types"].items():
 WANT_COLOUR = {"input": ["scratchpad", "capture", "journal", "handwriting"],
                "control": ["key-element", "topic", "note", "document", "video", "source", "pdf-highlight", "person",
                            "company", "meeting", "icor-reflection", "artifact"],
-               "teams": ["goal", "project"],
+               "teams": ["project"],
                "output": ["habit", "planner-item", "planner-routine", "planner-week"],
-               "refine": ["bot", "bot-journal", "conversation", "ai-routine", "review", "log"]}
+               "refine": ["goal", "bot", "bot-journal", "conversation", "ai-routine", "review", "log"]}
 for colour, members in WANT_COLOUR.items():
     for t in members:
         check(f"type {t} is {colour}", schema["types"].get(t, {}).get("color") == colour, schema["types"].get(t, {}).get("color"))

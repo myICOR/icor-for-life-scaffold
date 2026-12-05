@@ -241,7 +241,7 @@ def cases(tmp: Path):
           sch["stages"]["input"]["folders"] == ["00 Inbox", "01 Daily Notes", "02 Journal"]
           and sch["stages"]["control"]["folders"] == ["03 My Life", "04 Notes"], sch["stages"])
     check("the schema learns the palette and the types' colours, and keeps a colour the person set",
-          sch.get("palette", {}).get("teams") == "#8863F3" and sch["types"]["goal"]["color"] == "teams"
+          sch.get("palette", {}).get("teams") == "#8863F3" and sch["types"]["goal"]["color"] == "refine"
           and sch["types"]["journal"]["color"] == "input" and sch["types"]["habit"]["color"] == "#123456", sch)
     check("the shipped schema still waits beside it", (v / "_System/schema.json.update").is_file())
     check("inline objects' fields are reported, never added: no shared, no quick, no journal title",
