@@ -57,7 +57,7 @@ Everything comes installed and turned on, the way we use it ourselves. Some of i
 | ICOR Connect | your app.myicor.com account in the vault | no myICOR dashboards or synced reflections |
 | ICOR Focus | a map of where your attention goes | no Focus map |
 | ICOR Canvases | ink and shapes on canvases | Obsidian's own canvases still open |
-| ICOR Ink | handwritten notes in a notebook or on a canvas, landing in your inbox | your handwritten notes stay notes; their ink stays a picture |
+| ICOR Handwriting | handwritten notes in a notebook or on a canvas, landing in your inbox | your handwritten notes stay notes; their ink stays a picture |
 | ICOR Outliner | lists that behave like an outline | plain lists |
 | ICOR PDF Annotation | highlights on PDFs as notes | the highlight notes you made stay |
 | ICOR Terminal | a terminal inside the vault | no terminal tab |
