@@ -19,7 +19,7 @@ If it seems to fit none, it is usually two entries, or a `note`.
 
 ## Write it
 
-`python3 _System/Tools/new-journal-entry.py --date YYYY-MM-DD --slug <slug> --journal-type <type> --original "<their exact words>"` (add `--format voice|photo|meeting-notes|other` when it did not arrive as typed text).
+`python3 _System/Tools/new-journal-entry.py --date YYYY-MM-DD --slug <slug> --journal-type <type> --original "<their exact words>" --expansion "<what you add>"` (add `--format voice|photo|meeting-notes|other` when it did not arrive as typed text).
 
 Then in its frontmatter (fields in `_System/schema.json`, type `journal`):
 - `linked_people`, `linked_topics`, `linked_projects`: lists of `"[[Name]]"`
@@ -29,7 +29,11 @@ Then in its frontmatter (fields in `_System/schema.json`, type `journal`):
 ## The two sections
 
 - `## Original Text`: their words, **verbatim, forever**. Never edit, shorten or "improve" them.
-- `## AI Expansion`: what you add, marked as yours by living here and by its name: context you know, connections you see.
+- `## AI Expansion`: what you add, marked as yours by living here and by its name: context you know, connections you see, links to their notes (the people, projects, topics and earlier entries it touches).
+
+**The AI Expansion is a standing rule.** Every entry you write gets `## AI Expansion` after `## Original Text`, unless the person has said they want none. Give it with `--expansion "<what you add>"`, or fill the empty heading after the tool made the entry. Never write above the heading, and never move anything of theirs into it. In ICOR Journal it shows as a card of its own, apart from their words.
+
+**When they want none.** If the person says they want no AI Expansion, add a line to `09 AI/Decisions.md` with the date, like `- 2026-12-05: No AI Expansion in journal entries (I want my entries to be only my words)`. A standing decision belongs there: dated, and no AI goes against it without asking. `new-journal-entry.py` reads it (and `09 AI/Memory.md`, in case it was put there), warns, and leaves the section out; the newest line that names AI Expansion wins, so a later `- <date>: AI Expansion in journal entries again` turns it back on. `--no-expansion` leaves it out of one entry when they ask for that once.
 
 A person's story lives in the journal; their contact note only holds properties.
 
