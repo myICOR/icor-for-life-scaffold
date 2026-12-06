@@ -9,6 +9,11 @@ where it went.
 preinstalled and turned on again. The AI team's room is gone: agents live outside the folder and learn it from
 `AGENTS.md`, the skills and the schema.
 
+### Tom's quick look: the journal's format goes, a person's picture comes (2026-12-06)
+
+- **The journal has no `format` out of the box.** How an entry arrived (text, voice, photo, meeting notes) was one more property on every entry, and meeting notes are their own object anyway (Tom, 2026-12-06). It is gone from the journal's fields and values in `_System/schema.json`, from the journal template and from the sample entries. The four journal types stay: they are the ICOR method. An entry that already has a `format` keeps it; ICOR Objects still shows it there. `new-journal-entry.py --format` (and `new-entity.py journal --format`) now writes it only where the folder's schema gives the journal a `format` field again, and refuses it otherwise; the write-journal-entry skill no longer mentions it.
+- **A person and a company have an `image`.** A link to a picture in `10 Files/Images` (a profile photo, a company logo), in the person and company templates, empty. ICOR Objects shows it as the note's avatar wherever it would show the type's icon (round for a person, a rounded square for a company); other plugins (the map in ICOR Focus) read the same field. Without one, the type's icon. The schema's `$comment` says so.
+
 ### Nested and group sessions in conversations (2026-12-04)
 
 - **A conversation knows its session.** A bot's nested session (a named conversation for one narrower job, with the bot's memory) keeps its name in the conversation's new `session` field and the conversation it was started from in `parent` (a link to a conversation); a group session (one conversation with several bots, each answering from its own note) keeps its bots in `bots` (links to bots). ICOR Holista AI 1.8 writes them (Tom, 2026-12-03: a bot is a profile, a session a conversation that loads it). AGENTS.md says where these notes are.

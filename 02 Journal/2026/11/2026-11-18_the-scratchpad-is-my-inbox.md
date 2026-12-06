@@ -3,7 +3,6 @@ type: journal
 date: 2026-11-18
 journal_type: thought
 created: 2026-11-18
-format: 
 key_element: 
 mood: Good
 linked_people: []

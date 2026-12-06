@@ -386,7 +386,7 @@ def main():
     ap.add_argument("--journal-type", help="journal only: interaction|note|thought|milestone")
     ap.add_argument("--original", help="journal only: the user's exact words")
     ap.add_argument("--date", help="journal only: the entry's date (default today)")
-    ap.add_argument("--format", help="journal only: voice|photo|meeting-notes|other")
+    ap.add_argument("--format", help="journal only, where the schema gives the journal a `format` field")
     a = ap.parse_args()
     root = Path(a.root).resolve() if a.root else DEFAULT_ROOT
     add_schema_types(root)

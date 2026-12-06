@@ -19,7 +19,7 @@ If it seems to fit none, it is usually two entries, or a `note`.
 
 ## Write it
 
-`python3 _System/Tools/new-journal-entry.py --date YYYY-MM-DD --slug <slug> --journal-type <type> --original "<their exact words>"` (add `--format voice|photo|meeting-notes|other` when it did not arrive as typed text).
+`python3 _System/Tools/new-journal-entry.py --date YYYY-MM-DD --slug <slug> --journal-type <type> --original "<their exact words>"`.
 
 Then in its frontmatter (fields in `_System/schema.json`, type `journal`):
 - `linked_people`, `linked_topics`, `linked_projects`: lists of `"[[Name]]"`

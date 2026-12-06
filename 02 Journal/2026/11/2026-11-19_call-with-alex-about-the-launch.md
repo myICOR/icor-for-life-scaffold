@@ -3,7 +3,6 @@ type: journal
 date: 2026-11-19
 journal_type: interaction
 created: 2026-11-19
-format: 
 key_element: 
 mood: 
 linked_people: ["[[Alex Rivera]]"]

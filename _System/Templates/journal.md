@@ -4,7 +4,6 @@ title:
 date: {{date}}
 journal_type: 
 created: {{date}}
-format: 
 key_element: 
 mood: 
 linked_people: []

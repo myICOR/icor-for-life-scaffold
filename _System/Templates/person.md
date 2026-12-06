@@ -1,6 +1,7 @@
 ---
 type: person
 name: {{title}}
+image: 
 created: {{date}}
 role: 
 relation: 

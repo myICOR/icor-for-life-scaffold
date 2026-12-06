@@ -58,6 +58,24 @@ with tempfile.TemporaryDirectory() as td:
     plain = (v / "02 Journal/2026/12/2026-12-04_no-title.md").read_text(encoding="utf-8")
     check("without --title and --from, neither line is written", "\ntitle:" not in plain and "\nfrom:" not in plain, plain)
 
+    # `format` left the journal (Tom, 2026-12-06): --format is refused while the schema has no such field, and written
+    # again once the person adds it back
+    _cmd = [sys.executable, "-B", str(ROOT / "_System/Tools/new-journal-entry.py"), "--root", str(v), "--date", "2026-12-06",
+            "--journal-type", "note", "--original", "words", "--format", "voice"]
+    r = subprocess.run(_cmd + ["--slug", "voice-memo"], capture_output=True, text=True)
+    check("--format is refused while the schema has no format field", r.returncode != 0 and "format" in r.stdout + r.stderr
+          and not (v / "02 Journal/2026/12/2026-12-06_voice-memo.md").exists(), r.stdout + r.stderr)
+    check("an entry has no format line", "\nformat:" not in plain, plain)
+    _s = json.loads((v / "_System/schema.json").read_text(encoding="utf-8"))
+    _s["types"]["journal"]["fields"].append("format")
+    _s["types"]["journal"]["values"]["format"] = ["text", "voice"]
+    (v / "_System/schema.json").write_text(json.dumps(_s), encoding="utf-8")
+    r = subprocess.run(_cmd + ["--slug", "voice-memo-2"], capture_output=True, text=True)
+    _txt = (v / "02 Journal/2026/12/2026-12-06_voice-memo-2.md").read_text(encoding="utf-8") if r.returncode == 0 else r.stdout + r.stderr
+    check("with format back in the schema, --format is written", "\nformat: voice\n" in _txt, _txt)
+    r = subprocess.run(_cmd[:-1] + ["photo", "--slug", "photo-memo"], capture_output=True, text=True)
+    check("a format the schema does not list is refused", r.returncode != 0, r.stdout + r.stderr)
+
 tpl = (ROOT / "_System/Templates/journal.md").read_text(encoding="utf-8")
 check("the template has title, right under type", tpl.startswith("---\ntype: journal\ntitle: \n"), tpl[:60])
 check("the template starts its body right under the properties", tpl.split("\n---\n", 1)[1].startswith("## Original Text\n"), tpl)
