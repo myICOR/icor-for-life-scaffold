@@ -75,7 +75,7 @@ The person and the AI decide alike: a capture lands in one place first, and is c
 | What comes in | Where it lands first | Who puts it there |
 | --- | --- | --- |
 | a quick thought, a line, something to sort out later | today's daily note, `01 Daily Notes/YYYY/MM/YYYY-MM-DD.md` | the person (the AI never writes there) |
-| handwriting, a scan, anything not sorted yet | `00 Inbox/` (scans in `00 Inbox/Scanner Inbox/`) | ICOR Ink, the scanner, the person, or the AI |
+| handwriting, a scan, anything not sorted yet | `00 Inbox/` (scans in `00 Inbox/Scanner Inbox/`) | ICOR Handwriting, the scanner, the person, or the AI |
 | a web page, an article, a video, a post | a `source` in `06 Sources/` | the Web Clipper, Readwise, or the AI with `new-entity.py source` |
 | a highlight in a PDF | `04 Notes/Highlights/<PDF>/`, linked to the PDF | ICOR PDF Annotation |
 | a task | ICOR Planner, in `07 Planner/` | the person, or the AI with `in-obsidian.py add-task` |
@@ -115,7 +115,7 @@ Never make a new folder next to the numbered folders. In Obsidian the Objects pl
 
 ## What's core, what's optional
 
-`_System/parts.json` lists every piece that ships. **Core**, needed for the folder to work: the numbered folders, this page and `_System`; Obsidian's Daily notes, Templates, Properties and Bases; ICOR Objects, ICOR Journal, ICOR Planner and ICOR Interface (the ICOR for Life - INKLINE theme only changes the look). **Optional**, each removable on its own with nothing depending on it: ICOR Scratchpad, ICOR Holista AI, ICOR Connect, ICOR Focus, ICOR Canvases, ICOR Ink, ICOR Outliner, ICOR PDF Annotation, ICOR Terminal, ICOR SQLite Viewer, and the databases `11 Databases/Health.sqlite` and `11 Databases/Finance.sqlite`. Never assume an optional piece is there: check the plugin's folder in `.obsidian/plugins/` or the file before you use it, and say so when it is missing. Never remove a piece yourself unless the person asks.
+`_System/parts.json` lists every piece that ships. **Core**, needed for the folder to work: the numbered folders, this page and `_System`; Obsidian's Daily notes, Templates, Properties and Bases; ICOR Objects, ICOR Journal, ICOR Planner and ICOR Interface (the ICOR for Life - INKLINE theme only changes the look). **Optional**, each removable on its own with nothing depending on it: ICOR Scratchpad, ICOR Holista AI, ICOR Connect, ICOR Focus, ICOR Canvases, ICOR Handwriting, ICOR Outliner, ICOR PDF Annotation, ICOR Terminal, ICOR SQLite Viewer, and the databases `11 Databases/Health.sqlite` and `11 Databases/Finance.sqlite`. Never assume an optional piece is there: check the plugin's folder in `.obsidian/plugins/` or the file before you use it, and say so when it is missing. Never remove a piece yourself unless the person asks.
 
 **Health and money stay in their databases.** A person's health data and finances live in `11 Databases/Health.sqlite` and `11 Databases/Finance.sqlite`, on their computer. Read them through SQL (`sqlite3 -readonly`, or your own SQLite access) when they ask, and answer in your words. Never copy rows into a note, a journal entry or anywhere outside the folder, and never send them anywhere unless the person asks for exactly that. Write to them only when the person asks, and only in the tables `11 Databases/README.md` describes. The schemas are in `_System/Databases/`.
 
