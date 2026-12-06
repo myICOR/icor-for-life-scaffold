@@ -804,8 +804,8 @@ def record(root):
         if (root / rel).is_file():
             now = (root / rel).read_text(encoding="utf-8")
             found[rel].update({canonical_hash(now), canonical_hash(strip_comments(now))})
-    data = {"about": "SHA-256 of the canonical form (new-base.py canonical()) of every version of each base the "
-                     "scaffold shipped. new-base.py --restamp rewrites a base only when its hash is here.",
+    data = {"about": "SHA-256 of the canonical form (new-base.py canonical()) of every version of each base ICOR "
+                     "for Life shipped. new-base.py --restamp rewrites a base only when its hash is here.",
             "bases": {rel: sorted(found[rel]) for rel in sorted(want)}}
     out = Path(__file__).resolve().parent / SHIPPED_HASHES
     noteio.write_note(out, json.dumps(data, indent=1, ensure_ascii=False) + "\n")

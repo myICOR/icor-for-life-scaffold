@@ -1,5 +1,5 @@
 {
- "about": "SHA-256 of the canonical form (new-base.py canonical()) of every version of each base the scaffold shipped. new-base.py --restamp rewrites a base only when its hash is here.",
+ "about": "SHA-256 of the canonical form (new-base.py canonical()) of every version of each base ICOR for Life shipped. new-base.py --restamp rewrites a base only when its hash is here.",
  "bases": {
   "03 My Life/Goals/Goals.base": [
    "4df02d3f186795606a4281e9095aed064e8afb35a43779193b41edb9a0e1b843",
