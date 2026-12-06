@@ -24,6 +24,12 @@ preinstalled and turned on again. The AI team's room is gone: agents live outsid
 
 - **`check-quality.py` finds notes still under a temporary name.** The ICOR for Life plugins now make a new note at once, with no dialog first, under a temporary name ("Untitled note", "Untitled project 2", a journal entry's `2026-12-05_untitled`), and put the cursor in its title (ICOR-77; Tom, 2026-12-05: "it should instantly open an empty note"). An untouched one goes to the trash on its own; one that holds words is kept, and the new `untitled_leftovers` finding (a warning, the last metric) asks for a name. "untitled" was already a generic file name.
 
+### The AI Expansion is a standing rule (2026-12-05)
+
+- **Every journal entry an AI writes has `## AI Expansion`**, after `## Original Text`: context it knows, connections it sees, links to the person's notes, kept apart from their words, unless the person said they want none (Tom, 2026-12-05). The write-journal-entry skill, AGENTS.md ("What goes where") and `02 Journal/README.md` say so.
+- **The choice lives in `09 AI/Decisions.md`**: a dated line like `- 2026-12-05: No AI Expansion in journal entries`. A standing decision belongs there, and no AI goes against one without asking; `AboutMe.md` stays the person's own. `new-journal-entry.py` reads it (and `09 AI/Memory.md`, in case it was put there), warns and leaves the section out; the newest line that names AI Expansion wins, so a later line turns it back on.
+- **`new-journal-entry.py --expansion` and `--no-expansion`.** `--expansion` fills the section; `--no-expansion` leaves it out of one entry. `new-entity.py journal` hands both on. The person's words under Original Text are written as before, never touched.
+
 ### Nested and group sessions in conversations (2026-12-04)
 
 - **A conversation knows its session.** A bot's nested session (a named conversation for one narrower job, with the bot's memory) keeps its name in the conversation's new `session` field and the conversation it was started from in `parent` (a link to a conversation); a group session (one conversation with several bots, each answering from its own note) keeps its bots in `bots` (links to bots). ICOR Holista AI 1.8 writes them (Tom, 2026-12-03: a bot is a profile, a session a conversation that loads it). AGENTS.md says where these notes are.

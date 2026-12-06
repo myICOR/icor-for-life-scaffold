@@ -5,9 +5,21 @@ Usage:
   new-journal-entry.py --date 2026-08-27 --slug morning-run-in-the-rain \
       --journal-type thought --original "the user's exact words"
   ... --title "Morning run in the rain" --from "[[2026-08-27]]"
+  ... --expansion "what the AI adds"     (fills ## AI Expansion)
+  ... --no-expansion                     (no ## AI Expansion at all)
 
 `--title` fills the entry's `title` (the line it was made from, word for
 word); `--from` fills `from`, the link to the note it was made in.
+
+THE AI EXPANSION IS A STANDING RULE (Tom, 2026-12-05). An entry an AI writes
+always gets `## AI Expansion` after `## Original Text`: what the AI adds,
+marked as its own, so the person's words stay apart from it. `--expansion`
+fills it; without it the heading waits empty for the model. The person can
+say they want none: a line in `09 AI/Decisions.md` (or `09 AI/Memory.md`)
+like "No AI Expansion in journal entries". This script reads that itself,
+warns, and leaves the section out; the newest line that names AI Expansion
+wins, so a later "AI Expansion in journal entries again" turns it back on.
+`--no-expansion` leaves it out for this one entry.
 
 Deterministic parts owned here: path (YYYY/MM/), filename, frontmatter
 skeleton per GL-1002, the Original Text section written verbatim.
@@ -56,6 +68,8 @@ ap.add_argument("--format", help="how the entry arrived; absent = text")
 ap.add_argument("--original", required=True)
 ap.add_argument("--title", help="the entry's title, word for word (the line it was made from); fills `title`")
 ap.add_argument("--from", dest="made_from", help='the note it was made in, as a wikilink ("[[2026-08-27]]"); fills `from`')
+ap.add_argument("--expansion", help="what the AI adds: fills ## AI Expansion (left out when the person said they want none)")
+ap.add_argument("--no-expansion", action="store_true", help="leave ## AI Expansion out of this entry")
 ap.add_argument("--root", help="operate on another scaffold root (new-entity.py and the red tests pass it)")
 ap.add_argument("--mtime-from", help="source file whose modification time this entry must carry (imports: ALWAYS pass it; recency surfaces read filesystem mtime)")
 a = ap.parse_args()
@@ -78,6 +92,34 @@ if a.title is not None and (not a.title.strip() or "\n" in a.title):
 if a.made_from is not None and not re.fullmatch(r"\[\[[^\[\]\n]+\]\]", a.made_from.strip()):
     sys.exit(f"FAIL --from is a wikilink to the note it was made in, like \"[[2026-08-27]]\": {a.made_from}")
 
+if a.no_expansion and a.expansion is not None:
+    sys.exit("FAIL --expansion and --no-expansion together; pick one")
+
+
+def expansion_opt_out(root):
+    """The person's standing choice about AI Expansions, or None when they made none. Decisions.md is where it
+    belongs (a standing decision, dated, that no AI goes against without asking); Memory.md is read too, in case
+    an AI filed it there as a preference. In each file the newest line that names AI Expansion wins; Decisions.md
+    is asked first. Returns (True, line) for an opt-out, (False, line) for an opt-in again, None for no word."""
+    no = re.compile(r"\b(no|without|never|don['’]?t|do not|stop|off)\b[^.\n]{0,40}\bAI[ -]?Expansions?\b"
+                    r"|\bAI[ -]?Expansions?\b[^.\n]{0,20}\b(off|no more)\b", re.I)
+    for name in ("Decisions.md", "Memory.md"):
+        f = root / "09 AI" / name
+        if not f.is_file():
+            continue
+        lines = [ln.strip() for ln in f.read_text(encoding="utf-8").splitlines()
+                 if re.match(r"\s*(?:[-*+]|\d+\.)\s+", ln) and re.search(r"\bAI[ -]?Expansions?\b", ln, re.I)]
+        if lines:
+            return (bool(no.search(lines[-1])), f"09 AI/{name}: {lines[-1]}")
+    return None
+
+
+choice = expansion_opt_out(ROOT)
+with_expansion = not a.no_expansion
+if with_expansion and choice and choice[0]:
+    with_expansion = False
+    print(f"WARN the person wants no AI Expansion ({choice[1]}); the entry has none", file=sys.stderr)
+
 dest = ROOT / "02 Journal" / f"{d:%Y}" / f"{d:%m}" / f"{d}_{a.slug}.md"
 if dest.exists():
     sys.exit(f"FAIL entry already exists: {dest}")
@@ -91,7 +133,11 @@ from_line = f"from: {json.dumps(a.made_from.strip(), ensure_ascii=False)}\n" if 
 # written through .strip(), which quietly ate a deliberate leading indent or
 # a trailing blank line out of the one section GL-1003 calls sacred (Brian
 # Carroll, T16-4). The .strip() survives only in the empty-input guard above,
-# where it is asking a question rather than changing the text.
+# where it is asking a question rather than changing the text. The AI
+# Expansion comes after it and never touches it.
+expansion = ""
+if with_expansion:
+    expansion = "\n## AI Expansion\n\n" + (a.expansion.rstrip("\n") + "\n" if a.expansion else "")
 noteio.write_note(dest, f"""---
 type: journal
 {title_line}date: {d}
@@ -104,10 +150,7 @@ linked_projects: []
 ## Original Text
 
 {a.original}
-
-## AI Expansion
-
-""")
+{expansion}""")
 if a.mtime_from:
     import os, pathlib
     ref = pathlib.Path(a.mtime_from).expanduser()

@@ -6,7 +6,7 @@ The life scripts. Run from the folder's root with `python3 _System/Tools/<script
 | --- | --- |
 | `new-entity.py` | creates one object (project, goal, person, note…) from its template, in its folder, linked: `new-entity.py note "Title" --link "[[Health]]" --set note_type=outline`; `--list` shows the types, also the ones you added; an artifact gets a folder of its own, `04 Notes/Artifacts/<Title>/<Title>.md`, with its page beside it; `--from "[[2026-12-04]]"` links the note it was made in (`from`, any type); a journal entry's title is the line word for word, in `title` |
 | `ai-log.py` | adds an entry to today's AI log in `09 AI/Log/`: `ai-log.py --who Claude --where "08 Workbench/2026-11-28 Plan" "what changed"`; never edits an earlier entry |
-| `new-journal-entry.py` | creates a journal entry with the person's words verbatim; `--title` fills `title` (the line it was made from), `--from` fills `from` |
+| `new-journal-entry.py` | creates a journal entry with the person's words verbatim; `--title` fills `title` (the line it was made from), `--from` fills `from`; `## AI Expansion` comes by default (`--expansion` fills it), left out with `--no-expansion` or when `09 AI/Decisions.md` says "No AI Expansion" |
 | `find-entity.py` | finds the note a name or alias belongs to, so one thing never gets two notes |
 | `set-property.py` | sets or removes one property on one note, within the schema |
 | `stamp-processed.py` | stamps an Inbox capture or a document note as processed and archives the capture (never a scratchpad) |

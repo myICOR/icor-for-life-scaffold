@@ -58,7 +58,7 @@ The numbered folders follow the ICOR stages (`stages` in `_System/schema.json`):
 
 ## What goes where
 
-- **The person wrote it, and it has a date as its identity** (what happened, what they thought): a journal entry, `02 Journal/YYYY/MM/YYYY-MM-DD_<slug>.md`, one of four types: interaction, note, thought, milestone.
+- **The person wrote it, and it has a date as its identity** (what happened, what they thought): a journal entry, `02 Journal/YYYY/MM/YYYY-MM-DD_<slug>.md`, one of four types: interaction, note, thought, milestone. Their words go under `## Original Text`, word for word. An entry you write always has `## AI Expansion` after it: what you add (context, connections, links to their notes), kept apart from their words. Leave it out only when they have said they want none: a line in `09 AI/Decisions.md` like "No AI Expansion in journal entries". `new-journal-entry.py` reads that line itself.
 - **The person's knowledge with a subject that keeps changing** (an idea, an outline, meeting notes, a draft): a note in `04 Notes/`, linked to its project, Key Element or topic.
 - **Someone else made it** (a book, an article, a video, a podcast, a post): a `source` in `06 Sources/`, linked to what it serves. When the person keeps its file (a PDF of the article or paper), the file goes in `10 Files/Documents/` and the source's `source_file` links to it, with no `document` note beside it: ICOR PDF Annotation then links every highlight in that PDF back to the source. The person's own thought about it is a journal entry or note that links to the source.
 - **A fact about a person or company**: a property on their note in `05 Contacts/`. The conversation itself is a journal entry of type `interaction` that links to them.

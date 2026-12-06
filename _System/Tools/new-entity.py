@@ -387,6 +387,8 @@ def main():
     ap.add_argument("--original", help="journal only: the user's exact words")
     ap.add_argument("--date", help="journal only: the entry's date (default today)")
     ap.add_argument("--format", help="journal only: voice|photo|meeting-notes|other")
+    ap.add_argument("--expansion", help="journal only: what the AI adds, under ## AI Expansion")
+    ap.add_argument("--no-expansion", action="store_true", help="journal only: leave ## AI Expansion out")
     a = ap.parse_args()
     root = Path(a.root).resolve() if a.root else DEFAULT_ROOT
     add_schema_types(root)
@@ -433,7 +435,8 @@ def main():
         made_from = "[[%s]]" % hits[0].stem
 
     journal_only = {"--journal-type": a.journal_type, "--original": a.original,
-                    "--date": a.date, "--format": a.format}
+                    "--date": a.date, "--format": a.format,
+                    "--expansion": a.expansion, "--no-expansion": a.no_expansion}
     if a.type != "journal":
         used = [k for k, v in journal_only.items() if v]
         if used:
@@ -461,6 +464,10 @@ def main():
             argv += ["--from", made_from]
         if a.format:
             argv += ["--format", a.format]
+        if a.expansion is not None:
+            argv += ["--expansion", a.expansion]
+        if a.no_expansion:
+            argv += ["--no-expansion"]
         return subprocess.run(argv).returncode
 
     folder = root / ROOMS[a.type]
