@@ -13,7 +13,7 @@ A handwritten note is a note of type `handwriting` (`_System/schema.json`): new 
    - **Drawings**: each sketch, diagram, chart or picture in one or two plain lines: what it shows, what is connected to what, any labels in it.
    - **What it connects to**: the Key Element, Goal, Project, Topic, Habit or person it is about (skill **capture** decides), as suggestions with `[[wikilinks]]` only to notes that exist (`find-entity.py`).
 4. **Ask, then carry it on** (one question, their choice), and fill the note's own `projects`, `key_elements`, `topics`, `people` with the links they agreed to:
-   - **link as context**: the note or running Workbench project it serves (`08 Workbench/<date> <name>/brief - <name>.md`) gets `![[<handwritten note>]]` at its end, and the handwritten note's `processed_into` gets that note's link;
+   - **link as context**: the note or running Workbench project it serves (`08 Workbench/<date> <name>/brief - <name>.md`) gets `![[<handwritten note>]]` at its end, and the handwritten note's `processed_into` gets that note's link, and set `processed: true`; ICOR Handwriting then files the note in `04 Notes/Handwriting/` (don't move it yourself).
    - **turn it into objects**: a journal entry (skill **write-journal-entry**), a note, a task (tell them; it belongs in their task app), a new project or topic (skill **new-object**, ask first);
    - **archive**: `processed: true`, a one-line `processed_summary`, and the note moved to `04 Notes/Handwriting/` (in Obsidian, Process, Archive in ICOR Handwriting does exactly this);
    - or it stays in the inbox for later, and that is fine.
