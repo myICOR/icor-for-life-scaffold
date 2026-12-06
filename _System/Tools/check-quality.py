@@ -31,7 +31,7 @@ Exit 0 = the report was produced (read `health` for the verdict).
 Exit 1 = refused: the path is not a scaffold, or the report cannot be
 written. A missing report is never a green.
 """
-import argparse, datetime, importlib.util, json, re, sys, time
+import argparse, datetime, difflib, importlib.util, json, re, sys, time
 from pathlib import Path
 
 # NO BYTECODE IN THE TREE WE ARE POINTED AT. This script importlib-loads a
@@ -525,9 +525,6 @@ def run(root):
     # the right file.
     team = new_base.team_types(root)
 
-    def gl(t):
-        return "the schema"
-
     files, notes = collect(root)
     resolve = resolver(files, notes)
     findings = []
@@ -630,17 +627,19 @@ def run(root):
                     values["missing_required_fields"] += 1
                     add("missing_required_fields", posix,
                         "Required field `%s` is missing or empty." % field,
-                        "Fill `%s` in the Properties panel (%s)." % (field, gl(t)))
+                        "Fill `%s` in the Properties panel." % field)
 
         # --- invented fields -------------------------------------------------
         if t in declared:
             for field in sorted(front):
                 if field not in declared[t]:
                     values["invented_fields"] += 1
+                    near = difflib.get_close_matches(field, sorted(declared[t]), n=1, cutoff=0.8)
                     add("invented_fields", posix,
-                        "`%s` is not a %s field for type `%s`." % (field, gl(t), t),
-                        "Rename it to the %s field that means this, or "
-                        "add it to %s first and then use it." % (gl(t), gl(t)))
+                        "`%s` is not a field of %s in the schema." % (field, t),
+                        ("Rename it to `%s`, or add `%s` to the schema first and then use it." % (near[0], field))
+                        if near else
+                        ("Rename it to a field of %s, or add `%s` to the schema first and then use it." % (t, field)))
 
         # --- from: the note this object was made in, one link --------------------
         # ICOR Objects writes it on an object made from a line of a note (inline
