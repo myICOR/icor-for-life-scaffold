@@ -206,10 +206,25 @@ metric = [m for m in rep["metrics"] if m["id"] == "generic_names"]
 check("a generic name is a finding with the name it should have",
       len(gen) == 1 and gen[0]["path"] == "08 Workbench/2026-12-03 Garden plan/brief.md"
       and "brief - Garden plan.md" in gen[0]["action"] and gen[0]["severity"] == "attention", gen)
-check("the metric is the last one, a warning", rep["metrics"][-1]["id"] == "generic_names"
-      and metric and metric[0]["value"] == 1 and metric[0]["severity"] == "attention", rep["metrics"][-1])
+check("the metric is a warning, right before untitled leftovers", rep["metrics"][-2]["id"] == "generic_names"
+      and metric and metric[0]["value"] == 1 and metric[0]["severity"] == "attention", rep["metrics"][-2])
+print("check-quality.py: untitled leftovers (ICOR-77)")
+u = tmp / "u"
+shutil.copytree(ROOT, u, ignore=shutil.ignore_patterns(".git", "release", "tests", "__pycache__"))
+write(u, "04 Notes/Untitled note.md", "---\ntype: note\nnote_type: idea\n---\nRoof repair plan\n")
+write(u, "03 My Life/Projects/Untitled project 2.md", "---\ntype: project\nstatus: draft\n---\n")
+write(u, "02 Journal/2026/12/2026-12-05_untitled-2.md", "---\ntype: journal\njournal_type: thought\n---\n")
+write(u, "04 Notes/Untitled thoughts on roofs.md", "---\ntype: note\nnote_type: idea\n---\n")
+r = subprocess.run([sys.executable, "-B", str(u / "_System/Tools/check-quality.py"), str(u), "--json"], capture_output=True, text=True)
+rep = json.loads(r.stdout)
+left = sorted(f["path"] for f in rep["findings"] if f["metric"] == "untitled_leftovers")
+check("a note under a temporary name is an untitled leftover, as a warning, last metric",
+      left == ["02 Journal/2026/12/2026-12-05_untitled-2.md", "03 My Life/Projects/Untitled project 2.md", "04 Notes/Untitled note.md"]
+      and rep["metrics"][-1]["id"] == "untitled_leftovers" and rep["metrics"][-1]["severity"] == "attention", left)
 r = subprocess.run([sys.executable, "-B", str(TOOLS / "check-quality.py"), str(ROOT), "--json"], capture_output=True,
                    text=True)
+check("the folder that ships has no untitled leftover",
+      not [f for f in json.loads(r.stdout)["findings"] if f["metric"] == "untitled_leftovers"])
 check("the folder that ships has no generic name",
       not [f for f in json.loads(r.stdout)["findings"] if f["metric"] == "generic_names"])
 

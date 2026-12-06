@@ -92,6 +92,9 @@ THRESHOLDS = {
     "duplicate_entities": {"attention": 1, "broken": 5},
     # a name like brief.md or draft.md says nothing outside its folder; a warning, never broken
     "generic_names": {"attention": 1, "broken": 10 ** 9},
+    # a note still under the temporary name a new note opens with ("Untitled note", "2026-12-05_untitled"): it holds
+    # words (an untouched one goes to the trash on its own), so it is kept, but it wants a name; a warning, never broken
+    "untitled_leftovers": {"attention": 1, "broken": 10 ** 9},
 }
 
 # The metric order IS the contract with the plugin; never reorder.
@@ -109,10 +112,14 @@ METRIC_ORDER = [
     ("unconsumed_references", "Unread sources", "notes"),
     ("duplicate_entities", "Duplicate entities", "pairs"),
     ("generic_names", "Generic file names", "notes"),       # added 3 Dec 2026, at the end: the order is the contract
+    ("untitled_leftovers", "Untitled leftovers", "notes"),   # added 5 Dec 2026 (ICOR-77, instant creation), at the end
 ]
 # Where a member or an AI reads what to do about a metric. The key stays `sop` (report schema 1); its value
 # is a page in the folder, never an internal id (qualification R2-14, 2026-12-02).
 SOP = "09 AI/Skills/check-quality/SKILL.md"
+# The temporary names the suite's instant creation gives a new note (ICOR kit 1.9.0, fresh.ts): "Untitled note",
+# "Untitled key element 2", a journal entry's "2026-12-05_untitled-3".
+UNTITLED = re.compile(r"^(?:Untitled [a-z]+(?: [a-z]+)?(?: \d+)?|\d{4}-\d{2}-\d{2}_untitled(?:-\d+)?)$")
 MAX_FINDINGS = 200
 # Two metrics describe one queue: how many are waiting, and how long the
 # oldest has waited. A per-file finding belongs to the count metric but
@@ -591,6 +598,14 @@ def run(root):
                     "The note links to nothing in the vault.",
                     "Add one wikilink in %s to the thing it belongs to."
                     % " / ".join(LINK_RULE[t]))
+
+        # --- untitled leftovers: a new note that kept its temporary name (ICOR-77) --
+        if UNTITLED.match(rel.stem):
+            values["untitled_leftovers"] += 1
+            add("untitled_leftovers", posix,
+                "`%s` still has the temporary name it was made with." % rel.name,
+                "Give it a name: type one in its title in Obsidian (links follow), or delete it if it holds nothing "
+                "worth keeping.")
 
         # --- enums ---------------------------------------------------------
         for field, allowed in enums.get(t, {}).items():
