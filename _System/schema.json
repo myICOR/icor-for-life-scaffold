@@ -477,7 +477,7 @@
       "folder": "03 My Life/Goals",
       "template": "goal.md",
       "icon": "target",
-      "color": "teams",
+      "color": "refine",
       "owner": "you",
       "required": [
         "status"

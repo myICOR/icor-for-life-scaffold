@@ -34,7 +34,7 @@ What you may do on your own, and what needs the person's OK first. The person ca
 
 ## The folders, by ICOR stage
 
-The numbered folders follow the ICOR stages (`stages` in `_System/schema.json`): what comes in, what is kept and connected, what goes out, and what you learn from it. Each stage has its colour (`palette` in the schema: Input blue, Control green, Output pink, Refine orange, and the ICOR for Teams purple), and each type names its own (`color`): goals and projects purple, habits pink, the journal blue. A folder wears its stage's colour, a type's own folder its type's.
+The numbered folders follow the ICOR stages (`stages` in `_System/schema.json`): what comes in, what is kept and connected, what goes out, and what you learn from it. Each stage has its colour (`palette` in the schema: Input blue, Control green, Output pink, Refine orange, and the ICOR for Teams purple), and each type names its own (`color`): goals amber, projects purple, habits pink, the journal blue. A folder wears its stage's colour, a type's own folder its type's.
 
 | Stage | Folder | What lives there |
 | --- | --- | --- |
