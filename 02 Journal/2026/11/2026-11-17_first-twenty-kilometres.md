@@ -3,7 +3,6 @@ type: journal
 date: 2026-11-17
 journal_type: milestone
 created: 2026-11-17
-format: 
 key_element: "[[Health]]"
 mood: Great
 linked_people: []

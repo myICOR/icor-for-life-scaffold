@@ -58,13 +58,12 @@ _nio.loader.exec_module(noteio)
 
 DEFAULT_ROOT = Path(__file__).resolve().parents[2]
 TYPES = {"interaction", "note", "thought", "milestone"}
-FORMATS = {"text", "voice", "photo", "meeting-notes", "other"}
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--date", required=True)
 ap.add_argument("--slug", required=True)
 ap.add_argument("--journal-type", required=True)
-ap.add_argument("--format", help="how the entry arrived; absent = text")
+ap.add_argument("--format", help="how the entry arrived, only where this folder's schema gives the journal a `format` field (it ships without one since 3.0)")
 ap.add_argument("--original", required=True)
 ap.add_argument("--title", help="the entry's title, word for word (the line it was made from); fills `title`")
 ap.add_argument("--from", dest="made_from", help='the note it was made in, as a wikilink ("[[2026-08-27]]"); fills `from`')
@@ -83,8 +82,19 @@ if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+){0,7}", a.slug):
     sys.exit(f"FAIL slug must be lowercase-hyphenated: {a.slug}")
 if a.journal_type not in TYPES:
     sys.exit(f"FAIL journal-type must be one of {sorted(TYPES)}; never invent a fifth")
-if a.format is not None and a.format not in FORMATS:
-    sys.exit(f"FAIL format must be one of {sorted(FORMATS)}")
+if a.format is not None:
+    # `format` left the journal in 3.0 (Tom, 2026-12-06: a meeting has its own object, a note is its own object); a
+    # person who adds it back to their schema gets it written again, with the values their schema gives
+    try:
+        _j = json.loads((ROOT / "_System" / "schema.json").read_text(encoding="utf-8"))["types"]["journal"]
+    except (OSError, ValueError, KeyError):
+        _j = {}
+    if "format" not in _j.get("fields", []):
+        sys.exit("FAIL this folder's schema gives the journal no `format` field; leave --format out "
+                 "(or add the field to _System/schema.json first, when the person asks)")
+    _formats = _j.get("values", {}).get("format")
+    if _formats and a.format not in _formats:
+        sys.exit(f"FAIL format must be one of {sorted(_formats)}")
 if not a.original.strip():
     sys.exit("FAIL empty --original; the user's words are required")
 if a.title is not None and (not a.title.strip() or "\n" in a.title):

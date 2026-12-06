@@ -128,6 +128,13 @@ check("journal: pinned is an optional field", "pinned" in j["fields"] and "pinne
 ptypes = json.loads((ROOT / ".obsidian/types.json").read_text())["types"]
 check("pinned is a checkbox property", ptypes.get("pinned") == "checkbox", ptypes.get("pinned"))
 check("the journal template leaves pinned out", "pinned" not in (ROOT / "_System/Templates/journal.md").read_text(encoding="utf-8"))
+# --- Tom's quick look (2026-12-06): no `format` on the journal out of the box; a person's or company's `image` ----------
+check("journal: no format field out of the box (a meeting is its own object)", "format" not in j["fields"] and "format" not in j.get("values", {}), j["fields"])
+check("the journal template has no format line", not re.search(r"^format:", (ROOT / "_System/Templates/journal.md").read_text(encoding="utf-8"), re.M))
+for _t in ("person", "company"):
+    check(f"{_t}: has an optional image field", "image" in schema["types"][_t]["fields"] and "image" not in schema["types"][_t]["required"] and "image" not in schema["types"][_t]["links"], schema["types"][_t]["fields"])
+    check(f"the {_t} template has an empty image line", re.search(r"^image: *$", (ROOT / f"_System/Templates/{_t}.md").read_text(encoding="utf-8"), re.M) is not None)
+check("the schema says what image is", "`image`" in schema["$comment"] and "10 Files/Images" in schema["$comment"])
 check("schema: new types of your own go in 04 Notes (inner) or 06 Sources (outer)",
       schema.get("worlds") == {"inner": "04 Notes", "outer": "06 Sources"}, schema.get("worlds"))
 check("only the daily note is named YYYY-MM-DD.md: another note of that name takes the day's links",
