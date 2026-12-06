@@ -23,7 +23,7 @@ properties:
     displayName: File
 views:
   - type: table
-    name: Videos
+    name: Recent
     order:
       - file.name
       - note.video_type
@@ -35,11 +35,16 @@ views:
     sort:
       - property: note.recorded_on
         direction: DESC
+    columnSize:
+      file.name: 300
   - type: cards
-    name: Videos gallery
-    image: note.preview_image
+    name: Gallery
     order:
       - file.name
       - note.video_type
       - note.recorded_on
       - note.duration
+    sort:
+      - property: note.recorded_on
+        direction: DESC
+    image: note.preview_image

@@ -533,7 +533,7 @@ def reading_queue_cases(tmp):
     print("Reading queue vs unread sources")
     v = fresh(tmp, "rq")
     NB = load("nb_rq", v / SCRIPTS / "new-base.py")
-    views = {x["name"]: x for x in NB.REGISTRY["source"]["extra_views"]}
+    views = {x["name"]: x for x in NB.REGISTRY["source"]["views"]}
     queue = views["Reading queue"]["filters"]
     check("new-base's Reading queue keeps a source unless consumed is true",
           "note.consumed != true" in queue and not any("== false" in f for f in queue),

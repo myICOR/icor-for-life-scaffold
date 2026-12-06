@@ -25,11 +25,18 @@ properties:
     displayName: Topics
 views:
   - type: table
-    name: Artifacts
+    name: By status
+    groupBy:
+      property: note.status
+      direction: ASC
+    groupOrder:
+      - final
+      - draft
+      - retired
+      - null
     order:
       - file.name
       - note.artifact_type
-      - note.status
       - note.version
       - note.made_by
       - note.projects
@@ -38,11 +45,16 @@ views:
     sort:
       - property: file.name
         direction: ASC
+    columnSize:
+      file.name: 280
   - type: cards
-    name: Artifacts gallery
-    image: note.preview_image
+    name: Gallery
     order:
       - file.name
       - note.artifact_type
       - note.status
       - note.version
+    sort:
+      - property: file.name
+        direction: ASC
+    image: note.preview_image

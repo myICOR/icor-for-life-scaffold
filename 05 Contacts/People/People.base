@@ -11,27 +11,56 @@ properties:
     displayName: Name
   note.role:
     displayName: Role
-  note.relation:
-    displayName: Relation
   note.companies:
     displayName: Companies
-  note.email:
-    displayName: Email
+  note.relation:
+    displayName: Relation
   note.last_contact:
     displayName: Last contact
   note.next_action:
     displayName: Next action
+  note.email:
+    displayName: Email
 views:
   - type: table
-    name: People
+    name: Recent
     order:
       - file.name
       - note.role
-      - note.relation
       - note.companies
-      - note.email
+      - note.relation
       - note.last_contact
       - note.next_action
     sort:
+      - property: note.last_contact
+        direction: DESC
+    columnSize:
+      file.name: 220
+      note.role: 200
+      note.next_action: 260
+  - type: table
+    name: A–Z
+    order:
+      - file.name
+      - note.role
+      - note.companies
+      - note.relation
+      - note.email
+      - note.last_contact
+    sort:
       - property: file.name
         direction: ASC
+    columnSize:
+      file.name: 220
+      note.role: 200
+  - type: cards
+    name: Cards
+    order:
+      - file.name
+      - note.role
+      - note.companies
+      - note.last_contact
+    sort:
+      - property: file.name
+        direction: ASC
+    cardSize: 240

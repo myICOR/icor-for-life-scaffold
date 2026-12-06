@@ -38,6 +38,9 @@ views:
     sort:
       - property: note.planned_day
         direction: ASC
+    columnSize:
+      note.done_local: 56
+      note.title: 340
   - type: table
     name: Done
     filters:
@@ -49,3 +52,21 @@ views:
       - note.title
       - note.planned_day
       - note.linked_note
+    sort:
+      - property: note.planned_day
+        direction: DESC
+    columnSize:
+      note.done_local: 56
+      note.title: 340
+  - type: list
+    name: Compact
+    filters:
+      and:
+        - note.done_local != true
+        - note.status != "done"
+    order:
+      - note.title
+      - note.planned_day
+    sort:
+      - property: note.planned_day
+        direction: ASC
