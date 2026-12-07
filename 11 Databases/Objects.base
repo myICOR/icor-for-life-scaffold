@@ -1,5 +1,6 @@
-# Every object in one place: all of them, and one view per type. ICOR Objects adds a view for each
-# type you add. The bases in the type folders (Projects.base, People.base…) show each type with all its fields.
+# Every object in one place: the hundred changed last first, then all of them, and one view per type. ICOR Objects
+# adds a view for each type you add. The bases in the type folders (Projects.base, People.base…) show each type
+# with all its fields.
 filters:
   and:
     - file.ext == "md"
@@ -17,7 +18,24 @@ properties:
     displayName: "Created"
   note.tags:
     displayName: "Tags"
+  file.mtime:
+    displayName: "Changed"
 views:
+  - type: table
+    name: "Recently changed"
+    filters:
+      and:
+        - note.type != "journal"
+        - note.type != "capture"
+        - note.type != "conversation"
+    order:
+      - file.name
+      - note.type
+      - file.mtime
+    sort:
+      - property: file.mtime
+        direction: DESC
+    limit: 100
   - type: table
     name: "All objects"
     filters:
