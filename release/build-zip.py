@@ -3,7 +3,13 @@
 
     python3 release/build-zip.py            a release: every plugin from its GitHub release
     python3 release/build-zip.py --local    local testing: plugins may come from local builds (the zip says -local)
-    options: --out <dir> (default release/dist), --unzip-to <dir> (also unpack it there, for Obsidian)
+    options: --out <dir> (default release/dist), --unzip-to <dir> (also unpack it there, for Obsidian),
+             --staging <dir> (where the local builds are; see below)
+
+WHERE THE LOCAL BUILDS ARE is personal, so the lock names each build only by its folder inside the staging folder
+("icor-for-life-objects"), never by a path on someone's computer. The staging folder comes from --staging, else the
+ICOR_STAGING environment variable, else "staging" in release/vaults.local.json (ignored by git, shared with
+release/align.py). An absolute path in the lock still works, for an older lock.
 
 What it does, in order:
   1. the tree is `git archive HEAD`: committed files only, so nothing uncommitted or ignored can reach a member;
@@ -35,18 +41,40 @@ def git(*args):
     return subprocess.run(["git", "-C", str(REPO), *args], capture_output=True, check=True).stdout
 
 
+CONFIG = REPO / "release" / "vaults.local.json"
+
+
+def staging_folder(given=None):
+    """The staging folder of the local builds: --staging, ICOR_STAGING, or "staging" in release/vaults.local.json."""
+    s = given or os.environ.get("ICOR_STAGING")
+    if not s and CONFIG.is_file():
+        s = json.loads(CONFIG.read_text(encoding="utf-8")).get("staging")
+    return Path(s).expanduser() if s else None
+
+
+def local_folder(local, staging):
+    """A lock entry's local build: a folder name inside the staging folder (or, in an older lock, an absolute path)."""
+    p = Path(local).expanduser()
+    if p.is_absolute():
+        return p
+    if staging is None:
+        raise SystemExit(f"BLOCKED the lock names the local build {local!r} inside the staging folder, and no staging "
+                         f"folder is set: pass --staging <dir>, set ICOR_STAGING, or put \"staging\" in {CONFIG.name}")
+    return staging / p
+
+
 def from_local(src, local_ok):
     """A local build is used for --local, or when the entry has no GitHub release (then a release build stops)."""
     return "local" in src and (local_ok or "github" not in src)
 
 
-def fetch(entry, kind, local_ok, cache):
+def fetch(entry, kind, local_ok, cache, staging=None):
     """The files of one plugin or the theme, checked against the lock."""
     src, out = entry["source"], {}
     if from_local(src, local_ok):
         if not local_ok:
             raise SystemExit(f"BLOCKED {entry.get('id', entry.get('name'))} comes from a local build; a release takes GitHub releases only (or pass --local)")
-        d = Path(src["local"])
+        d = local_folder(src["local"], staging)
         for f in entry["files"]:
             out[f] = (d / f).read_bytes()
     else:
@@ -69,7 +97,9 @@ def main():
     ap.add_argument("--local", action="store_true")
     ap.add_argument("--out", default=str(REPO / "release/dist"))
     ap.add_argument("--unzip-to")
+    ap.add_argument("--staging", help="the staging folder of the local builds (else ICOR_STAGING or release/vaults.local.json)")
     a = ap.parse_args()
+    staging = staging_folder(a.staging)
 
     version = git("show", "HEAD:.icor-for-life/VERSION").decode().strip()
     commit = git("rev-parse", "--short", "HEAD").decode().strip()
@@ -101,13 +131,13 @@ def main():
         for p in lock["plugins"]:
             d = stage / ".obsidian/plugins" / p["id"]
             d.mkdir(parents=True)
-            for f, b in fetch(p, "plugin", a.local, cache).items():
+            for f, b in fetch(p, "plugin", a.local, cache, staging).items():
                 (d / f).write_bytes(b)
             print(f"    plugin {p['id']} {p['version']} ({'local' if from_local(p['source'], a.local) else 'GitHub release'})")
         th = lock["theme"]
         d = stage / ".obsidian/themes" / th["name"]
         d.mkdir(parents=True)
-        for f, b in fetch(th, "theme", a.local, cache).items():
+        for f, b in fetch(th, "theme", a.local, cache, staging).items():
             (d / f).write_bytes(b)
         print(f"    theme {th['name']} {th['version']} ({'local' if from_local(th['source'], a.local) else 'GitHub release'})")
 

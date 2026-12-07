@@ -46,16 +46,16 @@ for t, v in types.items():
 for folder in schema["folders"]:
     check(f"folder exists: {folder}", (ROOT / folder).is_dir())
 
-# --- the ICOR stages (Tom, 2026-11-23): flat folders, numbered in stage order, each in exactly one stage ------------
-# The Workbench layout (Tom, 2026-11-28): Inner World's folders on top, a Workbench to work in, an AI folder for Refine.
+# --- the ICOR stages (2026-11-23): flat folders, numbered in stage order, each in exactly one stage ------------
+# The Workbench layout (2026-11-28): Inner World's folders on top, a Workbench to work in, an AI folder for Refine.
 NEW = ["00 Inbox", "01 Daily Notes", "02 Journal", "03 My Life", "04 Notes", "05 Contacts", "06 Sources", "07 Planner",
        "08 Workbench", "09 AI", "10 Files", "11 Databases"]
 check("schema: the twelve folders, in number order", list(schema.get("folders", {})) == NEW, list(schema.get("folders", {})))
 check("schema: no rooms key any more", "rooms" not in schema)
 stages = schema.get("stages", {})
 check("schema: four stages, Input Control Output Refine", list(stages) == ["input", "control", "output", "refine"], list(stages))
-# Journal is Input (Tom, 2026-12-02): "Inside the courses, I thought it's an input concept, and therefore it would be blue".
-# The folder order (Tom, 2026-12-02): "move inbox top, then daily notes then journal in the folder order".
+# Journal is Input (2026-12-02): "Inside the courses, I thought it's an input concept, and therefore it would be blue".
+# The folder order (2026-12-02): "move inbox top, then daily notes then journal in the folder order".
 want = {"input": ("#5271FC", NEW[:3]), "control": ("#52F49A", NEW[3:7] + NEW[10:]),
         "output": ("#FD63FF", NEW[7:9]), "refine": ("#F8A73E", ["09 AI"])}
 for st, (colour, folders) in want.items():
@@ -63,7 +63,7 @@ for st, (colour, folders) in want.items():
     check(f"stage {st}: its folders", stages.get(st, {}).get("folders") == folders, stages.get(st))
 check("every folder is in exactly one stage", sorted(f for st in stages.values() for f in st.get("folders", [])) == sorted(NEW))
 
-# --- colours of their own (Tom, 2026-12-02): one palette, and every type names a key of it ----------------------------
+# --- colours of their own (2026-12-02): one palette, and every type names a key of it ----------------------------
 # Goals and projects in the ICOR for Teams purple, habits in Output pink "as it is tasks to do", Journal in Input blue.
 palette = schema.get("palette", {})
 check("schema: a palette of the four stages and teams",
@@ -83,7 +83,7 @@ for colour, members in WANT_COLOUR.items():
         check(f"type {t} is {colour}", schema["types"].get(t, {}).get("color") == colour, schema["types"].get(t, {}).get("color"))
 check("every type has its colour in the contract", sorted(schema["types"]) == sorted(t for ts in WANT_COLOUR.values() for t in ts),
       sorted(set(schema["types"]) ^ {t for ts in WANT_COLOUR.values() for t in ts}))
-# --- project statuses and pinned journal entries (Tom, 2026-12-02, the suite APIs contract) --------------------------
+# --- project statuses and pinned journal entries (2026-12-02, the suite APIs contract) --------------------------
 proj = schema["types"]["project"]
 check("project statuses: draft, active, paused, done, dropped", proj["values"]["status"] == ["draft", "active", "paused", "done", "dropped"],
       proj["values"]["status"])
@@ -98,7 +98,7 @@ for t_, spec in schema["types"].items():
             check(f"{t_}: optional_when {f} keys on a field with those values", set(vals) <= set(spec["values"].get(cf, [])), (cf, vals))
     for f, labels in (spec.get("labels") or {}).items():
         check(f"{t_}: a label for every value of {f}", set(labels) == set(spec["values"].get(f, [])), labels)
-# --- inline objects (Tom, 2026-12-04): the journal's title, the fields shown while writing, the note it was made in ----
+# --- inline objects (2026-12-04): the journal's title, the fields shown while writing, the note it was made in ----
 for t_, spec in schema["types"].items():
     q = spec.get("quick")
     if q is None:
@@ -128,7 +128,7 @@ check("journal: pinned is an optional field", "pinned" in j["fields"] and "pinne
 ptypes = json.loads((ROOT / ".obsidian/types.json").read_text())["types"]
 check("pinned is a checkbox property", ptypes.get("pinned") == "checkbox", ptypes.get("pinned"))
 check("the journal template leaves pinned out", "pinned" not in (ROOT / "_System/Templates/journal.md").read_text(encoding="utf-8"))
-# --- Tom's quick look (2026-12-06): no `format` on the journal out of the box; a person's or company's `image` ----------
+# --- the quick look (2026-12-06): no `format` on the journal out of the box; a person's or company's `image` ----------
 check("journal: no format field out of the box (a meeting is its own object)", "format" not in j["fields"] and "format" not in j.get("values", {}), j["fields"])
 check("the journal template has no format line", not re.search(r"^format:", (ROOT / "_System/Templates/journal.md").read_text(encoding="utf-8"), re.M))
 for _t in ("person", "company"):
@@ -173,7 +173,7 @@ said = [f for f in tracked if f.endswith(".md") and f != ".icor-for-life/CHANGEL
         and WORD.search((ROOT / f).read_text(encoding="utf-8"))]
 check("no member- or AI-facing page says room", not said, said)
 
-# --- how notes are written (Tom, 2026-11-23): no hard wraps, no blank first line, no title heading ------------------
+# --- how notes are written (2026-11-23): no hard wraps, no blank first line, no title heading ------------------
 import importlib.util as _iu
 _spec = _iu.spec_from_file_location("tidy", ROOT / "_System/Tools/tidy-markdown.py")
 TIDY = _iu.module_from_spec(_spec); _spec.loader.exec_module(TIDY)
@@ -213,7 +213,7 @@ check("the release builder copies 09 AI/Skills to both places and blocks a zip w
       'for target in (".agents/skills", ".claude/skills"):\n            shutil.copytree(stage / "09 AI/Skills", stage / target)' in _builder
       and 'differs from 09 AI/Skills' in _builder)
 
-# Weekly Goals replace weekly priorities (Tom, 2026-12-03): no skill, routine or README plans the week with priorities
+# Weekly Goals replace weekly priorities (2026-12-03): no skill, routine or README plans the week with priorities
 _wr = (ROOT / "09 AI/Skills/weekly-review/SKILL.md").read_text(encoding="utf-8")
 check("weekly-review plans the week with Weekly Goals set on tasks, and names today's Highlight",
       "planner-week.py set-goal" in _wr and "Weekly Goal" in _wr and "today's Highlight" in _wr
@@ -363,7 +363,7 @@ for _py in sorted((ROOT / "_System/Tools").glob("*.py")):
                 _said.append(f"{_py.name}:{_n.lineno}")
 check("no tool prints an SOP, GL or WS id", not _said, _said)
 
-# --- a habit's check-ins live in the habit note (Tom, 2026-12-03): no habit-log type, no 07 Planner/Habits -----------
+# --- a habit's check-ins live in the habit note (2026-12-03): no habit-log type, no 07 Planner/Habits -----------
 check("schema: no habit-log type any more", "habit-log" not in schema["types"], sorted(schema["types"]))
 check("schema: the habit says its check-ins are the Check-ins table in the note",
       "Check-ins table" in schema["types"]["habit"]["description"], schema["types"]["habit"]["description"])
@@ -393,6 +393,21 @@ _obsidian = {(("Mod", "Shift"), "n"): "file-explorer:new-file-in-new-pane", (("A
              (("Mod", "Shift"), "f"): "global-search:open", (("Mod", "Shift"), "w"): "workspace:close-window", (("Mod", "Shift"), "t"): "workspace:undo-close-pane"}
 _meets = [(c, _obsidian[(m, k)]) for m, k, c in _combos if (m, k) in _obsidian and _hk.get(_obsidian[(m, k)]) != []]
 check("no seeded key is one of Obsidian's own that is still on", not _meets, _meets)
+
+# --- privacy: the repository is public and published by Paperless Movement S.L. ------------------------------------
+# No tracked file names a maintainer's home folder, a personal GitHub identity or a private person's surname
+# (2026-12-07). Placeholders such as /Users/you or /Users/someone are fine.
+_priv = re.compile(r"/Users/(?!you\b|someone\b|me\b|x\b|sam\b|a\b|t\b)[A-Za-z][\w.-]*/|\d+\+[\w-]+@users\.noreply\.github\.com|R(?:oe|ö)dl\b")
+_tracked = subprocess.run(["git", "-C", str(ROOT), "ls-files"], capture_output=True, text=True).stdout.splitlines()
+_hits = []
+for _f in _tracked:
+    _p = ROOT / _f
+    if _p.suffix.lower() in (".png", ".jpg", ".jpeg", ".pdf", ".sqlite", ".webp") or not _p.is_file():
+        continue
+    _m = _priv.search(_p.read_text(encoding="utf-8", errors="ignore"))
+    if _m:
+        _hits.append(f"{_f}: {_m.group(0)[:12]}")
+check("no tracked file names a home folder, a personal GitHub identity or a private surname", not _hits, _hits[:5])
 
 print(f"OK {checks} cases held" if not fails else f"FAIL {len(fails)} of {checks} cases")
 sys.exit(1 if fails else 0)

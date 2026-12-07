@@ -1,6 +1,6 @@
 # The release, on a pushed version tag. Never on a push to main.
 #
-# A push to main only lands code (Tom decisions r7k and t5m, 2026-09-07).
+# A push to main only lands code (decisions r7k and t5m, 2026-09-07).
 # A release starts with the maintainer pushing a bare tag equal to
 # .icor-for-life/VERSION on a commit that is on main, after Flint's
 # review-before-ship read. The tag is made by hand, never by this workflow.
@@ -142,7 +142,7 @@ jobs:
       - name: Gate 1c, no open decision bracket in a tracked file
         run: |
           # A bracket that opens with a C-number or a three-character decision
-          # code, a colon and a space holds a fact only Tom gives (the security
+          # code, a colon and a space holds a fact only the maintainers give (the security
           # contact, an owner, a date). Marshall replaces it; the release waits.
           # git grep reads the tracked files of this work tree: exit 0 is a hit,
           # 1 is none, anything else could not run, and that is never a pass.

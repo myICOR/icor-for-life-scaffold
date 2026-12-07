@@ -39,8 +39,8 @@ MARK = "# AGENTS.md: how this folder works"
 
 # The folders, old path → new path, in the order they move. Matched by full name, never by number: a 2.x folder may
 # still hold 06 AI Team, and 06 is Sources now. Two layouts come here: 2.x (00 Daily Scratchpad … 07 Databases) and the
-# first 3.0 one (02 Inner World, 03 Outer World, 04 Assets, 05 Databases, 06 Planner; Tom 2026-11-23). The Workbench
-# layout (Tom 2026-11-28) lifts the Inner World's folders to the top and gives the Workbench and the AI their own.
+# first 3.0 one (02 Inner World, 03 Outer World, 04 Assets, 05 Databases, 06 Planner; 2026-11-23). The Workbench
+# layout (2026-11-28) lifts the Inner World's folders to the top and gives the Workbench and the AI their own.
 MOVES = []
 for inner in ("04 Inner World", "02 Inner World"):
     MOVES += [(f"{inner}/My Life", "03 My Life"), (f"{inner}/Journal", "02 Journal"), (f"{inner}/Notes", "04 Notes"),
@@ -49,7 +49,7 @@ for inner in ("04 Inner World", "02 Inner World"):
 MOVES += [("00 Daily Scratchpad", "01 Daily Notes"), ("06 Outer World", "06 Sources"), ("03 Outer World", "06 Sources"),
           ("02 Planner", "07 Planner"), ("06 Planner", "07 Planner"), ("05 Assets", "10 Files"), ("04 Assets", "10 Files"),
           ("07 Databases", "11 Databases"), ("05 Databases", "11 Databases")]
-# The folder order (Tom 2026-12-02: "move inbox top, then daily notes then journal in the folder order"): a 3.0 folder
+# The folder order (2026-12-02: "move inbox top, then daily notes then journal in the folder order"): a 3.0 folder
 # with the earlier order. No name is another's new name, so no folder needs a stopover.
 FOLDER_ORDER = [("00 Daily Notes", "01 Daily Notes"), ("01 Inbox", "00 Inbox"), ("02 My Life", "03 My Life"),
                 ("03 Journal", "02 Journal")]
@@ -281,7 +281,7 @@ def schema_inline_report(plan, old: Path):
 
 
 def habit_logs(plan, old: Path):
-    """A habit's check-ins live in the habit note (Tom, 2026-12-03): each old `07 Planner/Habits/<Name> log.md` gives its
+    """A habit's check-ins live in the habit note (2026-12-03): each old `07 Planner/Habits/<Name> log.md` gives its
     rows to its habit's Check-ins table (no date twice, notes kept, newest first; the section is added at the end when
     the note has none, and nothing else in the note changes). The old note then goes to
     .icor-for-life/backups/migrate-to-3/07 Planner/Habits/ (kept, never deleted) and the empty folder goes."""
@@ -555,7 +555,7 @@ def main():
                   "No AI team lives there: once you are happy with 3.0, you can delete it (its templates and tools are in _System now; "
                   "your AI keeps its log and memory in 09 AI)."))
 
-    # 9. names that say nothing outside their folder (Tom, 2026-12-03): counted, never renamed here. A rename outside
+    # 9. names that say nothing outside their folder (2026-12-03): counted, never renamed here. A rename outside
     # Obsidian would break the links, so descriptive-names.py does it through the running Obsidian.
     spec = importlib.util.spec_from_file_location("descriptive_names", HERE / "descriptive-names.py")
     dn = importlib.util.module_from_spec(spec)

@@ -8,8 +8,8 @@ before the caller ever sees the text. Text mode on the way OUT then writes
 `\n` (or, on Windows, `\r\n`). So the ordinary read-edit-write shape that
 runs through a dozen scripts here quietly rewrites the line endings of
 every note it touches. On macOS nothing looks wrong until the member opens
-the same note on Windows, or in git, and every line reads as changed (Ian
-Slattery, T15-A; the read half reproduces on macOS, where a CRLF note and
+the same note on Windows, or in git, and every line reads as changed (community
+report T15-A; the read half reproduces on macOS, where a CRLF note and
 a stray CR both come back as plain LF).
 
 The contract:

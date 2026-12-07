@@ -57,7 +57,7 @@ from pathlib import Path
 # vault or the repo it was asked to read. A script that writes into the thing
 # it measures is a script whose measurement nobody can trust, and the write is
 # invisible under macOS's /usr/bin/python3, which redirects bytecode to its own
-# cache (Conrad Froehling, 2026-09-16). PYTHONDONTWRITEBYTECODE is read at
+# cache (a community report, 2026-09-16). PYTHONDONTWRITEBYTECODE is read at
 # interpreter STARTUP, so only this assignment reaches a process already
 # running.
 sys.dont_write_bytecode = True
@@ -133,7 +133,7 @@ SINGLE_FIELDS = {"goal"}
 # Fields whose wikilink is written FULL-PATH-QUALIFIED rather than as the bare
 # note name. None today: the one there was, `planner_habit`, pointed at a
 # second habit note in the Planner's folder, and a habit is one note now, its
-# check-ins in its own Check-ins table (Tom, 2026-11-29 and 2026-12-03).
+# check-ins in its own Check-ins table (2026-11-29 and 2026-12-03).
 QUALIFIED_FIELDS = set()
 # The link rule per type: at least one link must land in one of these
 # fields, or the note has no reason to exist (GL-1007, GL-1002).
@@ -283,7 +283,7 @@ def set_field(text, field, values):
 # filled, so seven of note.md's own fields (source_url, consumed, idea_status,
 # transcript, transcribed_by, ai_summary, audio_retained) were unreachable
 # from --set and the script reported them as drift between GL-1002 and the
-# template (Ian Slattery, T15-B / Brian Carroll, T16-10).
+# template (community reports T15-B / T16-10).
 TEMPLATE_LINE = re.compile(
     r"^(?P<field>[A-Za-z_][A-Za-z0-9_-]*):"
     r"(?P<value>[^\n#]*)"
@@ -334,7 +334,7 @@ def line_number(text, line):
 def render_set(field, line, value):
     """The replacement line. A field whose template default is a list is
     written as a list: `--set tags=pkm` used to land `tags: pkm`, a string
-    where every reader expects a sequence (Ian Slattery, T15-B)."""
+    where every reader expects a sequence (community report T15-B)."""
     m = TEMPLATE_LINE.fullmatch(line)
     if m.group("value").strip() == "[]":
         return '%s: ["%s"]' % (field, value)
@@ -556,7 +556,7 @@ def main():
     today = datetime.date.today()
     # The template is read from bytes and then normalised to LF on purpose: a
     # note this script creates ships LF whatever the member's template picked
-    # up from a sync (Ian Slattery, T15-A).
+    # up from a sync (community report T15-A).
     text = noteio.read_note(template)[0]
     text = text.replace("\r\n", "\n").replace("\r", "\n")
     text = (text.replace("{{title}}", title)
@@ -597,7 +597,7 @@ def main():
              % (", ".join(empty), a.type,
                 " ".join("--set %s=<value>" % f for f in empty)))
 
-    # A habit's check-ins live in its note (Tom, 2026-12-03). Where an old log of this habit is still in
+    # A habit's check-ins live in its note (2026-12-03). Where an old log of this habit is still in
     # 07 Planner/Habits (a folder not migrated yet), its rows come along, so the habit starts with its history.
     carried = []
     if a.type == "habit":

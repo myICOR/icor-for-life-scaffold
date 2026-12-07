@@ -9,7 +9,7 @@ made on the first entry of the day; later entries are appended under their own h
 touched. Prints OK <path> or FAIL <why>.
 
 The file is named "YYYY-MM-DD AI log.md", not "YYYY-MM-DD.md": that name is the daily note's, and a second note of
-the same name takes the day's links ([[2026-11-28]]) away from it (Tom, 2026-11-29). A log of today still under the
+the same name takes the day's links ([[2026-11-28]]) away from it (2026-11-29). A log of today still under the
 old name is renamed first, its text untouched.
 """
 import argparse, datetime, sys

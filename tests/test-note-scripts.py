@@ -211,7 +211,7 @@ def new_entity_cases(tmp):
     check("an artifact: --list shows its folder", "04 Notes/Artifacts" in r.stdout, r.stdout)
 
 
-    # a video: the file in 10 Files/Videos, its note in 04 Notes/Videos (Tom, 2026-11-30)
+    # a video: the file in 10 Files/Videos, its note in 04 Notes/Videos (2026-11-30)
     write(v, "10 Files/Videos/Demo walk-through.mp4", "mp4")
     r = run(v, "new-entity.py", "video", "Demo walk-through", "--set", "video_type=screen-recording",
             "--set", "source_file=[[Demo walk-through.mp4]]", "--link", "[[Launch page]]", "--root", v)
@@ -225,7 +225,7 @@ def new_entity_cases(tmp):
 
 
 def habit_checkin_cases(tmp):
-    """A habit's check-ins live in the habit note, the Check-ins table at its end (Tom, 2026-12-03)."""
+    """A habit's check-ins live in the habit note, the Check-ins table at its end (2026-12-03)."""
     print("habit check-ins: new-entity.py and check-quality.py")
     v = fresh(tmp, "habits")
     r = run(v, "new-entity.py", "habit", "Morning walk", "--link", "[[Run a marathon]]", "--root", v)
@@ -280,7 +280,7 @@ def journal_cases(tmp):
 
 
 def inline_object_cases(tmp):
-    """Inline objects (Tom, 2026-12-04): an object made from a line of a note carries `from`, the link to that note,
+    """Inline objects (2026-12-04): an object made from a line of a note carries `from`, the link to that note,
     on every type (the schema's `shared`); a journal entry's title is the line, word for word; the fields a type shows
     while writing (`quick`) are its own."""
     print("inline objects: from, the journal's title, quick")
@@ -334,7 +334,7 @@ def inline_object_cases(tmp):
 
 
 def stamp_name_cases(tmp):
-    """3.0 (Tom, 2026-11-23): a scratchpad is never stamped. Every name shape, a day or a quick note, is refused with
+    """3.0 (2026-11-23): a scratchpad is never stamped. Every name shape, a day or a quick note, is refused with
     a FAIL line and the note is left byte for byte as it was."""
     print("stamp-processed.py refuses a scratchpad")
     v = fresh(tmp, "sn")
@@ -481,7 +481,7 @@ def quality_cases(tmp):
     check("an item outside the options is still reported, by itself",
           len(got) == 1 and "`someday`" in got[0]["message"], str(got))
 
-    # a draft project may wait for its goal (Tom, 2026-12-02); an active one may not
+    # a draft project may wait for its goal (2026-12-02); an active one may not
     draft = "03 My Life/Projects/Maybe a podcast.md"
     write(v, draft, "---\ntype: project\nstatus: draft\ngoal: \ncreated: 2026-12-02\n---\n\nSee [[Ideas]].\n")
     got = [f for f in findings_for(v, draft) if f.get("metric") in ("missing_required_fields", "notes_missing_link")]
@@ -507,7 +507,7 @@ def quality_cases(tmp):
 
 
 def scratchpad_queue_cases(tmp):
-    """3.0 (Tom, 2026-11-23): the scratchpad is never stamped. A written day, a quick note or an old one is no
+    """3.0 (2026-11-23): the scratchpad is never stamped. A written day, a quick note or an old one is no
     backlog: check-quality has no unprocessed-scratchpad queue any more, and no finding on a scratchpad for it."""
     print("check-quality.py, the scratchpad is no queue")
     v = fresh(tmp, "sq")

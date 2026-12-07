@@ -53,7 +53,7 @@ from pathlib import Path
 # vault or the repo it was asked to read. A script that writes into the thing
 # it measures is a script whose measurement nobody can trust, and the write is
 # invisible under macOS's /usr/bin/python3, which redirects bytecode to its own
-# cache (Conrad Froehling, 2026-09-16). PYTHONDONTWRITEBYTECODE is read at
+# cache (a community report, 2026-09-16). PYTHONDONTWRITEBYTECODE is read at
 # interpreter STARTUP, so only this assignment reaches a process already
 # running.
 sys.dont_write_bytecode = True
@@ -144,8 +144,8 @@ DATE_PREFIX = re.compile(r"^(\d{4}-\d{2}-\d{2})")
 ISO_WEEK = re.compile(r"^\d{4}-W\d{2}$")
 # The two sentinels in a week note from before 3.0. Since 3.0 the week is
 # planned with Weekly Goals (tasks with `weekly_goal: true`), and the
-# Highlight of the Day is the Weekly Goal planned on today (Tom,
-# 2026-12-03). An old week note's lines are read as legacy, never written.
+# Highlight of the Day is the Weekly Goal planned on today
+# (2026-12-03). An old week note's lines are read as legacy, never written.
 PRIORITIES_SENTINEL = "<!-- weekly-priorities: schema=checklist -->"
 HIGHLIGHTS_SENTINEL = "<!-- daily-highlights: schema=highlight -->"
 
@@ -893,7 +893,7 @@ def run(root, today=None):
 
     # --- Weekly Goals and the Highlight of the Day ----------------------------
     # A Weekly Goal is a task marked `weekly_goal: true` (ICOR Planner 1.10.0), up to five a week, one per workday;
-    # the Highlight of the Day is the Weekly Goal planned on today (Tom, 2026-12-03). `text` and `done` lead each item,
+    # the Highlight of the Day is the Weekly Goal planned on today (2026-12-03). `text` and `done` lead each item,
     # as they did when the items were the week note's priorities, so a reader of schema 1 keeps working; the rest is
     # additive. A week note from before 3.0 is read under `legacy`, as written.
     weekly_items, wk, reason = [], None, None
@@ -988,7 +988,7 @@ def run(root, today=None):
         st = str(n["front"].get("status", "")).strip().strip("\"'").lower()
         if st in OPEN_STATUS["project"]:
             carried("projects", rel, n["front"], first_field(n["front"], "project_goal"))
-    # A habit's check-ins are the Check-ins table at the end of its note (Tom, 2026-12-03), with the rows of an old
+    # A habit's check-ins are the Check-ins table at the end of its note (2026-12-03), with the rows of an old
     # 07 Planner/Habits log while one is left. Dates and counts only: a check-in's note never reaches the snapshot.
     habits = []
     logs = _HC.leftover_logs(root) if _HC else []
@@ -1333,7 +1333,7 @@ def main():
                 tmp.unlink()
             # os.O_NOFOLLOW DOES NOT EXIST ON WINDOWS, and naming it unguarded
             # raised AttributeError before a byte was written: every Windows
-            # session start lost its snapshot (Conrad Froehling, 2026-09-16).
+            # session start lost its snapshot (a community report, 2026-09-16).
             # Where the flag is missing it contributes 0, and the protection it
             # stands for is still there: `dest.is_symlink()` and the
             # `tmp.is_symlink()` unlink above both refuse a planted link before

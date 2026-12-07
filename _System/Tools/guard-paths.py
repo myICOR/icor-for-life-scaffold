@@ -8,7 +8,7 @@ It refuses, with the reason and where the file belongs:
   - a file inside the folder but outside its folders (the numbered folders in _System/schema.json, _System, and dot
     folders such as .claude, .agents, .obsidian, .icor-for-life).
 In the scaffold's own repository, recognised by release/build-zip.py (a member's folder never has it: the zip leaves
-release/ out), its repository folders release/ and tests/ are allowed too (Tom, 2026-11-28).
+release/ out), its repository folders release/ and tests/ are allowed too (2026-11-28).
 Paths outside the folder are not this hook's business. Wired in .claude/settings.json; reads the hook's JSON on stdin.
 Exit 0 lets the write through; exit 2 refuses it and Claude reads the message.
 

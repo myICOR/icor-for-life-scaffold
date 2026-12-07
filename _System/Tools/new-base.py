@@ -37,7 +37,7 @@ from pathlib import Path
 # vault or the repo it was asked to read. A script that writes into the thing
 # it measures is a script whose measurement nobody can trust, and the write is
 # invisible under macOS's /usr/bin/python3, which redirects bytecode to its own
-# cache (Conrad Froehling, 2026-09-16). PYTHONDONTWRITEBYTECODE is read at
+# cache (a community report, 2026-09-16). PYTHONDONTWRITEBYTECODE is read at
 # interpreter STARTUP, so only this assignment reaches a process already
 # running.
 sys.dont_write_bytecode = True
@@ -374,7 +374,7 @@ REGISTRY = {
         "base": "Habits.base",
         "type_value": "habit",
         "columns": [
-            # One object per habit (Tom, 2026-11-29): its cadence and the Goals
+            # One object per habit (2026-11-29): its cadence and the Goals
             # it carries live on it; the Planner tracks its check-ins from here.
             ("status", "Status"),
             ("cadence", "Cadence"),

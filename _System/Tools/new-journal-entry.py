@@ -11,7 +11,7 @@ Usage:
 `--title` fills the entry's `title` (the line it was made from, word for
 word); `--from` fills `from`, the link to the note it was made in.
 
-THE AI EXPANSION IS A STANDING RULE (Tom, 2026-12-05). An entry an AI writes
+THE AI EXPANSION IS A STANDING RULE (2026-12-05). An entry an AI writes
 always gets `## AI Expansion` after `## Original Text`: what the AI adds,
 marked as its own, so the person's words stay apart from it. `--expansion`
 fills it; without it the heading waits empty for the model. The person can
@@ -36,7 +36,7 @@ from pathlib import Path
 # vault or the repo it was asked to read. A script that writes into the thing
 # it measures is a script whose measurement nobody can trust, and the write is
 # invisible under macOS's /usr/bin/python3, which redirects bytecode to its own
-# cache (Conrad Froehling, 2026-09-16). PYTHONDONTWRITEBYTECODE is read at
+# cache (a community report, 2026-09-16). PYTHONDONTWRITEBYTECODE is read at
 # interpreter STARTUP, so only this assignment reaches a process already
 # running.
 sys.dont_write_bytecode = True
@@ -83,7 +83,7 @@ if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+){0,7}", a.slug):
 if a.journal_type not in TYPES:
     sys.exit(f"FAIL journal-type must be one of {sorted(TYPES)}; never invent a fifth")
 if a.format is not None:
-    # `format` left the journal in 3.0 (Tom, 2026-12-06: a meeting has its own object, a note is its own object); a
+    # `format` left the journal in 3.0 (2026-12-06: a meeting has its own object, a note is its own object); a
     # person who adds it back to their schema gets it written again, with the values their schema gives
     try:
         _j = json.loads((ROOT / "_System" / "schema.json").read_text(encoding="utf-8"))["types"]["journal"]

@@ -29,9 +29,9 @@ with tempfile.TemporaryDirectory() as tmp:
         (v / room).mkdir()
     refused = {"CleanShot 2026-11-21 at 00.30.03@2x.png": "10 Files/Images/", "memo.m4a": "10 Files/Audio/",
                "Invoice.pdf": "10 Files/Documents/", "Untitled.md": "00 Inbox", "board.canvas": "00 Inbox/", "Random/thing.md": "00 Inbox",
-               # 3.0 (Tom, 2026-11-23): no WiP, not even a 2.x one left in a migrated folder; the AI has no area of its own
+               # 3.0 (2026-11-23): no WiP, not even a 2.x one left in a migrated folder; the AI has no area of its own
                "03 WiP/draft.md": "00 Inbox",
-               # videos have their own folder (Tom, 2026-11-30): never at the top, never in Images
+               # videos have their own folder (2026-11-30): never at the top, never in Images
                "screen recording.mov": "10 Files/Videos/", "10 Files/Images/clip.mp4": "10 Files/Videos/",
                "10 Files/Audio/Invoice.pdf": "10 Files/Documents/"}
     for rel, home in refused.items():

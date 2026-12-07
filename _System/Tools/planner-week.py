@@ -10,7 +10,7 @@ Usage:
 `--date` is the day the tool takes as today (default: today).
 
 The method (ICOR Journey, lessons 29 "Weekly Goals and Highlight of the Day"
-and 44 "What is PEA?"; Tom, 2026-12-03):
+and 44 "What is PEA?"; 2026-12-03):
   - A Weekly Goal is a TASK, already linked to the project or habit it moves
     (and so to a Goal). It is marked `weekly_goal: true` on its task note.
   - Up to five a week, one per workday. They are the week's highest
@@ -62,7 +62,7 @@ from pathlib import Path
 # vault or the repo it was asked to read. A script that writes into the thing
 # it measures is a script whose measurement nobody can trust, and the write is
 # invisible under macOS's /usr/bin/python3, which redirects bytecode to its own
-# cache (Conrad Froehling, 2026-09-16). PYTHONDONTWRITEBYTECODE is read at
+# cache (a community report, 2026-09-16). PYTHONDONTWRITEBYTECODE is read at
 # interpreter STARTUP, so only this assignment reaches a process already
 # running.
 sys.dont_write_bytecode = True

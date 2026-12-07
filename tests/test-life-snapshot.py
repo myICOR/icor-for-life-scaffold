@@ -28,7 +28,7 @@ from pathlib import Path
 # vault or the repo it was asked to read. A script that writes into the thing
 # it measures is a script whose measurement nobody can trust, and the write is
 # invisible under macOS's /usr/bin/python3, which redirects bytecode to its own
-# cache (Conrad Froehling, 2026-09-16). PYTHONDONTWRITEBYTECODE is read at
+# cache (a community report, 2026-09-16). PYTHONDONTWRITEBYTECODE is read at
 # interpreter STARTUP, so only this assignment reaches a process already
 # running.
 sys.dont_write_bytecode = True
@@ -78,7 +78,7 @@ def check(name, ok, detail=""):
 # unprivileged shell with Developer Mode off, which is the default, and the
 # first of those calls raised OSError 1314 and took the whole fixture suite
 # down with it. run-red-tests.py then reported that as a life-snapshot guard
-# failure, which is a red pointing at the wrong thing (Conrad Froehling,
+# failure, which is a red pointing at the wrong thing (a community report,
 # 2026-09-16).
 #
 # Where nothing can plant a symlink these cases have nothing to measure, so
@@ -397,7 +397,7 @@ with tempfile.TemporaryDirectory() as td:
 
     # === case group 6: Weekly Goals and the Highlight of the Day ==========
     # Since 3.0 a Weekly Goal is a task marked `weekly_goal: true` in 07 Planner, up to five a week; the Highlight of
-    # the Day is the Weekly Goal planned on today (Tom, 2026-12-03). A week note from before 3.0 is legacy, read only.
+    # the Day is the Weekly Goal planned on today (2026-12-03). A week note from before 3.0 is legacy, read only.
     print("weekly goals")
     V = TD / "no-week"
     rooms(V)
@@ -760,7 +760,7 @@ with tempfile.TemporaryDirectory() as td:
 
     # === case group 15: planner-week.py, Weekly Goals on the Planner's task notes ===
     # It sets or clears ONE frontmatter line, `weekly_goal`, on one task note in 07 Planner, the way ICOR Planner
-    # writes it; `show` reads the week. Nothing writes a week note any more (Tom, 2026-12-03).
+    # writes it; `show` reads the week. Nothing writes a week note any more (2026-12-03).
     print("planner-week.py")
     V = TD / "pw"
     rooms(V)
@@ -1058,7 +1058,7 @@ with tempfile.TemporaryDirectory() as td:
     r = run(V, "--brief")
     check("none chosen: the brief points at the quarterly review", "none chosen (skill quarterly-review)" in r.stdout, r.stdout)
 
-    # === a habit's check-ins: the Check-ins table at the end of its note (Tom, 2026-12-03) ========================
+    # === a habit's check-ins: the Check-ins table at the end of its note (2026-12-03) ========================
     print("habit check-ins")
     V = TD / "checkins"
     rooms(V)

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """A new journal entry (new-journal-entry.py and the template): the body starts right under the properties, the person's
-words go under Original Text verbatim, and what an AI adds goes under AI Expansion (Tom, 2026-11-28). Stdlib only."""
+words go under Original Text verbatim, and what an AI adds goes under AI Expansion (2026-11-28). Stdlib only."""
 import json, re, shutil, subprocess, sys, tempfile
 from pathlib import Path
 
@@ -58,7 +58,7 @@ with tempfile.TemporaryDirectory() as td:
     plain = (v / "02 Journal/2026/12/2026-12-04_no-title.md").read_text(encoding="utf-8")
     check("without --title and --from, neither line is written", "\ntitle:" not in plain and "\nfrom:" not in plain, plain)
 
-    # `format` left the journal (Tom, 2026-12-06): --format is refused while the schema has no such field, and written
+    # `format` left the journal (2026-12-06): --format is refused while the schema has no such field, and written
     # again once the person adds it back
     _cmd = [sys.executable, "-B", str(ROOT / "_System/Tools/new-journal-entry.py"), "--root", str(v), "--date", "2026-12-06",
             "--journal-type", "note", "--original", "words", "--format", "voice"]
@@ -76,7 +76,7 @@ with tempfile.TemporaryDirectory() as td:
     r = subprocess.run(_cmd[:-1] + ["photo", "--slug", "photo-memo"], capture_output=True, text=True)
     check("a format the schema does not list is refused", r.returncode != 0, r.stdout + r.stderr)
 
-# The AI Expansion is a standing rule (Tom, 2026-12-05): on by default, filled by --expansion, left out by
+# The AI Expansion is a standing rule (2026-12-05): on by default, filled by --expansion, left out by
 # --no-expansion or by the person's own line in 09 AI/Decisions.md (or Memory.md); the newest line wins.
 TOOL = str(ROOT / "_System/Tools/new-journal-entry.py")
 

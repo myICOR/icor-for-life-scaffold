@@ -8,7 +8,7 @@
 
 <plugin> is the short name (planner, chat, objects …) or the full id (icor-for-life-planner).
 
-THE SHAPE (Tom, 2026-11-30): every plugin has two repositories.
+THE SHAPE (2026-11-30): every plugin has two repositories.
   myICOR/<id>-src  private: the source, its full history, branches, pull requests, work in progress. Development
                    happens here; a version is a tag on its main.
   myICOR/<id>      public, listed in the Obsidian Community directory: one commit per released version (the source as
@@ -41,7 +41,11 @@ sys.dont_write_bytecode = True
 OWNER = "myICOR"
 HOME = Path.home()
 WORK = HOME / ".cache" / "icor-publish"
-IDENTITY = ["-c", "user.name=Tom Solid", "-c", "user.email=123960606+TomSolid@users.noreply.github.com"]
+# Who the public snapshot commits name: the publisher, Paperless Movement S.L., never a person (ICOR_PUBLISH_NAME and
+# ICOR_PUBLISH_EMAIL change it for one run, for example to a bot account's noreply address).
+PUBLISHER = os.environ.get("ICOR_PUBLISH_NAME", "Paperless Movement S.L.")
+PUBLISHER_EMAIL = os.environ.get("ICOR_PUBLISH_EMAIL", "noreply@myicor.com")
+IDENTITY = ["-c", f"user.name={PUBLISHER}", "-c", f"user.email={PUBLISHER_EMAIL}"]
 ASSETS = ["main.js", "manifest.json", "styles.css"]
 DROP = [".github", "test", "tests"]
 INTRO = ("This repository holds each release of {name} as published: the source as it ships, one snapshot per "
@@ -302,7 +306,7 @@ def merge(repo, branch, subject):
     """Squash-merge the release pull request. GitHub needs a moment to work out mergeability, so try a few times."""
     for attempt in range(6):
         r = subprocess.run(["gh", "pr", "merge", branch, "-R", repo, "--squash", "--delete-branch", "--subject", subject,
-                            "--body", "Signed-off-by: Tom Solid <123960606+TomSolid@users.noreply.github.com>"],
+                            "--body", f"Signed-off-by: {PUBLISHER} <{PUBLISHER_EMAIL}>"],
                            capture_output=True, text=True)
         if r.returncode == 0:
             return

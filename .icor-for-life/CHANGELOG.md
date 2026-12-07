@@ -9,19 +9,23 @@ where it went.
 preinstalled and turned on again. The AI team's room is gone: agents live outside the folder and learn it from
 `AGENTS.md`, the skills and the schema.
 
+### Published by Paperless Movement S.L., with no personal data (2026-12-07)
+
+- **The repository names no person and no computer.** Comments in the tools and tests no longer name who decided something or which community member reported it: they keep the date and the report number. `release/plugins.lock.json` names a local build by its folder inside the staging folder (`--staging`, `ICOR_STAGING` or `"staging"` in the ignored `release/vaults.local.json`), never by a path on a maintainer's computer; an absolute path in an older lock still works. `release/publish.py` commits and signs off public plugin releases as Paperless Movement S.L. (`ICOR_PUBLISH_NAME` and `ICOR_PUBLISH_EMAIL` change it). `tests/test-vault.py` fails on a tracked file that names a home folder, a personal GitHub identity or a private surname.
+
 ### Three keys in a fresh folder (2026-12-07)
 
 - **⌘⇧J, ⌘⇧N and ⌘⇧↵ work out of the box.** `.obsidian/hotkeys.json` now gives ⌘⇧J to **Context: go to (and back)** (ICOR Objects), ⌘⇧N to **New object** (ICOR Objects) and ⌘⇧↵ to **Write: new note in full screen** (ICOR Interface), beside the keys it already had (ICOR-80). The plugins themselves keep no default keys; these are the folder's, and you can change them in Settings → Hotkeys. Obsidian's own ⌘⇧N (Create new note in new tab) is taken off, so ⌘⇧N does one thing; give it a key of its own there if you used it. Only a fresh folder gets these: a folder you already have keeps its own hotkeys.
 
-### Tom's quick look: the journal's format goes, a person's picture comes (2026-12-06)
+### The quick look: the journal's format goes, a person's picture comes (2026-12-06)
 
-- **The journal has no `format` out of the box.** How an entry arrived (text, voice, photo, meeting notes) was one more property on every entry, and meeting notes are their own object anyway (Tom, 2026-12-06). It is gone from the journal's fields and values in `_System/schema.json`, from the journal template and from the sample entries. The four journal types stay: they are the ICOR method. An entry that already has a `format` keeps it; ICOR Objects still shows it there. `new-journal-entry.py --format` (and `new-entity.py journal --format`) now writes it only where the folder's schema gives the journal a `format` field again, and refuses it otherwise; the write-journal-entry skill no longer mentions it.
+- **The journal has no `format` out of the box.** How an entry arrived (text, voice, photo, meeting notes) was one more property on every entry, and meeting notes are their own object anyway (2026-12-06). It is gone from the journal's fields and values in `_System/schema.json`, from the journal template and from the sample entries. The four journal types stay: they are the ICOR method. An entry that already has a `format` keeps it; ICOR Objects still shows it there. `new-journal-entry.py --format` (and `new-entity.py journal --format`) now writes it only where the folder's schema gives the journal a `format` field again, and refuses it otherwise; the write-journal-entry skill no longer mentions it.
 - **A person and a company have an `image`.** A link to a picture in `10 Files/Images` (a profile photo, a company logo), in the person and company templates, empty. ICOR Objects shows it as the note's avatar wherever it would show the type's icon (round for a person, a rounded square for a company); other plugins (the map in ICOR Focus) read the same field. Without one, the type's icon. The schema's `$comment` says so.
 - **A handwritten note linked as context is processed.** The skill process-handwriting sets `processed: true` when it links a note as context; ICOR Handwriting then files it in `04 Notes/Handwriting/`, so the AI never moves it itself.
 
 ### ICOR Ink is now ICOR Handwriting (2026-12-05)
 
-- **The handwriting plugin has a new name.** ICOR Ink is now called ICOR Handwriting (Tom, 2026-12-05): `_System/parts.json`, AGENTS.md, the README, the skill process-handwriting and the `handwriting` type's description in `_System/schema.json` say so. Its id `icor-for-life-ink`, its folder in `.obsidian/plugins/`, the skill's folder and every field stay as they were, so nothing changes for an existing folder.
+- **The handwriting plugin has a new name.** ICOR Ink is now called ICOR Handwriting (2026-12-05): `_System/parts.json`, AGENTS.md, the README, the skill process-handwriting and the `handwriting` type's description in `_System/schema.json` say so. Its id `icor-for-life-ink`, its folder in `.obsidian/plugins/`, the skill's folder and every field stay as they were, so nothing changes for an existing folder.
 
 ### The bases open on the work, in the INKLINE look (2026-12-05)
 
@@ -32,21 +36,21 @@ preinstalled and turned on again. The AI team's room is gone: agents live outsid
 
 ### Instant creation: untitled leftovers (2026-12-05)
 
-- **`check-quality.py` finds notes still under a temporary name.** The ICOR for Life plugins now make a new note at once, with no dialog first, under a temporary name ("Untitled note", "Untitled project 2", a journal entry's `2026-12-05_untitled`), and put the cursor in its title (ICOR-77; Tom, 2026-12-05: "it should instantly open an empty note"). An untouched one goes to the trash on its own; one that holds words is kept, and the new `untitled_leftovers` finding (a warning, the last metric) asks for a name. "untitled" was already a generic file name.
+- **`check-quality.py` finds notes still under a temporary name.** The ICOR for Life plugins now make a new note at once, with no dialog first, under a temporary name ("Untitled note", "Untitled project 2", a journal entry's `2026-12-05_untitled`), and put the cursor in its title (ICOR-77; 2026-12-05: "it should instantly open an empty note"). An untouched one goes to the trash on its own; one that holds words is kept, and the new `untitled_leftovers` finding (a warning, the last metric) asks for a name. "untitled" was already a generic file name.
 
 ### The AI Expansion is a standing rule (2026-12-05)
 
-- **Every journal entry an AI writes has `## AI Expansion`**, after `## Original Text`: context it knows, connections it sees, links to the person's notes, kept apart from their words, unless the person said they want none (Tom, 2026-12-05). The write-journal-entry skill, AGENTS.md ("What goes where") and `02 Journal/README.md` say so.
+- **Every journal entry an AI writes has `## AI Expansion`**, after `## Original Text`: context it knows, connections it sees, links to the person's notes, kept apart from their words, unless the person said they want none (2026-12-05). The write-journal-entry skill, AGENTS.md ("What goes where") and `02 Journal/README.md` say so.
 - **The choice lives in `09 AI/Decisions.md`**: a dated line like `- 2026-12-05: No AI Expansion in journal entries`. A standing decision belongs there, and no AI goes against one without asking; `AboutMe.md` stays the person's own. `new-journal-entry.py` reads it (and `09 AI/Memory.md`, in case it was put there), warns and leaves the section out; the newest line that names AI Expansion wins, so a later line turns it back on.
 - **`new-journal-entry.py --expansion` and `--no-expansion`.** `--expansion` fills the section; `--no-expansion` leaves it out of one entry. `new-entity.py journal` hands both on. The person's words under Original Text are written as before, never touched.
 
 ### Nested and group sessions in conversations (2026-12-04)
 
-- **A conversation knows its session.** A bot's nested session (a named conversation for one narrower job, with the bot's memory) keeps its name in the conversation's new `session` field and the conversation it was started from in `parent` (a link to a conversation); a group session (one conversation with several bots, each answering from its own note) keeps its bots in `bots` (links to bots). ICOR Holista AI 1.8 writes them (Tom, 2026-12-03: a bot is a profile, a session a conversation that loads it). AGENTS.md says where these notes are.
+- **A conversation knows its session.** A bot's nested session (a named conversation for one narrower job, with the bot's memory) keeps its name in the conversation's new `session` field and the conversation it was started from in `parent` (a link to a conversation); a group session (one conversation with several bots, each answering from its own note) keeps its bots in `bots` (links to bots). ICOR Holista AI 1.8 writes them (2026-12-03: a bot is a profile, a session a conversation that loads it). AGENTS.md says where these notes are.
 
 ### Inline objects: the schema for objects made while writing (2026-12-04)
 
-- **A line of a note becomes an object, and the schema knows it.** ICOR Objects' inline objects turn a line of the daily note into an object (a journal entry, a project, a person, a meeting…) where the person writes; the line stays theirs and becomes an embed or a link in the note (Tom, 2026-12-04). AGENTS.md says that this is the person's own change in their daily note, not the AI writing in it.
+- **A line of a note becomes an object, and the schema knows it.** ICOR Objects' inline objects turn a line of the daily note into an object (a journal entry, a project, a person, a meeting…) where the person writes; the line stays theirs and becomes an embed or a link in the note (2026-12-04). AGENTS.md says that this is the person's own change in their daily note, not the AI writing in it.
 - **The journal has a `title`.** The line an entry was made from, word for word, in the new optional `title` field (first in the journal's fields, and in the journal template). `new-entity.py journal` fills it from the title it is given, which may keep a colon or a question mark, since the file is named by its slug; `new-journal-entry.py` takes `--title`.
 - **Each type names the fields shown while writing.** A type's `quick` lists two or three of its fields, the ones ICOR Objects shows on an object made inline: the journal its Key Element, people and journal type; a meeting its people and projects; a project its goal and Key Elements; a note its projects and topics; a person their companies and relation; and every other type a person makes its own two or three. `check-quality.py` reports a `quick` field the type does not have.
 - **`from`: the note an object was made in.** The schema's new `shared` names the fields any type may carry without listing them; `from`, a link to the note the object was made in, is the first. ICOR Objects writes it; `new-entity.py --from "[[<note>]]"` and `new-journal-entry.py --from` do the same, and `set-property.py` sets it on any type. `check-quality.py` accepts it everywhere and reports one that is not a single link (and, like any link, one whose note is gone).
@@ -54,7 +58,7 @@ preinstalled and turned on again. The AI team's room is gone: agents live outsid
 
 ### A file name says what it is on its own (2026-12-03)
 
-- **No more `brief.md`, `draft.md` or `plan.md`.** A name like that says nothing outside its folder, and fills search and the graph with notes of one name (Tom, 2026-12-03). A role word alone (brief, draft, plan, handoff, handover, spec, proposal, review, report, notes, status, research, script, mockup, design, index, implementation, inventory, test-report and the like) gets its subject after it: `<role> - <subject>.md`, like `brief - ICOR for Life paper.md` or `draft - Your data remains yours.md`. In a Workbench folder the subject is the folder's name without its date. `README.md`, `AGENTS.md`, `CLAUDE.md`, `LICENSE.md`, `SKILL.md` and anything in a hidden `.work/` folder keep their names, because tools need them. AGENTS.md says so under "How a note is written"; a work folder starts with `brief - <name>.md`.
+- **No more `brief.md`, `draft.md` or `plan.md`.** A name like that says nothing outside its folder, and fills search and the graph with notes of one name (2026-12-03). A role word alone (brief, draft, plan, handoff, handover, spec, proposal, review, report, notes, status, research, script, mockup, design, index, implementation, inventory, test-report and the like) gets its subject after it: `<role> - <subject>.md`, like `brief - ICOR for Life paper.md` or `draft - Your data remains yours.md`. In a Workbench folder the subject is the folder's name without its date. `README.md`, `AGENTS.md`, `CLAUDE.md`, `LICENSE.md`, `SKILL.md` and anything in a hidden `.work/` folder keep their names, because tools need them. AGENTS.md says so under "How a note is written"; a work folder starts with `brief - <name>.md`.
 - **The skills and READMEs make descriptive names.** `08 Workbench/README.md`, the README and the capture, weekly-review, process-handwriting, tone-of-voice and check-quality skills say `brief - <name>.md` and name the files beside it for what they are.
 - **`check-quality.py` lists the generic names** under a new metric at the end of the report, "Generic file names" (`generic_names`), a warning that never turns broken, each with the name it should have. Numbered ones (`00-index.md`, `draft 2.md`) count too.
 - **`descriptive-names.py`, a new tool.** `plan` (the default) lists every rename as `old → new`, never a name another note has (it adds ` 2`); `apply` renames through the running Obsidian with the Obsidian CLI (`obsidian move`), so every link follows, and refuses when Obsidian is not running on this folder or does not update links on a rename. `--folder` limits it to one folder. `_System/`, `01 Daily Notes/`, `07 Planner/`, `09 AI/Log/` and hidden folders are left alone.
@@ -62,21 +66,21 @@ preinstalled and turned on again. The AI team's room is gone: agents live outsid
 
 ### Weekly Goals replace weekly priorities (2026-12-03)
 
-- **The week is planned with Weekly Goals, the ICOR way.** A Weekly Goal is a task, already linked to the project or habit it moves (and so to a Goal), marked `weekly_goal: true` on its task note: up to five a week, one per workday, and they are the week's highest priorities. The Highlight of the Day is the Weekly Goal planned on today. PEA (Plan, Execute, Align) replaces priority labels. There are no separate weekly priorities and no free-text highlight any more, and a Weekly Goal does not repeat its goal or project: its task links to them (ICOR Journey lessons 29 and 44; Tom, 2026-12-03). ICOR Planner 1.10.0 and later work this way.
+- **The week is planned with Weekly Goals, the ICOR way.** A Weekly Goal is a task, already linked to the project or habit it moves (and so to a Goal), marked `weekly_goal: true` on its task note: up to five a week, one per workday, and they are the week's highest priorities. The Highlight of the Day is the Weekly Goal planned on today. PEA (Plan, Execute, Align) replaces priority labels. There are no separate weekly priorities and no free-text highlight any more, and a Weekly Goal does not repeat its goal or project: its task links to them (ICOR Journey lessons 29 and 44; 2026-12-03). ICOR Planner 1.10.0 and later work this way.
 - **`planner-week.py` reads and marks Weekly Goals.** `show` lists the week's Weekly Goals with their day, done or not, and the project or habit each links to (or "not linked"), the count against five, today's Highlight and the week's habit check-ins. `set-goal "<task>"` and `clear-goal "<task>"` set or clear `weekly_goal` on one task note in `07 Planner/`, by its path or words from its title; they change that one frontmatter line and nothing else, with the value ICOR Planner writes. A sixth Weekly Goal in a week is refused unless `--force`; a task linked to no project or habit, a task not planned on a day yet and a day that already has a Weekly Goal get a warning. `ensure`, `add-priority`, `done-priority`, `set-highlight` and `mark-highlight` are gone and say what to do instead. A week note's priorities and daily highlights from before 3.0 are shown as such, never written.
 - **The life snapshot shows the Weekly Goals and the Highlight of the Day.** `life-snapshot.py` fills `weekly_goals` from the tasks (each item keeps `text` and `done`, and adds its path, its day and what it links to; `count`, `limit` and the week note's lines from before 3.0 under `legacy`) and `highlight` from the Weekly Goal planned on today. The brief reads "Weekly Goals" and "Highlight of the Day". New findings: a Weekly Goal linked to no project or habit, and two Weekly Goals on one day. A week without a week note is no longer degraded.
 - **The weekly review picks the Weekly Goals.** Its planning step offers the open tasks of active projects and the habits that are due, the person picks up to five, one per workday, the AI marks them with `planner-week.py set-goal` (or the person stars them in ICOR Planner) and names today's Highlight. The routine, the life-snapshot and quarterly-review skills, `09 AI/README.md`, `_System/Tools/README.md` and the review type's description say Weekly Goals.
 
 ### A habit's check-ins live in the habit note (2026-12-03)
 
-- **One note per habit, its check-ins included.** A habit's check-ins are the Check-ins table at the end of its note in `03 My Life/Habits`, a row a day, newest first, which ICOR Planner 1.9.0 adds to (Tom: "option 1"). There is no separate log note and no `07 Planner/Habits/` any more, the way routines already keep their log. The habit template ends with the empty Check-ins section, so a habit made without the Planner has its place, and the example habit has it too.
+- **One note per habit, its check-ins included.** A habit's check-ins are the Check-ins table at the end of its note in `03 My Life/Habits`, a row a day, newest first, which ICOR Planner 1.9.0 adds to (decision: "option 1"). There is no separate log note and no `07 Planner/Habits/` any more, the way routines already keep their log. The habit template ends with the empty Check-ins section, so a habit made without the Planner has its place, and the example habit has it too.
 - **The schema drops `habit-log`.** The habit type's description says its check-ins are in the note. No tool needed the type.
 - **The tools read the habit note.** `habit-checkins.py` is the one reader: `life-snapshot.py` lists the active habits with their last check-in and the days done in the last week (dates and counts only, never a check-in's note), `planner-week.py show` lists the week's check-ins, `check-quality.py` reports a marker outside Y, N and _, and `new-entity.py` brings an old log's rows into a habit it makes. Each still reads an old `07 Planner/Habits/<Name> log.md` while one is left, and `check-quality.py` and `life-snapshot.py` report it: move into the habit note.
 - **`migrate-to-3.py` moves the old logs.** Each `07 Planner/Habits/<Name> log.md` gives its rows to its habit's Check-ins (no date twice, notes kept, newest first; the section is added at the end where the note has none, and nothing else in the note changes). The old note goes to `.icor-for-life/backups/migrate-to-3/07 Planner/Habits/`, kept, never deleted, and the empty folder goes. A log whose habit is not there stays, with a note. The dry run lists every move; `09 AI/Log` is never touched.
 
 ### Release qualification fixes (2026-12-02)
 
-- **The inbox first, then the day, then the journal.** The first four folders take a new order (Tom: "move inbox top, then daily notes then journal in the folder order"): `00 Inbox` (was 01 Inbox), `01 Daily Notes` (was 00 Daily Notes), `02 Journal` (was 03 Journal), `03 My Life` (was 02 My Life); 04 Notes to 11 Databases stay. The schema, templates, Bases, Obsidian's settings, the tools, the skills, AGENTS.md and the READMEs use the new names. `migrate-to-3.py` moves a 3.0 folder with the earlier names: a dry run lists the four renames and the files it would rewrite, the plugin settings among them; `--live` renames the folders, rewrites the paths in notes, properties, bases, canvases, Obsidian and plugin settings and the folder's own tools, teaches the schema the colours and stages (adding only), never deletes, and keeps the list of rewritten files in `.icor-for-life/migrate-to-3.log`.
+- **The inbox first, then the day, then the journal.** The first four folders take a new order (decision: "move inbox top, then daily notes then journal in the folder order"): `00 Inbox` (was 01 Inbox), `01 Daily Notes` (was 00 Daily Notes), `02 Journal` (was 03 Journal), `03 My Life` (was 02 My Life); 04 Notes to 11 Databases stay. The schema, templates, Bases, Obsidian's settings, the tools, the skills, AGENTS.md and the READMEs use the new names. `migrate-to-3.py` moves a 3.0 folder with the earlier names: a dry run lists the four renames and the files it would rewrite, the plugin settings among them; `--live` renames the folders, rewrites the paths in notes, properties, bases, canvases, Obsidian and plugin settings and the folder's own tools, teaches the schema the colours and stages (adding only), never deletes, and keeps the list of rewritten files in `.icor-for-life/migrate-to-3.log`.
 - **A project can start as a draft.** A project's `status` is one of draft, active, paused, done and dropped, shown as Draft, Started, Paused, Finished and Dropped (`labels` in the schema). A draft may wait for its goal (`optional_when`): `check-quality.py` does not ask it for one, and it is in no focus, carries no goal in `life-snapshot.py` and stays out of the weekly and quarterly reviews' pressure. Journal entries keep the optional checkbox `pinned`, which ICOR Journal sets.
 - **Note types have colours of their own.** `_System/schema.json` has a `palette` (the four stages and the ICOR for Teams purple, #8863F3), and every type names its colour (`color`): goals and projects purple, habits and the planner's notes Output pink, the journal, the daily note, captures and handwriting Input blue, the AI's notes Refine orange, the rest Control green. `03 Journal` moves from Control to Input. A folder wears its stage's colour, and a type's own folder (Goals, Projects, Habits) its type's; ICOR Interface and the INKLINE theme colour the file tree from it. AGENTS.md and the README say so.
 - **A source keeps its PDF, and its highlights link to it.** The `source` type takes an optional `source_file`, the PDF in `10 Files/Documents/` (in the template, and as a File column in `Sources.base`). ICOR PDF Annotation 1.1.0 fills a highlight's `document` with the note that holds its PDF, a document or a source, so a source gathers its highlights. The sample source links its PDF. AGENTS.md and the capture, new-object and process-outer-world skills say how to file a PDF someone else wrote: one source with `source_file`, no `document` note beside it.
@@ -189,7 +193,7 @@ preinstalled and turned on again. The AI team's room is gone: agents live outsid
 - `LICENSE.md`: Paperless Movement, S.L. holds the copyright. The examples in the docs, tools and tests use invented names.
 
 ### The Workbench layout (2026-11-28)
-Inspired by Stephen Anderson's sidebar: every place you use daily is one click away, there is a place to work, and
+Inspired by a community member's sidebar: every place you use daily is one click away, there is a place to work, and
 your AI keeps its record in the folder.
 - **Moved up a level:** `02 Inner World/My Life` → `02 My Life`, `Journal` → `03 Journal`, `Notes` → `04 Notes`,
   `Contacts` → `05 Contacts`; `Meetings` and `ICOR Journey Notes` → inside `04 Notes`. Inner World and Outer World
@@ -258,13 +262,13 @@ your AI keeps its record in the folder.
   Canvases, PDF Annotation, Scratchpad, Terminal; the INKLINE theme 1.9.0 with the Gradient look.
 - Example journal entries (tagged `example`) so the Journal is not empty on first open.
 - `_System/Tools/migrate-to-3.py`: moves a 2.x folder to this layout, a dry run first.
-- A `meeting` type (Tom, 2026-11-25, from the Demo): who was there, what was said, decided and left open, in
+- A `meeting` type (2026-11-25, from the Demo): who was there, what was said, decided and left open, in
   `02 Inner World/Meetings/` with `_System/Templates/meeting.md`; it links people, companies, projects, key elements
   and topics. People gain `phone` and `location`, companies gain `location`.
 - The ribbon is on by default (`showRibbon` in `.obsidian/appearance.json`), since every plugin's icon lives there.
 
 ### Changed
-- The plugins carry ICOR names (Tom, 2026-11-23): ICOR Objects, ICOR Journal, ICOR Planner, ICOR Interface, ICOR AI
+- The plugins carry ICOR names (2026-11-23): ICOR Objects, ICOR Journal, ICOR Planner, ICOR Interface, ICOR AI
   Chat, ICOR Connect, ICOR Focus, ICOR Canvases, ICOR Outliner, ICOR PDF Annotation, ICOR Scratchpad, ICOR Terminal and
   ICOR SQLite Viewer; their ids stay icor-for-life-*. The theme stays ICOR for Life - INKLINE.
 - What's core and what's optional, said once (`_System/parts.json`) and the same in README.md and AGENTS.md: the core
@@ -527,7 +531,7 @@ plugins are newer. Nothing is removed or moved. Pairs with myPKA 6.0.3.
   tell an untouched old copy from one you edited. Built by
   `06 AI Team/AI Team Knowledge/Scripts/build-scaffold-manifest.py`, tested
   by the new `06 AI Team/AI Team Knowledge/Scripts/test-build-scaffold-manifest.py`.
-  Idea: Brian Carroll (@brijcarroll). Readers that do not know the key
+  Idea from a community member. Readers that do not know the key
   ignore it.
 - Changed: `06 AI Team/AI Team Knowledge/Scripts/validate-scaffold.py`: a
   comment names Obsidian's first collision suffix as ` 1`. No behaviour
@@ -580,7 +584,7 @@ beside it. Every team file that moved is marked `moved_to: mypka` in
   theme, the release workflow and its attestations) and points to myPKA's
   `SECURITY-myPKA.md` for the AI team. Reports go through GitHub private
   vulnerability reporting on this repository.
-- Changed (Themis, Tom): `SECURITY.md` makes no time promise. 1.x named
+- Changed (Themis): `SECURITY.md` makes no time promise. 1.x named
   targets for a first reply, an assessment and a fix; "Our timelines"
   now says we read every report and reply when we can, and keeps only
   the 90-day window for keeping a finding private.
@@ -1175,7 +1179,7 @@ the hook lines themselves now render in a form Windows can execute without
 Git Bash. Beside them, the bytecode and sys.path hardening across twenty
 scripts, and the GL-1002 row that ends 47 false findings.
 
-Reported by community member Conrad Fröhling, 2026-09-16.
+Reported by a community member, 2026-09-16.
 
 Minor bump: GL-1002 row 55 changes, declaring the owner and uses that every
 shipped SOP and Workstream already carries, and the rendered hook config
@@ -1226,7 +1230,7 @@ patch.
 
 - Twenty scripts that load a sibling by path dropped __pycache__ into
   whatever tree they were pointed at, including a member's vault. All twenty
-  now set sys.dont_write_bytecode. (Conrad Fröhling)
+  now set sys.dont_write_bytecode. (a community member)
 - Every guard drops its own folder from sys.path as its first statement, so a
   planted Scripts/json.py is inert however the guard was launched. (Vex)
 - write-guard.py reads its payload as bytes and decodes UTF-8, so a note
@@ -1264,7 +1268,7 @@ behind them. Eight defects in the scripts, five of them in the release suite
 itself, and the rows in GL-1002 that finally declare what every version of
 this Scaffold has actually shipped.
 
-Reported by community member Brian Carroll, 2026-09-16.
+Reported by a community member, 2026-09-16.
 
 Minor bump: GL-1002 changes rows that every note in the vault is checked
 against, one of them a placeholder row that named a type no file uses and one
@@ -1280,19 +1284,19 @@ major nor a patch.
   belonged to the previous session: a task closed earlier in the same session
   vanished, and a task filed after the log was listed again by the next one.
   The log name stays as the fallback where no session start hook ran. Reported
-  by Brian Carroll.
+  by a community member.
 - **`check-quality.py`**: a bare `[[wikilink]]` now resolves to a candidate
   inside the scanned rooms before one outside them. A habit and its
   planner-habit note share a name by design, and the shorter `02 Planner/`
   path always won, so the member's own habit note was reported as an orphan.
-  Reported by Brian Carroll.
+  Reported by a community member.
 - **`check-quality.py`**: agent journals (`06 AI Team/Agents/*/Journal/*.md`)
   are read; the glob is in scope, never the whole room. 0 findings on the
-  shipped tree. Reported by Brian Carroll.
+  shipped tree. Reported by a community member.
 - **`planner-week.py`**: the week note's `created_at` uses an aware UTC `now()`
   instead of the deprecated `datetime.utcnow()`. Two new gates run the create
   path, and every script's `--help`, under `-W error::DeprecationWarning`.
-  Reported by Brian Carroll.
+  Reported by a community member.
 
 ### Guidelines
 
@@ -1313,18 +1317,18 @@ major nor a patch.
 
 - **`run-red-tests.py`**: the size-cap case builds its fixture instead of
   copying the vault, and dates its planted goal; with six or more open goals it
-  went red on a member for whom the cap was working. Reported by Brian Carroll.
+  went red on a member for whom the cap was working. Reported by a community member.
 - **`run-red-tests.py`**: fixtures no longer copy `05 Assets`, `03 WiP` or
   `07 Databases`; thirty vault copies carried the member's binaries into one
   temporary directory, which made the suite unrunnable on a large vault. On a
   tree with 600 MB of assets the suite goes from 2:13 to 1:23. Reported by
-  Brian Carroll.
+  a community member.
 - **`run-red-tests.py`**: red tests for three 1.24.0 fixes that shipped without
   one (a stamp summary with YAML metacharacters parsed back, `new-task.py move
   --to open`, `new-entity.py --set` on a defaulted and a commented field).
-  Reported by Brian Carroll.
+  Reported by a community member.
 - **`run-red-tests.py`**: the four log-name checkpoint cases stop inheriting
-  the live `session.json` from the vault they copy. Reported by Brian Carroll.
+  the live `session.json` from the vault they copy. Reported by a community member.
 
 ### Changed
 
@@ -1594,8 +1598,8 @@ their items, named by the item id they filed it under, and every fix carries a
 case in `run-red-tests.py` or `test-expansion-pack.py` that was watched go red
 against the old code before it landed.
 
-Reported by community members Brian Carroll (T16), Andrew Gillley (T13),
-Ian Slattery (T11 and T15) and Darshan Achar (T17), 2026-09-15.
+Reported by community members (T16, T13,
+T11 and T15, T17), 2026-09-15.
 
 Minor bump, additive: one new script, one new importable room, five refusals
 an Expansion pack now meets that it did not meet before, and a long list of
@@ -1717,7 +1721,7 @@ pack; no pack has ever been published, so there is nothing anywhere to break.
 
 ### Security: expansion packs
 
-Five findings from Darshan Achar's report (T17), all reproduced on 1.23.1,
+Five findings from a community report (T17), all reproduced on 1.23.1,
 all fixed here. Every one carries a case in `test-expansion-pack.py` that was
 watched go red against the old code.
 
@@ -1758,7 +1762,7 @@ watched go red against the old code.
 
 ### Fixed: Windows
 
-Reported by Ian Slattery (T11), from running 1.23.1 on Windows.
+Reported by a community member (T11), from running 1.23.1 on Windows.
 
 - **T11-1** `Scripts/open-in-obsidian.py` opens the `obsidian://` URI with
   `os.startfile` on Windows. Its fallback looked for `open` or `xdg-open`, and
@@ -2413,7 +2417,7 @@ your own transcriber and the Scaffold owns the digest.
   the download puts them back.
 
 - **The Meeting Recorder is cancelled and the Scaffold will not record
-  meetings** (Tom, 2026-09-11). You already have a transcriber you trust,
+  meetings** (2026-09-11). You already have a transcriber you trust,
   or your company does: Wispr Flow, Granola, Otter, Fireflies, the one in
   your call software. Building a worse one inside Obsidian would have been
   a second-rate copy of a solved problem and would have tied your meeting
@@ -2839,7 +2843,7 @@ Minor bump: a bundled plugin feature, with the four script fixes below.
 
 ### Fixed: four defects reported from a live 1.10.2 vault
 
-Reported by community member Andrew Gillley, 2026-09-07, from running the
+Reported by a community member, 2026-09-07, from running the
 scaffold's scripts inside his own vault. All four were still present at
 1.13.0 and none is specific to his vault.
 
@@ -3084,7 +3088,7 @@ Released 2026-09-06.
 
 A member reading section 2(b) of the ICOR for Life Source-Available
 License (Code) v1.0 correctly parsed it as "no business use at all,"
-broader than the no-resale line Tom intended, and section 2(a) blocked
+broader than the no-resale line we intended, and section 2(a) blocked
 the very pull requests the same license already welcomes back in section
 7. Sections 2(a) and 2(b) are rewritten: 2(a) now names the Licensor as
 the one permitted recipient of a modified copy and says a pull request is
@@ -3098,7 +3102,7 @@ above the per-part table. Every plugin repository gains a `CONTRIBUTING.md`
 and a machine-readable `license` field in `package.json`:
 `LicenseRef-ICOR-Source-Available-1.0`. The license family stays
 source-available; this is a drafting fix, not a family change, decided
-without a Fachanwalt read (Tom, 2026-09-06).
+without a Fachanwalt read (2026-09-06).
 
 Applied to `icor-for-life-outliner`, `icor-for-life-planner`,
 `icor-for-life-chat`, `icor-for-life-terminal`, `icor-for-life-interface`,

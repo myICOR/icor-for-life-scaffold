@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Stamp a capture or a document wrapper note as processed (GL-1002), and
 archive the capture the way its shape demands. A scratchpad is never stamped
-(3.0, Tom 2026-11-23): it stays as the person wrote it, and is refused here.
+(3.0, 2026-11-23): it stays as the person wrote it, and is refused here.
 
 Usage:
   # TEXT capture: the capture IS the note
@@ -46,7 +46,7 @@ from pathlib import Path
 # vault or the repo it was asked to read. A script that writes into the thing
 # it measures is a script whose measurement nobody can trust, and the write is
 # invisible under macOS's /usr/bin/python3, which redirects bytecode to its own
-# cache (Conrad Froehling, 2026-09-16). PYTHONDONTWRITEBYTECODE is read at
+# cache (a community report, 2026-09-16). PYTHONDONTWRITEBYTECODE is read at
 # interpreter STARTUP, so only this assignment reaches a process already
 # running.
 sys.dont_write_bytecode = True
@@ -256,7 +256,7 @@ if a.capture:
 # 2026-09-15 they ran after it, so a note outside 00 Inbox/Outer World/ was
 # stamped processed and THEN refused the move: the member was left with a
 # note marked done that had not been archived, and a second run refused it
-# as already stamped (Brian Carroll, T16-1).
+# as already stamped (community report T16-1).
 dest = None
 if a.archive:
     parts = [p.name for p in note.parents]
@@ -269,7 +269,7 @@ if a.archive:
 
 # json.dumps, never an f-string: a summary carrying a double quote, a
 # backslash or a colon used to be pasted raw between two quotes and broke
-# the YAML block while the script printed OK (Brian Carroll, T16-19). A
+# the YAML block while the script printed OK (community report T16-19). A
 # JSON string is a valid YAML 1.2 double-quoted scalar, escapes and all.
 stamp = ["processed: true", "processed_summary: " + json.dumps(a.summary),
          "processed_into:"]

@@ -5,7 +5,7 @@
     python3 release/align.py rollout               every vault to the lock, with a backup first
     python3 release/align.py check                 is everything the same? exit 1 if anything differs
 
-Tom, 2026-11-28: the hourly launchd job (com.myicor.vault-sync) is gone. It read a stale lock and put old plugins back
+2026-11-28: the hourly launchd job (com.myicor.vault-sync) is gone. It read a stale lock and put old plugins back
 into the Demo vault four times in one day. Nothing runs on a schedule now: a change is pinned, committed and rolled
 out in the same piece of work, and `check` proves the three places agree.
 
@@ -20,13 +20,15 @@ THE ORDER, every time (the scaffold first, then both vaults):
 
 WHERE THE VAULTS ARE is personal, so it is not in the repository: release/vaults.local.json (ignored by git):
     {"staging": "/path/to/plugins-staging", "vaults": ["/path/to/vault one", "/path/to/vault two"]}
-`--vault <path>` (repeatable) and `--staging <path>` replace it for one run.
+`--vault <path>` (repeatable) and `--staging <path>` replace it for one run; ICOR_STAGING sets the staging folder too.
+The lock names a build only by its folder inside the staging folder ("icor-for-life-objects"), never by a path on
+the maintainer's computer: the repository is public. An absolute path in an older lock still works.
 
 What it never does: install a plugin a vault does not have (it reports it), touch data.json or a note, enable or
 disable anything, push, tag or release. ICOR Terminal is not reloaded, because a reload ends every terminal session
 open in it: its new build takes effect at the next Obsidian start (--reload-terminal to reload it anyway).
 """
-import argparse, hashlib, json, shutil, subprocess, sys, time
+import argparse, hashlib, json, os, shutil, subprocess, sys, time
 from pathlib import Path
 
 sys.dont_write_bytecode = True
@@ -64,8 +66,19 @@ def settings(args):
     if args.config.is_file():
         conf = json.loads(args.config.read_text(encoding="utf-8"))
     vaults = [Path(v).expanduser() for v in (args.vault or conf.get("vaults", []))]
-    staging = args.staging or conf.get("staging")
+    staging = args.staging or os.environ.get("ICOR_STAGING") or conf.get("staging")
     return vaults, (Path(staging).expanduser() if staging else None)
+
+
+def build_folder(src, staging):
+    """A lock entry's local build: a folder inside the staging folder, or an absolute path (an older lock)."""
+    p = Path(src["local"]).expanduser()
+    if p.is_absolute():
+        return p
+    if staging is None:
+        raise SystemExit("FAIL the lock names its builds inside the staging folder, and no staging folder is set: "
+                         "set \"staging\" in vaults.local.json, ICOR_STAGING, or pass --staging")
+    return staging / p
 
 
 # ------------------------------------------------------------------ pin --
@@ -97,7 +110,7 @@ def pin(args):
         shutil.copyfile(build / f, target / f)
     was = entry["version"]
     entry["version"] = manifest["version"]
-    entry["source"] = {"local": str(target)}
+    entry["source"] = {"local": target.relative_to(staging).as_posix()}   # never a path on this computer
     repo = public_repo(entry)
     if released(repo, entry["version"]):
         entry["source"].update({"github": repo, "tag": entry["version"]})   # what build-zip.py takes for a release
@@ -121,16 +134,21 @@ def released(repo, version):
 
 
 # -------------------------------------------------------------- compare --
-def source_problems(lock):
+def source_problems(lock, staging):
     """Every lock entry whose local source does not hold exactly the pinned files."""
     out = []
     for kind, name, e, _ in entries(lock):
         src = e.get("source", {})
         if "local" not in src:
             continue  # a GitHub release: build-zip.py downloads and checks it
-        bad = [f for f, h in e["files"].items() if sha(Path(src["local"]) / f) != h]
+        if staging is None and not Path(src["local"]).expanduser().is_absolute():
+            out.append(f"{kind} {name}: no staging folder to find its build in (set \"staging\" in vaults.local.json, "
+                       f"ICOR_STAGING, or pass --staging)")
+            continue
+        folder = build_folder(src, staging)
+        bad = [f for f, h in e["files"].items() if sha(folder / f) != h]
         if bad:
-            out.append(f"{kind} {name} {e['version']}: the build in {src['local']} is not the pinned one ({', '.join(bad)})")
+            out.append(f"{kind} {name} {e['version']}: the build in {folder} is not the pinned one ({', '.join(bad)})")
     return out
 
 
@@ -166,8 +184,8 @@ def git_state(lock_path):
 # ---------------------------------------------------------------- check --
 def check(args):
     lock = load_lock(args.lock)
-    vaults, _ = settings(args)
-    problems = [f"scaffold: {p}" for p in git_state(args.lock)] + [f"source: {p}" for p in source_problems(lock)]
+    vaults, staging = settings(args)
+    problems = [f"scaffold: {p}" for p in git_state(args.lock)] + [f"source: {p}" for p in source_problems(lock, staging)]
     if not vaults:
         problems.append(f"no vaults: list them in {args.config.name} or pass --vault")
     for v in vaults:
@@ -209,10 +227,10 @@ def obsidian(vault, *a):
 
 def rollout(args):
     lock = load_lock(args.lock)
-    vaults, _ = settings(args)
+    vaults, staging = settings(args)
     if not vaults:
         raise SystemExit(f"FAIL no vaults: list them in {args.config.name} or pass --vault")
-    bad = source_problems(lock)
+    bad = source_problems(lock, staging)
     if bad:
         for b in bad:
             print(f"FAIL source: {b}")
@@ -228,7 +246,7 @@ def rollout(args):
         backup = v / ".icor-for-life" / "backups" / f"rollout-{stamp}"
         reload_plugins, theme_changed = [], False
         for name, kind, e, target, stale in diffs:
-            src = Path(e["source"]["local"])
+            src = build_folder(e["source"], staging)
             for f in stale:
                 if (target / f).is_file():
                     keep = backup / target.relative_to(v) / f

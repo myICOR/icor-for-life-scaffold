@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""test-parts.py: what is core and what is optional (Tom, 2026-11-23), kept in step, and the optional pieces really
+"""test-parts.py: what is core and what is optional (2026-11-23), kept in step, and the optional pieces really
 optional. _System/parts.json, README.md and AGENTS.md name the same pieces; every bundled plugin is one or the other;
 the two databases are exactly their schemas and hold no data; nothing core refers to an optional piece; and the folder
 still checks out with every optional piece removed. Exit 0 when every case holds."""
@@ -87,7 +87,7 @@ for f in tracked:
         pass
 check("only the documentation names the optional databases and SQLite Viewer (in what ships)", not leaks, leaks)
 
-print("the ICOR names (Tom, 2026-11-23: plugins are ICOR Objects, ICOR Planner…; the theme keeps its name)")
+print("the ICOR names (2026-11-23: plugins are ICOR Objects, ICOR Planner…; the theme keeps its name)")
 OLD_NAME = re.compile(r"ICOR for Life - (AI Chat|Holista AI|Canvases|Connect|Focus|Interface|Journal|Objects|Outliner|PDF Annotation|Planner|Scratchpad|Terminal|SQLite Viewer)\b")
 stale = [f for f in tracked if f not in (".icor-for-life/CHANGELOG.md", "release/plugins.lock.json") and not f.startswith("tests/")
          and (ROOT / f).is_file() and (ROOT / f).suffix not in (".sqlite", ".png", ".jpg")
@@ -96,7 +96,7 @@ check("no page uses a plugin's old name", not stale, stale)
 old_ai = [f for f in tracked if f not in (".icor-for-life/CHANGELOG.md", "release/plugins.lock.json") and not f.startswith("tests/")
           and (ROOT / f).is_file() and (ROOT / f).suffix not in (".sqlite", ".png", ".jpg")
           and "ICOR AI Chat" in (ROOT / f).read_text(encoding="utf-8", errors="ignore")]
-check("no page calls Holista AI by its old name ICOR AI Chat (Tom, 2026-12-02)", not old_ai, old_ai)
+check("no page calls Holista AI by its old name ICOR AI Chat (2026-12-02)", not old_ai, old_ai)
 check("every plugin in parts.json has its ICOR name", all(p["name"].startswith("ICOR ") and not p["name"].startswith("ICOR for Life - ") or p["kind"] != "plugin" for p in parts["core"] + parts["optional"]))
 
 print("the folder without the optional pieces")

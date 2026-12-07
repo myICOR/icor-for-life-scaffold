@@ -40,7 +40,7 @@ from pathlib import Path
 # vault or the repo it was asked to read. A script that writes into the thing
 # it measures is a script whose measurement nobody can trust, and the write is
 # invisible under macOS's /usr/bin/python3, which redirects bytecode to its own
-# cache (Conrad Froehling, 2026-09-16). PYTHONDONTWRITEBYTECODE is read at
+# cache (a community report, 2026-09-16). PYTHONDONTWRITEBYTECODE is read at
 # interpreter STARTUP, so only this assignment reaches a process already
 # running.
 sys.dont_write_bytecode = True
@@ -55,7 +55,7 @@ _spec.loader.exec_module(new_base)
 _spec = importlib.util.spec_from_file_location("habit_checkins", HERE / "habit-checkins.py")
 habit_checkins = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(habit_checkins)
-# A note's file name says what it is without its folder (Tom, 3 Dec 2026): descriptive-names.py holds the rule.
+# A note's file name says what it is without its folder (3 Dec 2026): descriptive-names.py holds the rule.
 _spec = importlib.util.spec_from_file_location("descriptive_names", HERE / "descriptive-names.py")
 descriptive_names = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(descriptive_names)
@@ -189,7 +189,7 @@ WIKILINK = re.compile(r"!?\[\[([^\]\n]+)\]\]")
 # A fenced block and an inline code span are code, not prose. `[[Some Note]]`
 # written inside a fence in an SOP is an EXAMPLE of a link, not a link, and
 # counting it made every guideline that teaches wikilinks look like a note
-# full of dangling links (Brian Carroll, T16-7). Same reader shape as
+# full of dangling links (community report T16-7). Same reader shape as
 # GL-1011's linker, so the two agree on what a code span is. An unterminated
 # fence runs to the end of the file, because that is how a renderer reads it.
 CODE_FENCE = re.compile(r"(?ms)^[ \t]*(`{3,}|~{3,})[^\n]*\n.*?(?:^[ \t]*\1[^\n]*$|\Z)")
@@ -334,7 +334,7 @@ def link_name(raw):
     s = re.split(r"\\?\|", s, maxsplit=1)[0]
     # maxsplit= by name: the positional third argument to re.split is
     # deprecated since Python 3.13 and prints a DeprecationWarning straight
-    # into the member's terminal (Andrew Gillley, T13-5).
+    # into the member's terminal (community report T13-5).
     s = re.split(r"[#^]", s, maxsplit=1)[0]
     return s.strip()
 
@@ -396,7 +396,7 @@ def _is_journal(rel):
     An agent journal is written prose with frontmatter and a GL-1002 type,
     and nothing was checking it: SCAN_ROOTS names three rooms and
     `06 AI Team` is not one of them, so a journal entry could carry any
-    type at all and this report said ok (Brian Carroll, B2-8).
+    type at all and this report said ok (community report B2-8).
 
     The GLOB is in scope, never the room. `06 AI Team` whole is 98 findings
     on the pristine tree and a broken health line, from three separate
@@ -412,7 +412,7 @@ def _shorter(a, b):
     the same name, the one nearer the top of the vault wins, and a tie is
     broken on the path string so the answer never depends on walk order.
 
-    With one rule in front of depth (Brian Carroll, B2-3): a candidate
+    With one rule in front of depth (community report B2-3): a candidate
     inside SCAN_ROOTS beats one outside it. A 2.x Planner kept a note of
     the SAME name as the habit, one in its `Habits/` folder (three
     segments) and one in `03 My Life/Habits/` (four). Depth
@@ -434,7 +434,7 @@ def _shorter(a, b):
 def resolver(files, notes=None):
     """Obsidian-shaped link resolution: full path, filename, stem, alias.
 
-    Two corrections over the 1.23.1 reader (Brian Carroll, T16-6). It took
+    Two corrections over the 1.23.1 reader (community report T16-6). It took
     the FIRST file the walk happened to hand it, so `[[Notes]]` resolved to
     whichever `Notes.md` os.walk reached first and the answer changed with
     the folder name beside it. And it never read `aliases`, so every link
@@ -509,7 +509,7 @@ def run(root):
     required = new_base.gl002_required(root)
     # A required field a note may leave empty while another field has one of
     # the listed values (`optional_when` in the schema): a draft project may
-    # have no goal yet (Tom, 2026-12-02), so it is neither missing its goal
+    # have no goal yet (2026-12-02), so it is neither missing its goal
     # nor linked to nothing.
     optional_when = {k: (v.get("optional_when") or {}) for k, v in new_base._schema(root)["types"].items()}
 
@@ -707,7 +707,7 @@ def run(root):
                     "Move the video into 10 Files/Videos, or fix the link.")
 
         # --- the queues ---------------------------------------------------------
-        # The scratchpad is not one (3.0, Tom 2026-11-23): what was written there
+        # The scratchpad is not one (3.0, 2026-11-23): what was written there
         # is carried on with Objects when it matters, or simply stays.
 
         # --- unconsumed references ------------------------------------------------
@@ -762,7 +762,7 @@ def run(root):
 
     values["unprocessed_capture_oldest_days"] = max(capture_ages or [0])
 
-    # --- a habit log left in 07 Planner/Habits: its check-ins belong in the habit note (Tom, 2026-12-03) --------
+    # --- a habit log left in 07 Planner/Habits: its check-ins belong in the habit note (2026-12-03) --------
     # Counted with the duplicates: one habit, two notes. migrate-to-3.py moves the rows and keeps the old note.
     for log, habit in habit_checkins.leftover_logs(root):
         values["duplicate_entities"] += 1
@@ -787,7 +787,7 @@ def run(root):
                 "Decide which note stays, fold the other one's facts into it, "
                 "and remove the one that goes.")
 
-    # --- generic file names: brief.md, draft.md, 00-index.md say nothing outside their folder (Tom, 2026-12-03) --
+    # --- generic file names: brief.md, draft.md, 00-index.md say nothing outside their folder (2026-12-03) --
     # The suggested name is the one descriptive-names.py would give, so the two never disagree.
     for old, new in descriptive_names.plan(root):
         values["generic_names"] += 1

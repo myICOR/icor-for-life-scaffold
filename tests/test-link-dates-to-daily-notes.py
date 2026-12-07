@@ -131,7 +131,7 @@ def build(root: Path):
 def write(root, rel, text):
     """Bytes, never write_text(). On Windows text mode turns every "\n" in a
     fixture into "\r\n", so the CRLF cases below would have been testing the
-    platform instead of the script (Ian Slattery, T15-A)."""
+    platform instead of the script (community report T15-A)."""
     p = root / rel
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_bytes(text.encode("utf-8"))

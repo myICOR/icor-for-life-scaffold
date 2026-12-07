@@ -65,7 +65,7 @@ from pathlib import Path
 # vault or the repo it was asked to read. A script that writes into the thing
 # it measures is a script whose measurement nobody can trust, and the write is
 # invisible under macOS's /usr/bin/python3, which redirects bytecode to its own
-# cache (Conrad Froehling, 2026-09-16). PYTHONDONTWRITEBYTECODE is read at
+# cache (a community report, 2026-09-16). PYTHONDONTWRITEBYTECODE is read at
 # interpreter STARTUP, so only this assignment reaches a process already
 # running.
 sys.dont_write_bytecode = True
@@ -358,7 +358,7 @@ ap.add_argument("--since", default=None, help="only mentions of dates on or afte
 # One note, or a folder, instead of the whole vault. SOP-1001 processes one
 # scratchpad and then wants the dates in THAT note linked; without this, --fix
 # rewrote date mentions across every note in the vault as a side effect of
-# processing one (Brian Carroll, T16-11). Repeatable; a file is a work list of
+# processing one (community report T16-11). Repeatable; a file is a work list of
 # one. The collision scan still walks the whole vault, because a name clash
 # anywhere is what makes a link ambiguous here.
 ap.add_argument("--path", action="append", default=[], metavar="PATH",
@@ -414,7 +414,7 @@ for rel in files:
     try:
         # From bytes: text mode folds a member's CRLF and any stray CR into
         # LF on the way in, and the write below would then land that folded
-        # text as the new file (Ian Slattery, T15-A).
+        # text as the new file (community report T15-A).
         text, _eol = noteio.read_note(path)
     except (UnicodeDecodeError, OSError):
         continue

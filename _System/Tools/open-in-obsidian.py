@@ -34,7 +34,7 @@ WINDOWS = sys.platform == "win32"
 # The CLI's names and the places Windows puts it. `obsidian` is what macOS and
 # Linux install on PATH. On Windows the executable is `Obsidian.com` and it is
 # NOT on PATH until the member turns the CLI on in Settings, so looking only at
-# PATH reported "no Obsidian CLI" on every Windows machine (Ian Slattery,
+# PATH reported "no Obsidian CLI" on every Windows machine (community report
 # T11-2). The two install roots below are where the installer puts it.
 CLI_NAMES = ("obsidian", "Obsidian.com", "obsidian.exe")
 
@@ -81,7 +81,7 @@ def open_one(rel: str, dry: bool) -> int:
     # opener and every stop of the WS-1003 guided tour failed with exit 3. The
     # OS handler for a protocol URI on Windows is os.startfile, which is a
     # Python builtin rather than a command, so it gets its own branch and it
-    # also has to be the branch --dry-run prints (Ian Slattery, T11-1).
+    # also has to be the branch --dry-run prints (community report T11-1).
     if WINDOWS:
         if dry:
             print("DRY os.startfile", uri)
@@ -106,7 +106,7 @@ def open_one(rel: str, dry: bool) -> int:
 
     # "Obsidian 1.12+" was wrong on every platform: the CLI arrived with
     # INSTALLER 1.12.7, and the installer version is not the app version the
-    # member reads in Settings (Ian Slattery, T11-3).
+    # member reads in Settings (community report T11-3).
     print("RECOMMEND the official Obsidian CLI was not found - suggest it to "
           "the user (Obsidian installer 1.12.7+ ships it; see "
           "https://help.obsidian.md/cli) so tours can open files in new tabs."
