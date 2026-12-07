@@ -1,5 +1,7 @@
 # ICOR for Life
 
+**Beta.** ICOR for Life 3.0 is in beta: it shows how the ICOR methodology works in Obsidian, and it will change as we learn. An update can bring breaking changes; before a breaking update touches your notes, ICOR for Life tells you what changes, makes a backup and waits for your OK.
+
 Your life and your work in one folder of plain markdown files, organised by ICOR (Input, Control, Output, Refine). Everything is ready in Obsidian, and any AI you point at the folder knows how to work with you here.
 
 ## Start here
