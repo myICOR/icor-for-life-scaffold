@@ -9,6 +9,10 @@ where it went.
 preinstalled and turned on again. The AI team's room is gone: agents live outside the folder and learn it from
 `AGENTS.md`, the skills and the schema.
 
+### Three keys in a fresh folder (2026-12-07)
+
+- **⌘⇧J, ⌘⇧N and ⌘⇧↵ work out of the box.** `.obsidian/hotkeys.json` now gives ⌘⇧J to **Context: go to (and back)** (ICOR Objects), ⌘⇧N to **New object** (ICOR Objects) and ⌘⇧↵ to **Write: new note in full screen** (ICOR Interface), beside the keys it already had (ICOR-80). The plugins themselves keep no default keys; these are the folder's, and you can change them in Settings → Hotkeys. Obsidian's own ⌘⇧N (Create new note in new tab) is taken off, so ⌘⇧N does one thing; give it a key of its own there if you used it. Only a fresh folder gets these: a folder you already have keeps its own hotkeys.
+
 ### Tom's quick look: the journal's format goes, a person's picture comes (2026-12-06)
 
 - **The journal has no `format` out of the box.** How an entry arrived (text, voice, photo, meeting notes) was one more property on every entry, and meeting notes are their own object anyway (Tom, 2026-12-06). It is gone from the journal's fields and values in `_System/schema.json`, from the journal template and from the sample entries. The four journal types stay: they are the ICOR method. An entry that already has a `format` keeps it; ICOR Objects still shows it there. `new-journal-entry.py --format` (and `new-entity.py journal --format`) now writes it only where the folder's schema gives the journal a `format` field again, and refuses it otherwise; the write-journal-entry skill no longer mentions it.

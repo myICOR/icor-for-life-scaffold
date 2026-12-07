@@ -61,5 +61,33 @@
       ],
       "key": "D"
     }
-  ]
+  ],
+  "icor-for-life-objects:context-go": [
+    {
+      "modifiers": [
+        "Mod",
+        "Shift"
+      ],
+      "key": "J"
+    }
+  ],
+  "icor-for-life-objects:new-object": [
+    {
+      "modifiers": [
+        "Mod",
+        "Shift"
+      ],
+      "key": "N"
+    }
+  ],
+  "icor-for-life-interface:write-new": [
+    {
+      "modifiers": [
+        "Mod",
+        "Shift"
+      ],
+      "key": "Enter"
+    }
+  ],
+  "file-explorer:new-file-in-new-pane": []
 }

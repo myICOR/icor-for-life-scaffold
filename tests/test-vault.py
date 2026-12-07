@@ -379,6 +379,21 @@ check("no page or setting sends check-ins to 07 Planner/Habits", not _said, _sai
 for _doc in ("AGENTS.md", "03 My Life/README.md", "07 Planner/README.md"):
     check(f"{_doc} says a habit's check-ins are in the habit note", "Check-ins" in (ROOT / _doc).read_text(encoding="utf-8"))
 
+# --- a fresh vault's keys (ICOR-80, 2026-12-07): ⌘⇧J Context, ⌘⇧N New object, ⌘⇧↵ Write a new note in full screen ----
+_hk = json.loads((ROOT / ".obsidian/hotkeys.json").read_text(encoding="utf-8"))
+for _cmd, _key in (("icor-for-life-objects:context-go", "J"), ("icor-for-life-objects:new-object", "N"), ("icor-for-life-interface:write-new", "Enter")):
+    check(f"hotkeys.json seeds ⌘⇧{_key} for {_cmd}", _hk.get(_cmd) == [{"modifiers": ["Mod", "Shift"], "key": _key}], _hk.get(_cmd))
+check("Obsidian's own ⌘⇧N (Create new note in new tab) is taken off, so ⌘⇧N is New object's alone",
+      _hk.get("file-explorer:new-file-in-new-pane") == [], _hk.get("file-explorer:new-file-in-new-pane"))
+_combos = [(tuple(sorted(h["modifiers"])), h["key"].lower(), c) for c, hs in _hk.items() for h in hs]
+_dups = sorted({c for m, k, c in _combos if sum(1 for m2, k2, _ in _combos if (m2, k2) == (m, k)) > 1})
+check("no two seeded commands share a key", not _dups, _dups)
+# Obsidian's own default keys these could meet (1.11): none is ⌘⇧J or ⌘⇧↵; ⌘⇧N is taken off above
+_obsidian = {(("Mod", "Shift"), "n"): "file-explorer:new-file-in-new-pane", (("Alt", "Mod", "Shift"), "enter"): "editor:open-link-in-new-window",
+             (("Mod", "Shift"), "f"): "global-search:open", (("Mod", "Shift"), "w"): "workspace:close-window", (("Mod", "Shift"), "t"): "workspace:undo-close-pane"}
+_meets = [(c, _obsidian[(m, k)]) for m, k, c in _combos if (m, k) in _obsidian and _hk.get(_obsidian[(m, k)]) != []]
+check("no seeded key is one of Obsidian's own that is still on", not _meets, _meets)
+
 print(f"OK {checks} cases held" if not fails else f"FAIL {len(fails)} of {checks} cases")
 sys.exit(1 if fails else 0)
 
