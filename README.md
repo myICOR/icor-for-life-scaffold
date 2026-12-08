@@ -77,7 +77,7 @@ Keeping your health or your finances here? The two databases stay on this comput
 - **Your files stay yours.** Plain text in a folder on your computer (and, if you keep them, two SQLite files in 11 Databases): no account, no lock-in. Back it up like any folder; Obsidian Sync, iCloud and Dropbox all carry it.
 - **The look:** Settings, ICOR Interface: Gradient or Flat, and where a note's properties show (on top, folded, under the note, or only in the right sidebar).
 - **`_System`** holds the structure, templates and tools your AI and the plugins use. It is hidden in the file tree and kept out of search and the quick switcher; ICOR Interface shows it.
-- **Everything is in the navigation on the left**: Today, Write, Inbox, Journal, Planner, My Life, Map, your notes and contacts, the Workbench, and Tools, where every other plugin's button lives. Your bots are in the **Bots** tab at the top of the left sidebar (ICOR Agents). ICOR Interface's settings bring Obsidian's ribbon and file tree buttons back if you want them.
+- **Everything is in the navigation on the left**: Today, Write, Inbox, Journal, Planner, My Life, Map, your notes and contacts, the Workbench, and Tools, where every other plugin's button lives. Your bots are in the **Bots** tab in the right sidebar (ICOR Agents). ICOR Interface's settings bring Obsidian's ribbon and file tree buttons back if you want them.
 
 ## Learn the method
 
