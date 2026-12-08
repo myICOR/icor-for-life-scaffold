@@ -44,30 +44,30 @@
     },
     {
       "id": "icor-for-life-connect",
-      "version": "2.0.0",
+      "version": "2.0.1",
       "source": {
         "local": "icor-for-life-connect",
         "github": "myICOR/icor-for-life-connect",
-        "tag": "2.0.0"
+        "tag": "2.0.1"
       },
       "files": {
-        "main.js": "6b5eed2cea44bf59c0108232d543396bf7b817a43a81520b8dc789e9747704ad",
-        "manifest.json": "ff292c1b6783b6d880ef172427487fadaef8594a1b05ab42447daef95ef47e90",
-        "styles.css": "21489c0238631a43e5b2e73455328acaf965c97616572150d47c3912fd0e9630"
+        "main.js": "95f3fbea6635f03cbaefaa1fb32363950cd3fba583a879cf96229503504bca8d",
+        "manifest.json": "d5e8f386d367419d2cc2df57b07bc7a1d075892375043f5e28454fdf836f7b6b",
+        "styles.css": "5aeaddaf082d6f250f6c7db2d6c1e7ccd28edc3484ded8057586fe62e975fd82"
       }
     },
     {
       "id": "icor-for-life-focus",
-      "version": "3.0.0",
+      "version": "3.0.1",
       "source": {
         "local": "icor-for-life-focus",
         "github": "myICOR/icor-for-life-focus",
-        "tag": "3.0.0"
+        "tag": "3.0.1"
       },
       "files": {
-        "main.js": "6545788f2539a37b75d66069907a6eae7fc92111f0245a1bdc83ef67895ecb42",
-        "manifest.json": "be926112a19e44bd324b47949e0a60d28c9b5b8a74f3d045b0cc75ff61c364f0",
-        "styles.css": "6074cd0bca6cc889883a6dbe4db2e67e76fc8bb91167e2c1ef8cc93431e26226"
+        "main.js": "c6bfd42c131fad00bcfa0b402d5daa087db5a23c6981282addc10e12192b702c",
+        "manifest.json": "6d4b2ee93156be8dbae4d55f7eb7b286ba50d0428c7006752e1a679e11cc7c7c",
+        "styles.css": "0370b541d936df59a7b9970dc292e6663603e0ee94453b71a031b0af62b55b03"
       }
     },
     {
@@ -114,16 +114,16 @@
     },
     {
       "id": "icor-for-life-objects",
-      "version": "2.0.1",
+      "version": "2.0.2",
       "source": {
         "local": "icor-for-life-objects",
         "github": "myICOR/icor-for-life-objects",
-        "tag": "2.0.1"
+        "tag": "2.0.2"
       },
       "files": {
-        "main.js": "0f8364515aaeac4126b007fc5e4b52eee918a97b4606c59903c22bb9f2c92fc7",
-        "manifest.json": "2976987cd9d15ee07ac98a9a33d6601f20398ad42b8fba051b5d560458723851",
-        "styles.css": "39a4194d44bcc44f796ec4bbcbee0563de9ea8ecf247a26300f4531a09207b87"
+        "main.js": "80c6f8a28ee702ca69eab950db3c5f1be98fb89fa613dbf3bec12118caad0c69",
+        "manifest.json": "49a16f02401a9db656280d2c710e1ec64509b8066e34a2d85bbefeac076127b5",
+        "styles.css": "122177444266de46aa004859129ede7e77733db48db2310e5539db8f2db5c601"
       }
     },
     {
@@ -184,18 +184,16 @@
     },
     {
       "id": "icor-for-life-sqlite-viewer",
-      "version": "2.0.0",
+      "version": "2.0.1",
       "source": {
         "local": "icor-for-life-sqlite-viewer",
         "github": "myICOR/icor-for-life-sqlite-viewer",
-        "tag": "2.0.0"
+        "tag": "2.0.1"
       },
       "files": {
-        "main.js": "2374896b446e5d0f54cf99c65ffa206e226bb5f7c6ea5d59615d81baa952788b",
-        "manifest.json": "401109d606031406a4cbf0927abef93ff84a085699efcef59701fa49a4643606",
-        "styles.css": "2e23ebfdf8d2d9e039ecd7aef3b923b8e50d4be33834909a4bf421e4f7aa6de1",
-        "sql-wasm.js": "694ca5b36aa3e6e71f417819d7df390b65343665fcfa5c69015ca33d93d291b3",
-        "sql-wasm.wasm": "0734155c83e493983d1f2ff5b09a4fab6e35a32e9449c7e4e545756439f62d73"
+        "main.js": "286c7e6a06efa44c6626922a731ae7c775ad734b28f48f24a9d8289d3064e405",
+        "manifest.json": "af58ce2bb21635400d481210362cdc7fc9e523a937e220c76c95ef0376a834f0",
+        "styles.css": "6bf6f22923f6b866d4dad06192a34588f6883612043582112d2fc086d4b1086e"
       }
     },
     {
