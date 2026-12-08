@@ -30,16 +30,16 @@
     },
     {
       "id": "icor-for-life-chat",
-      "version": "2.0.1",
+      "version": "2.0.2",
       "source": {
         "local": "icor-for-life-chat",
         "github": "myICOR/icor-for-life-chat",
-        "tag": "2.0.1"
+        "tag": "2.0.2"
       },
       "files": {
-        "main.js": "5609b8fa3a33e1c5d6649c33b0cdfc665bed8293f9a40046de2cf463dadc4d5a",
-        "manifest.json": "f1efe6e828be29c8329a0f5b7ea4dedfeb8e19b931b9ecc60c2d497f054bd515",
-        "styles.css": "c2cf5736fddb4403e613bda4f831228e91d72cac9fa01b1fc8969ca660a43d30"
+        "main.js": "e33f15b69e70bc5794c39588b96c74ea705f90987a2a562339f3f1e9d31a20bb",
+        "manifest.json": "79df3bf124f750e7b6d2d29defa1abf19b71e592f4691e9648269877327a4b14",
+        "styles.css": "1f1e90835a495bb02824206750d609cd52feaf101c992d92b665036d514adee2"
       }
     },
     {
@@ -184,15 +184,15 @@
     },
     {
       "id": "icor-for-life-sqlite-viewer",
-      "version": "2.0.1",
+      "version": "2.0.2",
       "source": {
         "local": "icor-for-life-sqlite-viewer",
         "github": "myICOR/icor-for-life-sqlite-viewer",
-        "tag": "2.0.1"
+        "tag": "2.0.2"
       },
       "files": {
         "main.js": "286c7e6a06efa44c6626922a731ae7c775ad734b28f48f24a9d8289d3064e405",
-        "manifest.json": "af58ce2bb21635400d481210362cdc7fc9e523a937e220c76c95ef0376a834f0",
+        "manifest.json": "d932f9b704a9b2df4934e3ae7ed1d166996a482f67a8d3d0122923f433bcba71",
         "styles.css": "6bf6f22923f6b866d4dad06192a34588f6883612043582112d2fc086d4b1086e"
       }
     },
