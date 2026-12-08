@@ -8,6 +8,7 @@ from pathlib import Path
 
 sys.dont_write_bytecode = True
 ROOT = Path(__file__).resolve().parent.parent
+SHIPPED = (ROOT / ".icor-for-life/VERSION").read_text().strip()   # the version this download brings
 SCRIPT = ROOT / "_System/Tools/migrate-to-3.py"
 fails, checks = [], 0
 
@@ -120,7 +121,7 @@ def cases(tmp: Path):
     for was, now in (("06 Outer World", "06 Sources"), ("07 Databases", "11 Databases")):
         check(f"{was} → {now}", (v / now).is_dir() and not (v / was).exists())
     r = run(v)
-    check("a folder already in the 3.0 layout is left alone", "already 3.0.0" in r.stdout + r.stderr, r.stdout + r.stderr)
+    check("a folder already in the 3.0 layout is left alone", f"already {SHIPPED}" in r.stdout + r.stderr, r.stdout + r.stderr)
 
     print("a 3.0 folder on the stage numbers, with a type of its own")
     v = tmp / "stages"

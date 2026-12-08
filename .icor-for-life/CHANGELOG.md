@@ -3,6 +3,10 @@
 One section per version, newest first: what was **added**, what **changed**, and what was **removed or moved**, with
 where it went.
 
+## 3.0.1
+
+**The Bots tab is on the left again.** ICOR Agents 2.0.1 opens the Bots tab in the left sidebar, beside the navigation, with the navigation in front when the folder first opens; 3.0.0 put it in the right sidebar. `README.md` and `09 AI/Bots/README.md` say where it is. Nothing else in the folder changes.
+
 ## 3.0.0
 
 **One folder, ready in Obsidian and readable by any AI.** The ICOR for Life plugins and the INKLINE theme come
