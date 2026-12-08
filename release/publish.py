@@ -27,6 +27,9 @@ version"). So the public main changes only together with its release, and only t
      scaffold's .github/workflows/attest.yml (release/public/attest.yml), release notes only for published
      versions, versions.json with only versions that have a public release, the public CHANGELOG.md with this
      version's section added at the top, and CONTRIBUTING.md saying development is private;
+     then builds that snapshot from a clean copy the way the directory verifies a build (no main.js, `npm ci`,
+     the first of build / build:plugin / compile) and stops unless main.js comes out byte for byte the same;
+     a release's assets are main.js, manifest.json and styles.css, nothing else;
   4. lands it on the public main through a pull request that is squash-merged (no bypass of branch protection);
   5. publishes the GitHub release <version> (tag without "v", never a draft) with the built assets and this version's
      changelog section as notes, then checks that the public manifest, the tag and the assets agree;
@@ -276,11 +279,37 @@ def snapshot(wt, version, name, published, public_dir, intro=None):
 
 
 def publish_assets(wt):
-    files = [str(wt / a) for a in ASSETS if (wt / a).is_file()]
-    # extra runtime files at the root that the plugin loads beside main.js (SQLite Viewer's sql-wasm.js and .wasm)
-    tracked = run(["git", "ls-files", "*.wasm", "*.js"], cwd=wt).split()
-    files += [str(wt / f) for f in tracked if "/" not in f and f != "main.js"]
-    return files
+    # a release is main.js, manifest.json and styles.css only: the directory flags any other file
+    return [str(wt / a) for a in ASSETS if (wt / a).is_file()]
+
+
+BUILD_SCRIPTS = ["build", "build:plugin", "compile"]   # the directory runs the first one a package has
+
+
+def clean_build(snap, wt):
+    """Build the public snapshot the way the directory's build verification does: a fresh copy without
+    main.js, `npm ci` from the committed lockfile, the first build script, and main.js must come out
+    byte for byte the same as the release's."""
+    pkg = json.loads((snap / "package.json").read_text()) if (snap / "package.json").exists() else {}
+    script = next((s for s in BUILD_SCRIPTS if s in pkg.get("scripts", {})), None)
+    if not script:
+        return
+    if not (snap / "package-lock.json").exists():
+        die("the public repository has a build script but no package-lock.json: the directory cannot verify the build")
+    tmp = WORK / f"{snap.name}-cleanbuild"
+    if tmp.exists():
+        shutil.rmtree(tmp)
+    shutil.copytree(snap, tmp)
+    (tmp / "main.js").unlink(missing_ok=True)
+    r = subprocess.run(f"npm ci --no-audit --no-fund && npm run {script}", cwd=tmp, shell=True,
+                       capture_output=True, text=True)
+    if r.returncode or not (tmp / "main.js").is_file():
+        die(f"the public snapshot does not build from a clean folder (npm ci, npm run {script}):\n"
+            + "\n".join((r.stdout + r.stderr).splitlines()[-15:]))
+    if (tmp / "main.js").read_bytes() != (wt / "main.js").read_bytes():
+        die("a clean build of the public snapshot makes a different main.js than the release's")
+    shutil.rmtree(tmp)
+    print(f"   clean build: npm ci + npm run {script} gives the same main.js")
 
 
 # ---------------------------------------------------------------- release / init
@@ -300,6 +329,7 @@ def release(pid, version, checkout, skip_tests):
         shutil.rmtree(pub)
     run(["git", "clone", "-q", "--depth", "1", f"https://github.com/{repo}.git", str(pub)])
     snap, notes = snapshot(wt, version, m["name"], published, pub)
+    clean_build(snap, wt)
     for p in pub.iterdir():
         if p.name != ".git":
             shutil.rmtree(p) if p.is_dir() else p.unlink()
