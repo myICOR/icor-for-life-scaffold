@@ -186,7 +186,11 @@ check("no note or template starts with a blank line or its own title", not untid
 
 # --- the skills ------------------------------------------------------------------------------------------------------
 skills = sorted(p for p in (ROOT / "09 AI/Skills").iterdir() if p.is_dir())
-check("thirteen skills", len(skills) == 13, [p.name for p in skills])
+check("fourteen skills", len(skills) == 14, [p.name for p in skills])
+# Migration (2026-12-08): the skill that brings notes from another place into the folder, and AGENTS.md's table names it
+check("the migrate-into-icor skill exists, and AGENTS.md lists it with what the person says",
+      (ROOT / "09 AI/Skills/migrate-into-icor/SKILL.md").is_file()
+      and re.search(r"\| `migrate-into-icor` \| .*migrate my old notes", (ROOT / "AGENTS.md").read_text(encoding="utf-8")) is not None)
 agents = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
 for sk in skills:
     md = (sk / "SKILL.md").read_text(encoding="utf-8")

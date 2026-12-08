@@ -9,6 +9,12 @@ where it went.
 preinstalled and turned on again. The AI team's room is gone: agents live outside the folder and learn it from
 `AGENTS.md`, the skills and the schema.
 
+### Bring your old notes over; the home of the suite (2026-12-08)
+
+- **A skill for moving in: `migrate-into-icor`.** "Migrate my old notes", "move my Notion / Evernote / Tana / myPKA into ICOR": the AI finds the source (a folder of any structure, a myPKA or older ICOR for Life folder, an export file, or an app it reaches through an MCP server or an API) and never changes it, takes stock of it, shows a mapping onto the schema's types and fields with what can't be mapped and where it lands, and waits for the OK. Then it backs up the folder, moves ten items, and the rest in batches of about fifty, every note an object made with `new-entity.py` and `new-journal-entry.py`, files into `10 Files` with their links rewritten, tasks through ICOR Planner, and checks it with `check-quality.py` and counts, logged and reported in the Workbench. Notes per source for myPKA, Notion, Evernote, Tana, Apple Notes and Obsidian vaults of any structure. AGENTS.md lists it; its daily-notes rule names the one exception: the person's own older daily notes come in word for word, as new files, with their OK.
+- **The README names the home of the suite**, [myicor.com/obsidian](https://myicor.com/obsidian): this free folder, the plugins made for it, and that they work best in it. Start here gets a seventh step, bring your old notes.
+- `tests/test-vault.py`: fourteen skills, and the migration skill is in AGENTS.md's table.
+
 ### Published by Paperless Movement S.L., with no personal data (2026-12-07)
 
 - **The repository names no person and no computer.** Comments in the tools and tests no longer name who decided something or which community member reported it: they keep the date and the report number. `release/plugins.lock.json` names a local build by its folder inside the staging folder (`--staging`, `ICOR_STAGING` or `"staging"` in the ignored `release/vaults.local.json`), never by a path on a maintainer's computer; an absolute path in an older lock still works. `release/publish.py` commits and signs off public plugin releases as Paperless Movement S.L. (`ICOR_PUBLISH_NAME` and `ICOR_PUBLISH_EMAIL` change it). `tests/test-vault.py` fails on a tracked file that names a home folder, a personal GitHub identity or a private surname.

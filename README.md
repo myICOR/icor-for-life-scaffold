@@ -4,6 +4,8 @@
 
 Your life and your work in one folder of plain markdown files, organised by ICOR (Input, Control, Output, Refine). Everything is ready in Obsidian, and any AI you point at the folder knows how to work with you here.
 
+**The home of ICOR for Life is [myicor.com/obsidian](https://myicor.com/obsidian)**: this free folder, the ICOR plugins made for it, and how they work together. The plugins work best in this folder; in a vault without it, some of their features won't find what they expect.
+
 ## Start here
 
 1. **Turn on the plugins.** Obsidian asks once whether you trust this folder's plugins: choose to trust them. They are the ICOR for Life plugins, made by myICOR.
@@ -12,6 +14,7 @@ Your life and your work in one folder of plain markdown files, organised by ICOR
 4. **Create something** with the shapes icon in the ribbon (New object): a goal, a project, a person, a book you are reading. You fill in only what it needs, and it lands in the right place. Missing a kind? `@tool` (or any word) adds it as a type of your own.
 5. **Find your objects** in `11 Databases/Objects.base`: all of them in one table, and a view per type (Projects, People, your Tools…). Each type's folder has its own table with all its fields. Delete one with the command Delete this object.
 6. **Bring in your AI.** Open this folder in Claude, Codex, Cursor, Gemini or another AI that works with files. It reads `AGENTS.md` and knows the folders, the rules and the skills.
+7. **Bring your old notes.** Coming from myPKA, an older ICOR for Life folder, another Obsidian vault, Notion, Evernote, Tana or Apple Notes? Tell your AI (or Holista AI) "migrate my old notes from …" and where they are. It reads them without changing them, shows you how they map onto ICOR's objects, and only moves them, in batches you check, after your OK (skill `migrate-into-icor`).
 
 ## The folders, by ICOR stage
 
@@ -77,6 +80,8 @@ Keeping your health or your finances here? The two databases stay on this comput
 - **The icons are in the ribbon.** Every ICOR for Life plugin keeps its icon in the ribbon on the left. Right-click the ribbon to reorder or hide icons. Two of them fold the file tree: Collapse all folders, and Show the open note in the file tree. The file tree's own row of buttons is hidden; ICOR Interface's settings bring it back.
 
 ## Learn the method
+
+[myicor.com/obsidian](https://myicor.com/obsidian): the home of ICOR for Life, with this folder, the plugins and what is new.
 
 [The ICOR Journey](https://app.myicor.com/journey) on myICOR: the courses this folder puts into practice.
 

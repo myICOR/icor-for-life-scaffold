@@ -142,6 +142,7 @@ In `09 AI/Skills/`, one folder per skill.
 | `quarterly-review` | "quarterly review", "plan my quarter", "which topics should I focus on?" |
 | `check-quality` | "check my notes", "is my folder in order?" |
 | `tone-of-voice` | "learn my voice", "how do I sound?", "write like me" |
+| `migrate-into-icor` | "migrate my old notes", "move my Notion / Evernote / Tana / myPKA into ICOR", "import my old vault" |
 
 ## Tools
 
@@ -156,7 +157,7 @@ In Obsidian, the **ICOR Objects** plugin enforces the same schema for the person
 - `.obsidian/`: the person's Obsidian settings, plugins and theme.
 - `.icor-for-life/`: this computer's machine files and `.env` (API keys). Never read `.env` out loud or copy it.
 - `07 Planner/`: the Planner plugin's notes.
-- `01 Daily Notes/`: read it, never write in it. A line the person turns into an object themselves (with ICOR Objects' inline objects) becomes an embed or a link in their daily note: that is the person's own change, not the AI writing in the daily note.
+- `01 Daily Notes/`: read it, never write in it. A line the person turns into an object themselves (with ICOR Objects' inline objects) becomes an embed or a link in their daily note: that is the person's own change, not the AI writing in the daily note. The one exception: when the person brings their own older daily notes over (skill **migrate-into-icor**), each comes in word for word as a new file, with their OK, never into a day that already has a note and never with AI text.
 - `09 AI/Log/`: add today's entries; never change an earlier one.
 - `AboutMe.md`: the person's own page, read-only. Read it and take it into account; never write it, even when asked to: tell the person what to add and let them write it. What you learn about how they like you to work goes in `09 AI/Memory.md`.
 - The top folder: nothing new goes there (see "Where files go").
