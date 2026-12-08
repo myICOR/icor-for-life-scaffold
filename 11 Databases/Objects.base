@@ -5,6 +5,7 @@ filters:
   and:
     - file.ext == "md"
     - file.hasProperty("type")
+    - note.type != "folder-readme"
     - not:
         - file.inFolder("_System")
         - file.inFolder("01 Daily Notes")
