@@ -1,4 +1,4 @@
-Your bots, one folder each. A bot is a chat with a name, a face, a role and a memory, and one conversation that never ends. ICOR Holista AI shows them in its Bots tab, in the left sidebar beside Files; without it, any AI can be one of them.
+Your bots, one folder each. A bot is a chat with a name, a face, a role and a memory, and one conversation that never ends. ICOR Agents shows them in its Bots tab, in the left sidebar beside Files; without it, any AI can be one of them.
 
 | In a bot's folder | What it holds |
 | --- | --- |

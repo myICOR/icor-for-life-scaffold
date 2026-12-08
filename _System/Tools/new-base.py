@@ -289,7 +289,7 @@ REGISTRY = {
              "sort": [("note.end_date", "ASC")]},
         ],
     },
-    # The AI's own two collections (ICOR Holista AI 0.22, 2026-11-29): the bots,
+    # The AI's own two collections (ICOR Agents 0.22, 2026-11-29): the bots,
     # one note each, and every conversation with the AI, a bot's day or a
     # saved chat. Both are written by the AI, never by hand, so a Base is how
     # the person sees them as rows.

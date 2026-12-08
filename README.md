@@ -14,7 +14,7 @@ Your life and your work in one folder of plain markdown files, organised by ICOR
 4. **Create something** with the shapes icon in the ribbon (New object): a goal, a project, a person, a book you are reading. You fill in only what it needs, and it lands in the right place. Missing a kind? `@tool` (or any word) adds it as a type of your own.
 5. **Find your objects** in `11 Databases/Objects.base`: all of them in one table, and a view per type (Projects, People, your Tools…). Each type's folder has its own table with all its fields. Delete one with the command Delete this object.
 6. **Bring in your AI.** Open this folder in Claude, Codex, Cursor, Gemini or another AI that works with files. It reads `AGENTS.md` and knows the folders, the rules and the skills.
-7. **Bring your old notes.** Coming from myPKA, an older ICOR for Life folder, another Obsidian vault, Notion, Evernote, Tana or Apple Notes? Tell your AI (or Holista AI) "migrate my old notes from …" and where they are. It reads them without changing them, shows you how they map onto ICOR's objects, and only moves them, in batches you check, after your OK (skill `migrate-into-icor`).
+7. **Bring your old notes.** Coming from myPKA, an older ICOR for Life folder, another Obsidian vault, Notion, Evernote, Tana or Apple Notes? Tell your AI (or your bot in ICOR Agents) "migrate my old notes from …" and where they are. It reads them without changing them, shows you how they map onto ICOR's objects, and only moves them, in batches you check, after your OK (skill `migrate-into-icor`).
 
 ## The folders, by ICOR stage
 
@@ -58,7 +58,7 @@ Everything comes installed and turned on, the way we use it ourselves. Some of i
 | Optional | What it gives you | Without it |
 | --- | --- | --- |
 | ICOR Scratchpad | a floating window for today's note or a scratch note | Obsidian's Daily notes still opens today |
-| ICOR Holista AI | a chat with your AI inside the vault | your AI still works with the folder from outside |
+| ICOR Agents | a chat with your AI inside the vault | your AI still works with the folder from outside |
 | ICOR Connect | your app.myicor.com account in the vault | no myICOR dashboards or synced reflections |
 | ICOR Focus | a map of where your attention goes | no Focus map |
 | ICOR Canvases | ink and shapes on canvases | Obsidian's own canvases still open |

@@ -51,11 +51,11 @@
       "stops": "the floating window and its shortcut; Obsidian's Daily notes still opens today"
     },
     {
-      "name": "ICOR Holista AI",
+      "name": "ICOR Agents",
       "kind": "plugin",
       "id": "icor-for-life-chat",
       "what": "a chat with your AI inside the vault, and your bots: a Bots tab, a chat per bot, their faces",
-      "remove": "Settings, Community plugins: turn off ICOR Holista AI, then delete its folder .obsidian/plugins/icor-for-life-chat/.",
+      "remove": "Settings, Community plugins: turn off ICOR Agents, then delete its folder .obsidian/plugins/icor-for-life-chat/.",
       "stops": "the chat panel and the Bots tab; your bots stay as notes in 09 AI/Bots and their conversations in 09 AI/Conversations, and your AI still works with the folder from outside"
     },
     {

@@ -7,7 +7,7 @@ Usage:
   (no flag)  the same short brief a person reads, on stdout
   --json     the whole snapshot on stdout, for a machine
   --write    the snapshot to .icor-for-life/scripts/snapshot.json, which the
-             session-start hook, the skill prerun and the Holista AI plugin read
+             session-start hook, the skill prerun and the ICOR Agents plugin read
   --brief    the short brief only (about 20 lines), for the hook
 
 The six questions: my goals, the projects I should focus on, my Weekly

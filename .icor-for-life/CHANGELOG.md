@@ -9,6 +9,10 @@ where it went.
 preinstalled and turned on again. The AI team's room is gone: agents live outside the folder and learn it from
 `AGENTS.md`, the skills and the schema.
 
+### ICOR Holista AI is now ICOR Agents (2026-12-08)
+
+- **The chat plugin is called ICOR Agents.** "AI" suggested an AI model of our own; "Agents" says what it does: it runs your own Claude Code and Codex agents inside the folder. Its id (`icor-for-life-chat`) and its folder stay, so nothing in your notes changes, and Holista stays the name of the lead bot. `AGENTS.md`, `README.md`, `LICENSE.md`, `SECURITY.md`, `09 AI/README.md`, `09 AI/Bots/README.md`, the skills, `.icor-for-life/README.md`, the part's name in `_System/parts.json` and the descriptions in `_System/schema.json` say ICOR Agents. `tests/test-parts.py` fails on a page that still says Holista AI.
+
 ### Bring your old notes over; the home of the suite (2026-12-08)
 
 - **A skill for moving in: `migrate-into-icor`.** "Migrate my old notes", "move my Notion / Evernote / Tana / myPKA into ICOR": the AI finds the source (a folder of any structure, a myPKA or older ICOR for Life folder, an export file, or an app it reaches through an MCP server or an API) and never changes it, takes stock of it, shows a mapping onto the schema's types and fields with what can't be mapped and where it lands, and waits for the OK. Then it backs up the folder, moves ten items, and the rest in batches of about fifty, every note an object made with `new-entity.py` and `new-journal-entry.py`, files into `10 Files` with their links rewritten, tasks through ICOR Planner, and checks it with `check-quality.py` and counts, logged and reported in the Workbench. Notes per source for myPKA, Notion, Evernote, Tana, Apple Notes and Obsidian vaults of any structure. AGENTS.md lists it; its daily-notes rule names the one exception: the person's own older daily notes come in word for word, as new files, with their OK.

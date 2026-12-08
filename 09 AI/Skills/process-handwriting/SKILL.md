@@ -1,6 +1,6 @@
 ---
 name: process-handwriting
-description: Help the person process a handwritten note from ICOR Handwriting (type `handwriting`, waiting in 00 Inbox) - read the handwriting word for word, describe sketches, diagrams and pictures, write that under `## AI Expansion`, then link the note as context to the note or Workbench project it belongs to, or archive it. Only when they ask. Use when they say "read my handwriting", "process my handwritten notes", "what did I write here?", or ICOR Holista AI hands over a handwritten note.
+description: Help the person process a handwritten note from ICOR Handwriting (type `handwriting`, waiting in 00 Inbox) - read the handwriting word for word, describe sketches, diagrams and pictures, write that under `## AI Expansion`, then link the note as context to the note or Workbench project it belongs to, or archive it. Only when they ask. Use when they say "read my handwriting", "process my handwritten notes", "what did I write here?", or ICOR Agents hands over a handwritten note.
 ---
 # Process a handwritten note
 
