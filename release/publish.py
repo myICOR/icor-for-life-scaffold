@@ -23,12 +23,16 @@ version"). So the public main changes only together with its release, and only t
   1. finds the tag <version> on the -src repository and checks that manifest.json there says <version>;
   2. builds it in a temporary worktree (npm run build when there is a build script), checks that a committed main.js or
      styles.css is the same as the build, and runs the tests (--skip-tests to skip);
-  3. makes the snapshot: `git archive <version>` without .github/ and tests, release notes only for published
+  3. makes the snapshot: `git archive <version>` without .github/, tests and test builds (dist-test/), plus this
+     scaffold's .github/workflows/attest.yml (release/public/attest.yml), release notes only for published
      versions, versions.json with only versions that have a public release, the public CHANGELOG.md with this
      version's section added at the top, and CONTRIBUTING.md saying development is private;
   4. lands it on the public main through a pull request that is squash-merged (no bypass of branch protection);
   5. publishes the GitHub release <version> (tag without "v", never a draft) with the built assets and this version's
-     changelog section as notes, then checks that the public manifest, the tag and the assets agree.
+     changelog section as notes, then checks that the public manifest, the tag and the assets agree;
+  6. waits for attest.yml's run on the public repository (GitHub Actions, GitHub's own actions only; public
+     repositories pay no minutes): it builds the tag, checks every asset is what the source gives, and attests them,
+     so the directory's "artifact attestations" check passes. A failed run is told, not fatal.
 It prints the two steps that stay manual: "Check for new releases" on the listing, and `align.py pin` + rollout.
 
 What it never does: force-push (except `init` on an empty new repository), delete a release, touch the listing, pin,
@@ -47,7 +51,12 @@ PUBLISHER = os.environ.get("ICOR_PUBLISH_NAME", "Paperless Movement S.L.")
 PUBLISHER_EMAIL = os.environ.get("ICOR_PUBLISH_EMAIL", "noreply@myicor.com")
 IDENTITY = ["-c", f"user.name={PUBLISHER}", "-c", f"user.email={PUBLISHER_EMAIL}"]
 ASSETS = ["main.js", "manifest.json", "styles.css"]
-DROP = [".github", "test", "tests"]
+# Never in the public snapshot: the private repository's workflows, its tests, and build or test output that is not the
+# release (ICOR Agents keeps its test builds in dist-test/; the directory's scan read all 18 of them as source).
+DROP = [".github", "test", "tests", "dist-test"]
+# Written into the public snapshot from this scaffold, never from -src: the workflow that attests each release's assets.
+PUBLIC_FILES = {".github/workflows/attest.yml": Path(__file__).resolve().parent / "public" / "attest.yml"}
+ATTEST_WORKFLOW = "attest.yml"
 INTRO = ("This repository holds each release of {name} as published: the source as it ships, one snapshot per "
          "release. The plugin is developed in a private repository, so a pull request here is read as a suggestion "
          "and, if taken, carried over by us with credit. Bugs and ideas are welcome as issues.")
@@ -163,6 +172,10 @@ def audit(pid):
     for f in ["LICENSE", "README.md"]:
         if not gh_json(f"repos/{repo}/contents/{f}"):
             problems.append(f"no {f}")
+    if not gh_json(f"repos/{repo}/contents/.github/workflows/{ATTEST_WORKFLOW}"):
+        notes.append(f"no .github/workflows/{ATTEST_WORKFLOW} yet: the next release brings it (artifact attestations)")
+    if gh_json(f"repos/{repo}/contents/dist-test"):
+        notes.append("dist-test/ is on the public main: the next release leaves it out")
     return problems, notes
 
 
@@ -218,6 +231,9 @@ def snapshot(wt, version, name, published, public_dir, intro=None):
     run(f"git archive {version} | tar -x -C '{snap}'", cwd=wt)
     for d in DROP:
         shutil.rmtree(snap / d, ignore_errors=True)
+    for rel, src in PUBLIC_FILES.items():
+        (snap / rel).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(src, snap / rel)
     keep = published | {version}
     rel_dir = snap / "docs" / "releases"
     if rel_dir.is_dir():
@@ -278,6 +294,7 @@ def release(pid, version, checkout, skip_tests):
         die(f"{version} is not newer than the published {max(published, key=vkey)}")
     print(f"== {pid} {version}")
     wt, m = build(pid, version, checkout, skip_tests)
+    actions_for_attestations(repo)
     pub = WORK / f"{pid}-public"
     if pub.exists():
         shutil.rmtree(pub)
@@ -325,7 +342,7 @@ def init(pid, version, checkout, skip_tests, intro_file):
     wt, m = build(pid, version, checkout, skip_tests)
     if not repo_info(repo):
         run(["gh", "repo", "create", repo, "--public", "--description", m["description"][:350]])
-        run(["gh", "api", "-X", "PUT", f"repos/{repo}/actions/permissions", "-F", "enabled=false"])
+    actions_for_attestations(repo)
     pub = WORK / f"{pid}-public"
     if pub.exists():
         shutil.rmtree(pub)
@@ -342,6 +359,45 @@ def init(pid, version, checkout, skip_tests, intro_file):
         die(f"{repo} already has a main: init only fills an empty repository")
     run(["git", "push", "-q", "origin", "main"], cwd=pub)
     finish(repo, version, m, wt, intro)
+
+
+def actions_for_attestations(repo):
+    """GitHub Actions on the public repository only for the attestation workflow: GitHub's own actions only, a read-only
+    token by default (the workflow asks for id-token and attestations itself). Public repositories pay no minutes."""
+    run(["gh", "api", "-X", "PUT", f"repos/{repo}/actions/permissions", "-F", "enabled=true", "-f", "allowed_actions=selected"])
+    run(["gh", "api", "-X", "PUT", f"repos/{repo}/actions/permissions/selected-actions", "-F", "github_owned_allowed=true",
+         "-F", "verified_allowed=false"])
+    run(["gh", "api", "-X", "PUT", f"repos/{repo}/actions/permissions/workflow", "-f", "default_workflow_permissions=read",
+         "-F", "can_approve_pull_request_reviews=false"])
+
+
+def wait_attested(repo, version, wt, timeout=900):
+    """Waits for the attestation workflow's run for this release and checks main.js's attestation. A failure is told,
+    never fatal: the release stands, and `gh workflow run attest.yml -R <repo> -f tag=<version>` tries again."""
+    deadline = time.time() + timeout
+    run_id = None
+    while time.time() < deadline:
+        runs = json.loads(run(["gh", "run", "list", "-R", repo, "--workflow", ATTEST_WORKFLOW, "--limit", "20", "--json",
+                               "databaseId,status,conclusion,headBranch,event,displayTitle"], check=False) or "[]")
+        mine = [r for r in runs if r["headBranch"] == version or version in r.get("displayTitle", "")]
+        if mine:
+            r = mine[0]
+            run_id = r["databaseId"]
+            if r["status"] == "completed":
+                if r["conclusion"] != "success":
+                    print(f"!! the attestation run {run_id} ended {r['conclusion']}: gh run view {run_id} -R {repo} --log-failed")
+                    return False
+                break
+        time.sleep(15)
+    else:
+        print(f"!! no finished attestation run for {version} after {timeout // 60} minutes (run {run_id}): look later")
+        return False
+    v = subprocess.run(["gh", "attestation", "verify", str(wt / "main.js"), "-R", repo], capture_output=True, text=True)
+    if v.returncode:
+        print(f"!! main.js has no verified attestation yet: {v.stderr.strip()[-300:]}")
+        return False
+    print(f"OK attested: main.js (and the other assets) of {repo} {version}")
+    return True
 
 
 def finish(repo, version, m, wt, notes):
@@ -361,6 +417,7 @@ def finish(repo, version, m, wt, notes):
         die("the released main.js is not the built one")
     print(f"OK {repo} {version}: main is {version}, release {version} has "
           f"{', '.join(a['name'] for a in assets['assets'])}")
+    wait_attested(repo, version, wt)
     print(f"   next: https://community.obsidian.md/account/plugins/{m['id']}/check-release  (queue the scan)")
     print(f"   next: python3 release/align.py pin {wt}   then commit, rollout, check")
     print(f"   then: git -C <checkout> worktree remove {wt}")
