@@ -9,9 +9,9 @@ Your life and your work in one folder of plain markdown files, organised by ICOR
 ## Start here
 
 1. **Turn on the plugins.** Obsidian asks once whether you trust this folder's plugins: choose to trust them. They are the ICOR for Life plugins, made by myICOR.
-2. **Write today.** Click the calendar icon in the ribbon on the left (Open today's daily note) and write whatever is on your mind. Type `@` to link a person, project, topic or book as you write, or create it on the spot: `@person/Maren Okafor`, `@project/Learn Spanish`, `@book/Deep Work`. The Connections panel on the right shows the day line by line, each line ready to become a journal entry, a project or a note (not there yet? Open the command palette, Ctrl+P or Cmd+P, and run Show connections).
-3. **Open your Journal** with the book icon in the ribbon: your entries as cards, your streak, and a question for today.
-4. **Create something** with the shapes icon in the ribbon (New object): a goal, a project, a person, a book you are reading. You fill in only what it needs, and it lands in the right place. Missing a kind? `@tool` (or any word) adds it as a type of your own.
+2. **Write today.** Click **Today** in the navigation on the left and write whatever is on your mind. Type `@` to link a person, project, topic or book as you write, or create it on the spot: `@person/Maren Okafor`, `@project/Learn Spanish`, `@book/Deep Work`. Type ` #` at the end of a line to make it a task, a project, a journal entry or another object, right where it is. The **Context** tab on the right shows what is in front of you: its properties, its links and what you can do with it.
+3. **Open your Journal** with **Journal** in the navigation: your entries as cards, your streak, and a question for today.
+4. **Create something** with the command palette (Ctrl+P or Cmd+P) and **New object**: a goal, a project, a person, a book you are reading. It opens at once, with only the fields it needs, in the right folder. For a longer thought, **Write** in the navigation gives you a full-screen page. Missing a kind? `@tool` (or any word) adds it as a type of your own.
 5. **Find your objects** in `11 Databases/Objects.base`: all of them in one table, and a view per type (Projects, People, your Tools…). Each type's folder has its own table with all its fields. Delete one with the command Delete this object.
 6. **Bring in your AI.** Open this folder in Claude, Codex, Cursor, Gemini or another AI that works with files. It reads `AGENTS.md` and knows the folders, the rules and the skills.
 7. **Bring your old notes.** Coming from myPKA, an older ICOR for Life folder, another Obsidian vault, Notion, Evernote, Tana or Apple Notes? Tell your AI (or your bot in ICOR Agents) "migrate my old notes from …" and where they are. It reads them without changing them, shows you how they map onto ICOR's objects, and only moves them, in batches you check, after your OK (skill `migrate-into-icor`).
@@ -77,7 +77,7 @@ Keeping your health or your finances here? The two databases stay on this comput
 - **Your files stay yours.** Plain text in a folder on your computer (and, if you keep them, two SQLite files in 11 Databases): no account, no lock-in. Back it up like any folder; Obsidian Sync, iCloud and Dropbox all carry it.
 - **The look:** Settings, ICOR Interface: Gradient or Flat, and where a note's properties show (on top, folded, under the note, or only in the right sidebar).
 - **`_System`** holds the structure, templates and tools your AI and the plugins use. It is hidden in the file tree and kept out of search and the quick switcher; ICOR Interface shows it.
-- **The icons are in the ribbon.** Every ICOR for Life plugin keeps its icon in the ribbon on the left. Right-click the ribbon to reorder or hide icons. Two of them fold the file tree: Collapse all folders, and Show the open note in the file tree. The file tree's own row of buttons is hidden; ICOR Interface's settings bring it back.
+- **Everything is in the navigation on the left**: Today, Write, Inbox, Journal, Planner, My Life, Map, your notes and contacts, the Workbench, and Tools, where every other plugin's button lives. Your bots are in the **Bots** tab at the top of the left sidebar (ICOR Agents). ICOR Interface's settings bring Obsidian's ribbon and file tree buttons back if you want them.
 
 ## Learn the method
 
