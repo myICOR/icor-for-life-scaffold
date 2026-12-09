@@ -41,7 +41,7 @@ with tempfile.TemporaryDirectory() as tmp:
     allowed = ["README.md", "AGENTS.md", "CLAUDE.md", ".gitignore", "04 Notes/A note.md", "02 Journal/2026/11/2026-11-21_x.md",
                "01 Daily Notes/2026/11/2026-11-21.md", "10 Files/Images/shot.png", "10 Files/Videos/clip.mp4",
                "10 Files/Images/Handwriting/page.svg", "00 Inbox/x.md", "_System/Templates/tool.md",
-               "04 Notes/Artifacts/Launch dashboard/index.html", "04 Notes/Artifacts/Launch dashboard/Launch dashboard.md",
+               "04 Notes/Artifacts/Launch dashboard/index.html", "08 Workbench/2026-12-09 Launch dashboard/Launch dashboard.html", "08 Workbench/2026-12-09 Launch dashboard/Launch dashboard.md", "04 Notes/Artifacts/Launch dashboard/Launch dashboard.md",
                ".claude/skills/capture/SKILL.md", ".agents/skills/capture/SKILL.md", ".icor-for-life/scripts/quality.json", "06 AI Team/x.md"]
     for rel in allowed:
         code, msg = hook(str(v / rel), v)

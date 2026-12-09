@@ -1,7 +1,7 @@
 ---
 type: artifact
 artifact_type: 
-entry: index.html
+entry: 
 made_by: 
 version: 1
 status: draft

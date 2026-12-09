@@ -3,6 +3,15 @@
 One section per version, newest first: what was **added**, what **changed**, and what was **removed or moved**, with
 where it went.
 
+## Unreleased
+
+### Artifacts are made in the Workbench and open in Obsidian (2026-12-09)
+
+- **Pages your AI builds are files in your folder, never a chat app's artifact.** A dashboard, a mini app, a small website, a mockup, an explainer or a chart is made in a Workbench folder of its own, `08 Workbench/<YYYY-MM-DD> <Title>/`: its note `<Title>.md` (what it is for, what it serves, its history; it is the folder's brief) and its page beside it, `<Title>.html`, one self-contained page with its data inside, which opens in Obsidian in a tab of its own (ICOR Interface). A Markdown dashboard is the note itself: embedded bases, links and tables. `AGENTS.md`, the skill `make-artifact` and `08 Workbench/README.md` say plainly that an AI never makes one as a claude.ai artifact, a ChatGPT canvas or a file outside the folder.
+- **Mini apps.** `artifact_type` gains `app`. The page runs in a sandbox and cannot read your notes, so its data goes in when it is built: inline, or in `<Title>.data.js` beside the page. The skill says how your AI refreshes it, and the open page reloads when it does.
+- **Kept ones are filed.** When you say an artifact is done and should last, `file-artifact.py "<Title>"` (new) moves its note, its page and its data, unchanged, to `04 Notes/Artifacts/<Title>/`, sets `status: final`, and moves the work folder to `Done/` when nothing else is in it. A mockup you looked at once stays in the Workbench.
+- **The tools.** `new-entity.py artifact "<Title>"` makes the work folder and the note with `entry: <Title>.html` (`--page md` for a Markdown dashboard, `--in "08 Workbench/<folder>"` inside a piece of work already there); the schema's artifact type has `made_in: 08 Workbench`; the template's `entry` is filled by the tool. Artifacts filed before, with `index.html`, stay as they are.
+
 ## 3.0.3
 
 **Every plugin and the theme pass the Obsidian directory's checks.** New patch versions of all fourteen plugins and the INKLINE theme, rebuilt so the directory's review finds nothing to fix in them: ICOR Objects, Planner, Agents and SQLite Viewer 2.0.2; ICOR Focus 3.0.1; ICOR Outliner, Scratchpad, Canvases, Journal, PDF Annotation, Handwriting, Terminal, Connect and Interface 2.0.1; ICOR for Life - INKLINE 3.0.1, a smaller theme file (558 KB instead of 690 KB). Each release now carries a signed record of how it was built, and each plugin's public repository builds the same `main.js` from its source. What the plugins and the theme do stays the same, and nothing else in the folder changes.

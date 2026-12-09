@@ -348,7 +348,8 @@
     },
     "artifact": {
       "label": "Artifact",
-      "description": "A page a bot made on request: a dashboard, a small website, a mockup, an explainer or a chart. One self-contained page (CSS and JavaScript inline, nothing from the web) in a folder with its note; the note says what it is for and links to what it serves. It opens in the system browser. Only the pieces worth keeping are filed here; a throwaway mockup stays in the Workbench.",
+      "description": "A page an AI built on request: a dashboard, a mini app, a small website, a mockup, an explainer or a chart. Always files in this folder, opened in Obsidian; never a claude.ai artifact, a ChatGPT canvas or a file outside the folder. It is made in a Workbench folder, 08 Workbench/<YYYY-MM-DD> <Title>/ (`made_in`): its note, <Title>.md, says what it is for and links to what it serves, and `entry` names the page beside it: <Title>.html, one self-contained page (CSS, JavaScript and data inline, nothing from the web) that ICOR Interface opens in a sandboxed tab, or the note itself for a Markdown dashboard (Bases embeds, links, tables). When the person says it is done and should last, the note and its page move here unchanged, to 04 Notes/Artifacts/<Title>/ (file-artifact.py), and the work folder moves to Done; a mockup looked at once stays in the Workbench.",
+
       "folder": "04 Notes/Artifacts",
       "template": "artifact.md",
       "icon": "app-window",
@@ -374,6 +375,7 @@
       "values": {
         "artifact_type": [
           "dashboard",
+          "app",
           "website",
           "mockup",
           "explainer",
@@ -404,7 +406,8 @@
           "many": true
         }
       },
-      "path": "<Title>/<Title>.md"
+      "path": "<Title>/<Title>.md",
+      "made_in": "08 Workbench"
     },
     "handwriting": {
       "label": "Handwritten note",

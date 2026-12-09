@@ -105,6 +105,9 @@ BUILT_IN = frozenset(ROOMS)
 # Types whose schema `path` is "<Title>/<Title>.md": each note has a folder of its own, with its files beside it
 # (an artifact and its page). Filled from the schema by add_schema_types.
 NESTED = set()
+# Types made in a work folder first (schema `made_in`, the artifact): <made_in>/<YYYY-MM-DD> <Title>/<Title>.md, and
+# moved to their folder only when the person keeps them (file-artifact.py). {type: "08 Workbench"}
+MADE_IN = {}
 
 # Which frontmatter field carries a link to a target of a given type,
 # per GL-1002. {new note's type: {target's type: field}}. A pair missing
@@ -166,6 +169,8 @@ def add_schema_types(root):
         ROOMS[t] = spec["folder"]
         if nested:
             NESTED.add(t)
+            if spec.get("made_in"):
+                MADE_IN[t] = spec["made_in"]
         fields = {}
         for field, link in (spec.get("links") or {}).items():
             fields.setdefault(link.get("to"), field)
@@ -380,6 +385,12 @@ def main():
                     dest="sets", help="fill a scalar field, e.g. --set note_type=outline")
     ap.add_argument("--from", dest="made_from", metavar="NOTE",
                     help='the note it was made in, "[[2026-12-04]]"; fills `from` (any type)')
+    ap.add_argument("--in", dest="work_folder", metavar="FOLDER",
+                    help="artifact only: an existing work folder in 08 Workbench to make it in (default: a new "
+                         "'08 Workbench/<YYYY-MM-DD> <Title>/')")
+    ap.add_argument("--page", choices=("html", "md"), default=None,
+                    help="artifact only: html (default) for a page <Title>.html beside the note; md when the note "
+                         "itself is the page, a Markdown dashboard")
     ap.add_argument("--list", action="store_true", help="show the types and their folders")
     ap.add_argument("--root", default=None)
     # journal only: new-entity.py hands these straight to new-journal-entry.py
@@ -481,6 +492,33 @@ def main():
     if dest.exists() or (a.type in NESTED and home.exists()):
         fail("%s already exists; one thing, one note (open it instead)"
              % (home if a.type in NESTED else dest).relative_to(root))
+    if (a.work_folder or a.page) and a.type not in MADE_IN:
+        fail("--in and --page only apply to a type made in the Workbench (%s)" % (", ".join(sorted(MADE_IN)) or "none"))
+    if a.type in MADE_IN:
+        # made in the Workbench (2026-12-09): <made_in>/<YYYY-MM-DD> <Title>/<Title>.md, or in a work folder that is
+        # already there; filed into `home` above only when the person keeps it (file-artifact.py)
+        bench = root / MADE_IN[a.type]
+        if a.work_folder:
+            given = Path(a.work_folder)
+            work = (given if given.is_absolute() else root / given).resolve()
+            try:
+                inside = work.relative_to(bench.resolve())
+            except ValueError:
+                inside = None
+            if inside is None or not inside.parts or inside.parts[0] == "Done" or not work.is_dir():
+                fail("--in must be a work folder that exists in %s/ (not Done), got %r" % (MADE_IN[a.type], a.work_folder))
+            if any(p.startswith(".") for p in inside.parts):
+                fail("--in %r is a hidden folder; the note and its page stay visible, only heavy files go in .work/"
+                     % a.work_folder)
+            home = bench / inside
+        else:
+            home = bench / ("%s %s" % (datetime.date.today().isoformat(), title))
+            if home.exists():
+                fail("%s already exists; make it there with --in \"%s\", or open it"
+                     % (home.relative_to(root), home.relative_to(root).as_posix()))
+        dest = home / (title + ".md")
+        if dest.exists():
+            fail("%s already exists; one thing, one note (open it instead)" % dest.relative_to(root))
 
     template = root / TEMPLATES / ("%s.md" % a.type)
     if not template.is_file():
@@ -564,6 +602,9 @@ def main():
                 .replace("{{time}}", datetime.datetime.now().strftime("%H:%M")))
     for field, values in by_field.items():
         text = set_field(text, field, values)
+    if a.type in MADE_IN and "entry" not in scalars:
+        # the page beside the note, or the note itself for a Markdown dashboard
+        scalars["entry"] = title + (".md" if a.page == "md" else ".html")
     for field, value in scalars.items():
         line = template_line(text, field)
         if line is None:
@@ -611,6 +652,12 @@ def main():
     home.mkdir(parents=True, exist_ok=True)
     noteio.write_note(dest, text)
     print("OK created %s" % dest.relative_to(root))
+    if a.type in MADE_IN:
+        entry = scalars.get("entry", "")
+        if entry and entry != dest.name:
+            print("OK next: write the page, %s" % (home / entry).relative_to(root).as_posix())
+        else:
+            print("OK next: write the dashboard in the note itself")
     for log, n in carried:
         print("OK carried %d check-in(s) from %s into its Check-ins; migrate-to-3.py moves the old note out" % (n, log))
     return 0

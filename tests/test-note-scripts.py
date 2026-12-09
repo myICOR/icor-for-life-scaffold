@@ -188,27 +188,76 @@ def new_entity_cases(tmp):
     check("a kind of company: a person's companies can hold a restaurant", guest.is_file() and "[[Luv]]" in frontmatter_line(guest, "companies"), r.stdout + r.stderr)
 
 
-    # an artifact: a note in its own folder, <room>/<Title>/<Title>.md, with its page beside it; made by a bot
+    # an artifact (2026-12-09): made in a Workbench folder of its own, 08 Workbench/<date> <Title>/<Title>.md, its page
+    # beside it; filed to 04 Notes/Artifacts/<Title>/ unchanged by file-artifact.py when the person keeps it
+    import datetime as _dt
+    today = _dt.date.today().isoformat()
     write(v, "03 My Life/Projects/Launch page.md", "---\ntype: project\nstatus: active\ngoal: \"[[Health]]\"\n---\n")
     write(v, "09 AI/Bots/Scout/Scout.md", "---\ntype: bot\nname: Scout\n---\nRole.\n")
     r = run(v, "new-entity.py", "artifact", "Launch dashboard", "--set", "artifact_type=dashboard", "--link", "[[Launch page]]", "--link", "[[Scout]]", "--root", v)
-    art = v / "04 Notes/Artifacts/Launch dashboard/Launch dashboard.md"
-    check("an artifact: new-entity.py files it in a folder of its own", art.is_file(), r.stdout + r.stderr)
-    check("an artifact: type, entry, version and status come from the template",
-          art.is_file() and frontmatter_line(art, "type") == "type: artifact" and frontmatter_line(art, "entry") == "entry: index.html"
-          and frontmatter_line(art, "version") == "version: 1" and frontmatter_line(art, "status") == "status: draft")
+    work = v / ("08 Workbench/%s Launch dashboard" % today)
+    art = work / "Launch dashboard.md"
+    check("an artifact: new-entity.py makes it in a Workbench folder of its own", art.is_file(), r.stdout + r.stderr)
+    check("an artifact: nothing lands in 04 Notes/Artifacts while it is made", not (v / "04 Notes/Artifacts/Launch dashboard").exists())
+    check("an artifact: new-entity.py says where the page goes",
+          ("08 Workbench/%s Launch dashboard/Launch dashboard.html" % today) in r.stdout, r.stdout)
+    check("an artifact: type, entry, version and status",
+          art.is_file() and frontmatter_line(art, "type") == "type: artifact" and frontmatter_line(art, "entry") == "entry: Launch dashboard.html"
+          and frontmatter_line(art, "version") == "version: 1" and frontmatter_line(art, "status") == "status: draft",
+          art.read_text(encoding="utf-8")[:400] if art.is_file() else "")
     check("an artifact: the project and the bot are linked",
           art.is_file() and "[[Launch page]]" in frontmatter_line(art, "projects") and frontmatter_line(art, "made_by") == 'made_by: "[[Scout]]"',
           art.read_text(encoding="utf-8")[:400] if art.is_file() else "")
     check("an artifact: the history starts with its first version", art.is_file() and "version 1: first version." in art.read_text(encoding="utf-8"))
     r = run(v, "new-entity.py", "artifact", "Launch dashboard", "--set", "artifact_type=chart", "--root", v)
-    check("an artifact: a second one with the same title is refused", r.returncode != 0 and "already exists" in r.stdout + r.stderr, r.stdout + r.stderr)
+    check("an artifact: a second one with the same title the same day is refused", r.returncode != 0 and "already exists" in r.stdout + r.stderr, r.stdout + r.stderr)
     r = run(v, "new-entity.py", "artifact", "No kind", "--root", v)
     check("an artifact: artifact_type is required", r.returncode != 0 and "artifact_type" in r.stdout + r.stderr, r.stdout + r.stderr)
-    r = run(v, "new-entity.py", "artifact", "Odd kind", "--set", "artifact_type=app", "--root", v)
+    r = run(v, "new-entity.py", "artifact", "Odd kind", "--set", "artifact_type=spreadsheet", "--root", v)
     check("an artifact: a kind outside the schema is refused", r.returncode != 0 and "must be one of" in r.stdout + r.stderr, r.stdout + r.stderr)
+    r = run(v, "new-entity.py", "artifact", "Habit tracker", "--set", "artifact_type=app", "--root", v)
+    check("an artifact: a mini app is a kind (app)", r.returncode == 0 and (v / ("08 Workbench/%s Habit tracker/Habit tracker.md" % today)).is_file(), r.stdout + r.stderr)
+    write(v, "08 Workbench/2026-12-01 Launch/brief - Launch.md", "What.\n")
+    r = run(v, "new-entity.py", "artifact", "Launch board", "--set", "artifact_type=dashboard", "--page", "md", "--in", "08 Workbench/2026-12-01 Launch", "--root", v)
+    board = v / "08 Workbench/2026-12-01 Launch/Launch board.md"
+    check("an artifact: --in makes it in a work folder that is there, --page md makes the note its page",
+          board.is_file() and frontmatter_line(board, "entry") == "entry: Launch board.md" and "in the note itself" in r.stdout, r.stdout + r.stderr)
+    r = run(v, "new-entity.py", "artifact", "Elsewhere", "--set", "artifact_type=chart", "--in", "04 Notes", "--root", v)
+    check("an artifact: --in outside the Workbench is refused", r.returncode != 0 and "--in" in r.stdout + r.stderr, r.stdout + r.stderr)
+    r = run(v, "new-entity.py", "note", "Plain", "--in", "08 Workbench/2026-12-01 Launch", "--link", "[[Launch page]]", "--root", v)
+    check("--in is only for an artifact", r.returncode != 0 and "only apply" in r.stdout + r.stderr, r.stdout + r.stderr)
     r = run(v, "new-entity.py", "--list", "--root", v)
     check("an artifact: --list shows its folder", "04 Notes/Artifacts" in r.stdout, r.stdout)
+
+    # filing a kept artifact: the note, its page and its data move unchanged; status final; the empty work folder to Done
+    write(v, "08 Workbench/%s Launch dashboard/Launch dashboard.html" % today, "<!doctype html><title>x</title>\n")
+    write(v, "08 Workbench/%s Launch dashboard/Launch dashboard.data.js" % today, "window.DATA = {};\n")
+    write(v, "08 Workbench/%s Launch dashboard/.work/tools/gather.py" % today, "print(1)\n")
+    write(v, "04 Notes/About the launch.md", "---\ntype: note\n---\nSee [[Launch dashboard]].\n")
+    r = run(v, "file-artifact.py", "Launch dashboard", "--dry-run", "--root", v)
+    check("file-artifact: --dry-run moves nothing", r.returncode == 0 and art.is_file() and "DRY" in r.stdout, r.stdout + r.stderr)
+    r = run(v, "file-artifact.py", "Launch dashboard", "--root", v)
+    filed = v / "04 Notes/Artifacts/Launch dashboard"
+    check("file-artifact: note, page and data move to 04 Notes/Artifacts/<Title>/ unchanged",
+          r.returncode == 0 and all((filed / n).is_file() for n in ("Launch dashboard.md", "Launch dashboard.html", "Launch dashboard.data.js")),
+          r.stdout + r.stderr)
+    check("file-artifact: status becomes final", frontmatter_line(filed / "Launch dashboard.md", "status") == "status: final")
+    check("file-artifact: the empty work folder, with its .work/, moves to Done",
+          not work.exists() and (v / ("08 Workbench/Done/%s Launch dashboard/.work/tools/gather.py" % today)).is_file(), r.stdout)
+    r = run(v, "file-artifact.py", "Launch board", "--root", v)
+    check("file-artifact: a work folder with other work in it stays",
+          r.returncode == 0 and (v / "04 Notes/Artifacts/Launch board/Launch board.md").is_file()
+          and (v / "08 Workbench/2026-12-01 Launch/brief - Launch.md").is_file() and "stays" in r.stdout, r.stdout + r.stderr)
+    write(v, "08 Workbench/%s Habit tracker/Habit tracker.html" % today, "<!doctype html><title>t</title>\n")
+    write(v, "04 Notes/Pinned.md", "---\ntype: note\n---\n[[08 Workbench/%s Habit tracker/Habit tracker|tracker]]\n" % today)
+    r = run(v, "file-artifact.py", "Habit tracker", "--root", v)
+    check("file-artifact: a link by Workbench path is named and nothing moves",
+          r.returncode != 0 and "04 Notes/Pinned.md" in r.stdout and (v / ("08 Workbench/%s Habit tracker/Habit tracker.md" % today)).is_file(),
+          r.stdout + r.stderr)
+    r = run(v, "file-artifact.py", "Nothing here", "--root", v)
+    check("file-artifact: an unknown title is refused", r.returncode != 0 and "no artifact" in r.stdout, r.stdout)
+    r = run(v, "new-entity.py", "artifact", "Launch dashboard", "--set", "artifact_type=chart", "--root", v)
+    check("an artifact: a title already filed is refused", r.returncode != 0 and "already exists" in r.stdout + r.stderr, r.stdout + r.stderr)
 
 
     # a video: the file in 10 Files/Videos, its note in 04 Notes/Videos (2026-11-30)

@@ -10,6 +10,8 @@ Every work folder starts with its brief, `brief - <name>.md` (`brief - Webinar o
 
 Every file in it says what it is on its own, so it still makes sense in search and in the graph: `draft - Your data remains yours.md`, `plan - Webinar outline.md`, never a bare `draft.md` or `plan.md`. The subject is the folder's name without its date, unless a better one fits.
 
+Pages your AI builds for you (a dashboard, a mini app, a small website, a mockup, an explainer, a chart) are made here too, never as a claude.ai artifact or a ChatGPT canvas: `2026-12-09 Launch dashboard/` with the note `Launch dashboard.md` and the page `Launch dashboard.html` beside it, which opens in Obsidian in a tab of its own. The note is the folder's brief. When you keep it, it moves to `04 Notes/Artifacts/` (skill **make-artifact**).
+
 Heavy and generated files (frames, renders, audio and video work files, raw captures, caches, `node_modules`, build output) go in a hidden folder inside the work folder, `.work/`. Obsidian does not show a folder whose name starts with a dot, and Obsidian Sync does not copy it, so your phone only gets the brief and what you read. On a phone you can also leave the whole Workbench out: Settings, Sync, Excluded folders, `08 Workbench`.
 
 When the work is done, what lasts leaves as objects (a note, a journal entry, a project update, a source) and the folder moves to `Done/`. Nothing is deleted. Tasks stay in `07 Planner`.
