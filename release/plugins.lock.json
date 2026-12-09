@@ -156,16 +156,16 @@
     },
     {
       "id": "icor-for-life-planner",
-      "version": "2.0.3",
+      "version": "2.0.4",
       "source": {
         "local": "icor-for-life-planner",
         "github": "myICOR/icor-for-life-planner",
-        "tag": "2.0.3"
+        "tag": "2.0.4"
       },
       "files": {
-        "main.js": "14be39f9023ffa7b28c11cb5794dcc08e3a2b5803c48564c64a728469ec824ca",
-        "manifest.json": "e88b7ece47b8f48b07bfad21f400253487a6eed191c91597344809b1bb6a15d2",
-        "styles.css": "d080e365e2aaacc267993c857ca0b3959248f3d4e2e6f61afa360475e2bf2955"
+        "main.js": "31ef0c0c58e2950ab8ddd635591b5d361251fc6aca6c1e0b77be5c41fe72a2e6",
+        "manifest.json": "51c5c6e83502591ba73e9e47a71ff3e7fcbabb41972e8009b9df46e71e4c7dd0",
+        "styles.css": "40878b15b05ad59ba83d7ae1dc449ba638a16f61ce144203f48784bb53f5706e"
       }
     },
     {
