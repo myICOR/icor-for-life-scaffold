@@ -5,6 +5,10 @@ where it went.
 
 ## Unreleased
 
+### A journal entry's source is a link (2026-12-09)
+
+- **`source` on a journal entry links to a source** (`_System/schema.json`, journal `links`): ICOR Objects shows it as a link you can click, not as raw `[[…]]` text.
+
 ### A skill for canvases (2026-12-09)
 
 - **`make-canvas`** (new skill): a canvas the person reads at a glance. Lanes read left to right, at most four colours with a key, notes as cards instead of pasted text, a grid with equal gaps, short lines, never changing the person's own cards, and a check for overlaps before it is done. It works with ICOR Agents' live canvas tools, and without them by editing the `.canvas` file (JSON Canvas) while the canvas is closed.

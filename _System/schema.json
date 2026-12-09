@@ -662,6 +662,10 @@
         "key_element": {
           "to": "key-element",
           "many": false
+        },
+        "source": {
+          "to": "source",
+          "many": false
         }
       },
       "path": "YYYY/MM/YYYY-MM-DD_<slug>.md",
