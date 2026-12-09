@@ -30,16 +30,16 @@
     },
     {
       "id": "icor-for-life-chat",
-      "version": "2.0.8",
+      "version": "2.0.9",
       "source": {
         "local": "icor-for-life-chat",
         "github": "myICOR/icor-for-life-chat",
-        "tag": "2.0.8"
+        "tag": "2.0.9"
       },
       "files": {
-        "main.js": "8b92438f39b363a2fd650a8d5dac4f0c66220aff47b8771ed6aceefdca521588",
-        "manifest.json": "25f385b3452d176c1ca7dbc66d43a1a07c59d857f8726617929a8b1d8f6ba5b3",
-        "styles.css": "48c9d417614cd6ff8f2d580ddbcf8c1af871199907bcbfbbfe3c47372b8d2cba"
+        "main.js": "958a9cf719048b7ad728e73fa457c5130ed71616833bf6168c73499826e9ffc4",
+        "manifest.json": "2b0c2f13e272b5db8e38800730762d4cf2c8e086c4a361553ded1d961803d2ff",
+        "styles.css": "15a62c7ead07ebd7c29ef9bd1a893bae748914af24d04d46c8e461b5617b4707"
       }
     },
     {
@@ -58,15 +58,15 @@
     },
     {
       "id": "icor-for-life-focus",
-      "version": "3.0.2",
+      "version": "3.0.3",
       "source": {
         "local": "icor-for-life-focus",
         "github": "myICOR/icor-for-life-focus",
-        "tag": "3.0.2"
+        "tag": "3.0.3"
       },
       "files": {
-        "main.js": "3b17ad6673aaacdc5ae01b35f61da65caceadd925f4a0bcc6149832800ef48e4",
-        "manifest.json": "f5d949b09ff692ce63820ca9a772888a323f33491ccb03dd85c08222a4915835",
+        "main.js": "b769dde4cb296c54cc51364506dba81e9b5fd4c1e63afc580dfe5bf2cb679588",
+        "manifest.json": "e2c6ebfb93e4747f8887bbe81baba36342e936ea76fe9ef8782929735ee2c2ff",
         "styles.css": "cb73277344712a3fae6d4a4dc18fcea015d7e4ad02836e2ac110b51ce703cc0c"
       }
     },
