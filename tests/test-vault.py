@@ -186,7 +186,11 @@ check("no note or template starts with a blank line or its own title", not untid
 
 # --- the skills ------------------------------------------------------------------------------------------------------
 skills = sorted(p for p in (ROOT / "09 AI/Skills").iterdir() if p.is_dir())
-check("fourteen skills", len(skills) == 14, [p.name for p in skills])
+check("fifteen skills", len(skills) == 15, [p.name for p in skills])
+# Canvases (2026-12-09): the skill for a canvas read at a glance; AGENTS.md's table names it, and it works without ICOR Agents
+check("the make-canvas skill exists, AGENTS.md lists it, and it says how to edit the .canvas file without ICOR Agents",
+      (ROOT / "09 AI/Skills/make-canvas/SKILL.md").is_file() and "`make-canvas`" in (ROOT / "AGENTS.md").read_text(encoding="utf-8")
+      and "JSON Canvas" in (ROOT / "09 AI/Skills/make-canvas/SKILL.md").read_text(encoding="utf-8"))
 # Migration (2026-12-08): the skill that brings notes from another place into the folder, and AGENTS.md's table names it
 check("the migrate-into-icor skill exists, and AGENTS.md lists it with what the person says",
       (ROOT / "09 AI/Skills/migrate-into-icor/SKILL.md").is_file()

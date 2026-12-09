@@ -4,7 +4,7 @@ description: Draw or tidy an Obsidian canvas the person can read at a glance - a
 ---
 # Make a canvas
 
-A canvas is read, not searched: the person should understand it from across the room. Work on an open canvas through the live view (ICOR Agents' `canvas_edit`), never by writing the `.canvas` file, so they see each change and nothing they have not saved is lost. Without ICOR Agents, or when the canvas is not open, edit the file itself (below).
+A canvas is read, not searched: the person should understand it at a glance. Work on an open canvas through the live view (ICOR Agents' `canvas_edit`), never by writing the `.canvas` file, so they see each change and nothing they have not saved is lost. Without ICOR Agents, or when the canvas is not open, edit the file itself (below).
 
 ## Before you draw
 1. **Look first.** Read the board (`read_open`, or `on_screen` for what is selected). Note what the person made themselves: their cards, their wording, their colours. Their cards are sacred: move them only when they ask for a new layout, never rewrite or delete them.
