@@ -189,7 +189,7 @@ def new_entity_cases(tmp):
 
 
     # an artifact (2026-12-09): made in a Workbench folder of its own, 08 Workbench/<date> <Title>/<Title>.md, its page
-    # beside it; filed to 04 Notes/Artifacts/<Title>/ unchanged by file-artifact.py when the person keeps it
+    # beside it; filed to 10 Files/Artifacts/<Title>/ unchanged by file-artifact.py when the person keeps it
     import datetime as _dt
     today = _dt.date.today().isoformat()
     write(v, "03 My Life/Projects/Launch page.md", "---\ntype: project\nstatus: active\ngoal: \"[[Health]]\"\n---\n")
@@ -198,7 +198,7 @@ def new_entity_cases(tmp):
     work = v / ("08 Workbench/%s Launch dashboard" % today)
     art = work / "Launch dashboard.md"
     check("an artifact: new-entity.py makes it in a Workbench folder of its own", art.is_file(), r.stdout + r.stderr)
-    check("an artifact: nothing lands in 04 Notes/Artifacts while it is made", not (v / "04 Notes/Artifacts/Launch dashboard").exists())
+    check("an artifact: nothing lands in 10 Files/Artifacts while it is made", not (v / "10 Files/Artifacts/Launch dashboard").exists())
     check("an artifact: new-entity.py says where the page goes",
           ("08 Workbench/%s Launch dashboard/Launch dashboard.html" % today) in r.stdout, r.stdout)
     check("an artifact: type, entry, version and status",
@@ -227,7 +227,7 @@ def new_entity_cases(tmp):
     r = run(v, "new-entity.py", "note", "Plain", "--in", "08 Workbench/2026-12-01 Launch", "--link", "[[Launch page]]", "--root", v)
     check("--in is only for an artifact", r.returncode != 0 and "only apply" in r.stdout + r.stderr, r.stdout + r.stderr)
     r = run(v, "new-entity.py", "--list", "--root", v)
-    check("an artifact: --list shows its folder", "04 Notes/Artifacts" in r.stdout, r.stdout)
+    check("an artifact: --list shows its folder", "10 Files/Artifacts" in r.stdout, r.stdout)
 
     # filing a kept artifact: the note, its page and its data move unchanged; status final; the empty work folder to Done
     write(v, "08 Workbench/%s Launch dashboard/Launch dashboard.html" % today, "<!doctype html><title>x</title>\n")
@@ -237,8 +237,8 @@ def new_entity_cases(tmp):
     r = run(v, "file-artifact.py", "Launch dashboard", "--dry-run", "--root", v)
     check("file-artifact: --dry-run moves nothing", r.returncode == 0 and art.is_file() and "DRY" in r.stdout, r.stdout + r.stderr)
     r = run(v, "file-artifact.py", "Launch dashboard", "--root", v)
-    filed = v / "04 Notes/Artifacts/Launch dashboard"
-    check("file-artifact: note, page and data move to 04 Notes/Artifacts/<Title>/ unchanged",
+    filed = v / "10 Files/Artifacts/Launch dashboard"
+    check("file-artifact: note, page and data move to 10 Files/Artifacts/<Title>/ unchanged",
           r.returncode == 0 and all((filed / n).is_file() for n in ("Launch dashboard.md", "Launch dashboard.html", "Launch dashboard.data.js")),
           r.stdout + r.stderr)
     check("file-artifact: status becomes final", frontmatter_line(filed / "Launch dashboard.md", "status") == "status: final")
@@ -246,7 +246,7 @@ def new_entity_cases(tmp):
           not work.exists() and (v / ("08 Workbench/Done/%s Launch dashboard/.work/tools/gather.py" % today)).is_file(), r.stdout)
     r = run(v, "file-artifact.py", "Launch board", "--root", v)
     check("file-artifact: a work folder with other work in it stays",
-          r.returncode == 0 and (v / "04 Notes/Artifacts/Launch board/Launch board.md").is_file()
+          r.returncode == 0 and (v / "10 Files/Artifacts/Launch board/Launch board.md").is_file()
           and (v / "08 Workbench/2026-12-01 Launch/brief - Launch.md").is_file() and "stays" in r.stdout, r.stdout + r.stderr)
     write(v, "08 Workbench/%s Habit tracker/Habit tracker.html" % today, "<!doctype html><title>t</title>\n")
     write(v, "04 Notes/Pinned.md", "---\ntype: note\n---\n[[08 Workbench/%s Habit tracker/Habit tracker|tracker]]\n" % today)

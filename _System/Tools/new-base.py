@@ -189,9 +189,10 @@ REGISTRY = {
              "sort": [("note.recorded_on", "DESC")]},
         ],
     },
-    # The pages the bots make on request (2026-11-30): one note each in its own folder, with the page beside it.
+    # The pages the bots make on request (2026-11-30): one note each in its own folder, with the page beside it. The
+    # evergreen ones live in 10 Files/Artifacts (2026-12-09: an artifact is a file, not a note).
     "artifact": {
-        "folder": "04 Notes/Artifacts",
+        "folder": "10 Files/Artifacts",
         "base": "Artifacts.base",
         "type_value": "artifact",
         "columns": [

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""file-artifact.py: file an artifact the person keeps, from its work folder to 04 Notes/Artifacts.
+"""file-artifact.py: file an evergreen artifact, from its work folder to 10 Files/Artifacts.
 
     python3 _System/Tools/file-artifact.py "<Title>"                 file it (status final)
     python3 _System/Tools/file-artifact.py "08 Workbench/2026-12-09 Launch dashboard/Launch dashboard.md"
@@ -7,13 +7,13 @@
 
 An artifact (a dashboard, a mini app, a small website, a mockup, an explainer, a chart) is made in a Workbench folder,
 `08 Workbench/<YYYY-MM-DD> <Title>/`, as its note `<Title>.md` with its page beside it (`entry`, usually
-`<Title>.html`; for a Markdown dashboard the note itself). When the person says it is done and should last, this
-moves it, unchanged, to `04 Notes/Artifacts/<Title>/`: the note, its page and the visible files named for it
+`<Title>.html`; for a Markdown dashboard the note itself). When the person says it is evergreen (done, and it should last), this
+moves it, unchanged, to `10 Files/Artifacts/<Title>/` (an artifact is a file, not a note; the schema's `folder`): the note, its page and the visible files named for it
 (`<Title>.data.js`, `<Title>.json`…). Names stay the same, so every [[link]] by name still finds it. `status`
 becomes `final`. When nothing visible is left in the work folder (only `.work/`), the folder moves to
 `08 Workbench/Done/`; a folder with other work in it stays where it is.
 
-It refuses, and moves nothing, when `04 Notes/Artifacts/<Title>/` is there already, or when a note links to the
+It refuses, and moves nothing, when `10 Files/Artifacts/<Title>/` is there already, or when a note links to the
 artifact by its Workbench path (such a link would break; it names the notes, so they can be changed first, or the
 files moved through Obsidian). Exit 0 OK, 1 refused.
 """
@@ -22,7 +22,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 BENCH = "08 Workbench"
-FILED = "04 Notes/Artifacts"
+FILED = "10 Files/Artifacts"
 
 
 def fail(msg):

@@ -181,6 +181,27 @@ def cases(tmp: Path):
     check("the paths of a folder that did not move are not rewritten", "[[04 Inner World/Notes/Other" in (v / "04 Inner World/Notes/Trip.md").read_text())
 
 
+    print("a 3.0 folder with artifacts in 04 Notes (2026-12-09: an artifact is a file, it lives in 10 Files/Artifacts)")
+    v = tmp / "artifacts"
+    write(v, ".icor-for-life/VERSION", "3.0.3\n")
+    for d in ("00 Inbox", "01 Daily Notes", "02 Journal", "03 My Life", "05 Contacts", "06 Sources", "07 Planner", "08 Workbench",
+              "09 AI/Skills", "10 Files", "11 Databases"):
+        (v / d).mkdir(parents=True, exist_ok=True)
+    write(v, "AboutMe.md", "me\n")
+    write(v, "04 Notes/Artifacts/Launch dashboard/Launch dashboard.md", "---\ntype: artifact\nentry: index.html\n---\nWhat.\n")
+    write(v, "04 Notes/Artifacts/Launch dashboard/index.html", "<!doctype html>\n")
+    write(v, "04 Notes/Artifacts/Artifacts.base", 'filters:\n  and:\n    - file.inFolder("04 Notes/Artifacts")\n')
+    write(v, "04 Notes/Launch.md", "See [[04 Notes/Artifacts/Launch dashboard/Launch dashboard|the dashboard]] and [[Launch dashboard]].\n")
+    r = run(v, "--live")
+    check("artifacts: not turned away as already done", r.returncode == 0 and "already" not in r.stdout, r.stdout + r.stderr)
+    check("artifacts: the note, its page and the base move to 10 Files/Artifacts",
+          (v / "10 Files/Artifacts/Launch dashboard/Launch dashboard.md").is_file() and (v / "10 Files/Artifacts/Launch dashboard/index.html").is_file()
+          and (v / "10 Files/Artifacts/Artifacts.base").is_file() and not (v / "04 Notes/Artifacts").exists(), r.stdout)
+    check("artifacts: a link by path follows, a link by name stays",
+          "[[10 Files/Artifacts/Launch dashboard/Launch dashboard|the dashboard]] and [[Launch dashboard]]" in (v / "04 Notes/Launch.md").read_text(),
+          (v / "04 Notes/Launch.md").read_text())
+    check("artifacts: the base looks in the new folder", '"10 Files/Artifacts"' in (v / "10 Files/Artifacts/Artifacts.base").read_text())
+
     print("a 3.0 folder in the earlier folder order (2026-12-02: 00 Inbox, 01 Daily Notes, 02 Journal, 03 My Life)")
     v = tmp / "order"
     write(v, ".icor-for-life/VERSION", "3.0.0\n")

@@ -42,13 +42,13 @@ The numbered folders follow the ICOR stages (`stages` in `_System/schema.json`):
 | Input | `01 Daily Notes/YYYY/MM/` | the person's raw writing: one note a day and quick scratch notes. **Never edit or mark it.** Read it; carry a piece on when they ask |
 | Input | `02 Journal/YYYY/MM/` | their journal entries, by date |
 | Control | `03 My Life/` | the map of the person's life: `Key Elements/`, `Goals/`, `Projects/`, `Topics/`, `Habits/` |
-| Control | `04 Notes/` | their knowledge: ideas, outlines, drafts, documents, `Meetings/`, `Highlights/`, `ICOR Journey Notes/`, `Artifacts/` (the pages the AI built that they kept), `Videos/` |
+| Control | `04 Notes/` | their knowledge: ideas, outlines, drafts, documents, `Meetings/`, `Highlights/`, `ICOR Journey Notes/`, `Videos/` |
 | Control | `05 Contacts/` | `People/` and `Companies/` |
 | Control | `06 Sources/` | **what others made**: one `source` note per book, article, video, podcast, post or paper, with highlights |
 | Output | `07 Planner/` | tasks synced from their task apps by the Planner plugin; not yours to edit |
 | Output | `08 Workbench/` | work in progress: one dated folder per piece of work, anything goes inside; finished work in `Done/` |
 | Refine | `09 AI/` | the AI's own folder: `README.md`, `Skills/` (how to work here), `Routines/` (the recurring jobs), `Bots/` (your bots, one folder each), `Conversations/` (every conversation with the AI, by month), `Memory.md`, `Decisions.md`, `Log/` (what was done, by day), `Reviews/` (the weekly reviews) |
-| | `10 Files/` | files only (`Images/`, `Videos/`, `Audio/`, `Documents/`), embedded from notes; `files` in `_System/schema.json` says which extension goes where |
+| | `10 Files/` | files only (`Images/`, `Videos/`, `Audio/`, `Documents/`), embedded from notes, and `Artifacts/`: the pages the AI built that the person keeps, each in its folder with its note; `files` in `_System/schema.json` says which extension goes where |
 | | `11 Databases/` | `Objects.base` (every object, a view per type), and data too large or row-shaped for notes |
 | | `_System/` | the schema, templates and tools. Read it; change it only when asked |
 
@@ -64,7 +64,7 @@ The numbered folders follow the ICOR stages (`stages` in `_System/schema.json`):
 - **A fact about a person or company**: a property on their note in `05 Contacts/`. The conversation itself is a journal entry of type `interaction` that links to them.
 - **A file you keep**: the file in `10 Files/Documents/`, a `document` note in `04 Notes/` pointing at it.
 - **A video you keep** (a screen recording, a clip you filmed, a call or a talk): the file in `10 Files/Videos/`, a `video` note in `04 Notes/Videos/` that points at it with `source_file` and links to who and what it is about. A video someone else published is a `source`. Never put a video in `10 Files/Images/`.
-- **A page you ask the AI to build** (a dashboard, a mini app, a small website, a mockup, an explainer, a chart): an `artifact`, made in a Workbench folder of its own, `08 Workbench/<YYYY-MM-DD> <Title>/`, as its note `<Title>.md` (linked to what it serves; it is the folder's brief) and its page beside it: `<Title>.html`, one self-contained page with its data inside, which opens in Obsidian in a tab of its own, or the note itself as a Markdown dashboard (skill **make-artifact**). **Always files in this folder, opened in Obsidian: never a claude.ai artifact, a ChatGPT canvas or a file outside the folder.** When the person keeps it, `file-artifact.py` moves it to `04 Notes/Artifacts/<Title>/`; a mockup looked at once stays in the Workbench. No rows from the health or finance databases inside it.
+- **A page you ask the AI to build** (a dashboard, a mini app, a small website, a mockup, an explainer, a chart): an `artifact`, made in a Workbench folder of its own, `08 Workbench/<YYYY-MM-DD> <Title>/`, as its note `<Title>.md` (linked to what it serves; it is the folder's brief) and its page beside it: `<Title>.html`, one self-contained page with its data inside, which opens in Obsidian in a tab of its own, or the note itself as a Markdown dashboard (skill **make-artifact**). **Always files in this folder, opened in Obsidian: never a claude.ai artifact, a ChatGPT canvas or a file outside the folder.** While it is work in progress it stays there. An artifact is a file, not a note: when the person says it is evergreen, `file-artifact.py` moves its note and its page, unchanged, to `10 Files/Artifacts/<Title>/`; a mockup looked at once stays in the Workbench. No rows from the health or finance databases inside it.
 - **A goal, project, topic, habit or area of life**: one note in `03 My Life/`, short; the material links to it.
 - **Work not done yet** (a draft in several files, a sketch, research for a decision): a dated folder in `08 Workbench/`, with a brief first, `brief - <name>.md` (what it is, the My Life item it serves as a link, the next step). Anything goes inside; nothing in it is checked. Heavy and generated files go in its hidden `.work/` folder, so they stay off the phone.
 
@@ -99,6 +99,7 @@ The person works in Obsidian while you work in the folder. Go through the runnin
 | a video, a screen recording, a clip (`.mp4`, `.mov`, `.m4v`, `.webm`) | `10 Files/Videos/` (and a `video` note in `04 Notes/Videos/`) |
 | a recording, a voice memo, a sound | `10 Files/Audio/` |
 | a PDF, an office file, an e-book, a spreadsheet you keep | `10 Files/Documents/` (and a `document` note in `04 Notes/`) |
+| a page the AI built (`.html`), with its note | its Workbench folder while in progress; `10 Files/Artifacts/<Title>/` when it is evergreen (`file-artifact.py`) |
 | a scan still to be filed | `00 Inbox/Scanner Inbox/` |
 | a note | the folder of its type in `_System/schema.json` (made with `new-entity.py`); unsorted: `00 Inbox/` |
 

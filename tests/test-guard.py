@@ -33,7 +33,9 @@ with tempfile.TemporaryDirectory() as tmp:
                "03 WiP/draft.md": "00 Inbox",
                # videos have their own folder (2026-11-30): never at the top, never in Images
                "screen recording.mov": "10 Files/Videos/", "10 Files/Images/clip.mp4": "10 Files/Videos/",
-               "10 Files/Audio/Invoice.pdf": "10 Files/Documents/"}
+               "10 Files/Audio/Invoice.pdf": "10 Files/Documents/",
+               # an evergreen artifact's page lives in 10 Files/Artifacts (2026-12-09)
+               "dashboard.html": "10 Files/Artifacts/"}
     for rel, home in refused.items():
         code, msg = hook(str(v / rel), v)
         check(code == 2, f"hook lets {rel} through")
@@ -41,7 +43,7 @@ with tempfile.TemporaryDirectory() as tmp:
     allowed = ["README.md", "AGENTS.md", "CLAUDE.md", ".gitignore", "04 Notes/A note.md", "02 Journal/2026/11/2026-11-21_x.md",
                "01 Daily Notes/2026/11/2026-11-21.md", "10 Files/Images/shot.png", "10 Files/Videos/clip.mp4",
                "10 Files/Images/Handwriting/page.svg", "00 Inbox/x.md", "_System/Templates/tool.md",
-               "04 Notes/Artifacts/Launch dashboard/index.html", "08 Workbench/2026-12-09 Launch dashboard/Launch dashboard.html", "08 Workbench/2026-12-09 Launch dashboard/Launch dashboard.md", "04 Notes/Artifacts/Launch dashboard/Launch dashboard.md",
+               "10 Files/Artifacts/Launch dashboard/Launch dashboard.html", "10 Files/Artifacts/Launch dashboard/logo.png", "10 Files/Artifacts/Launch dashboard/Launch dashboard.data.js", "08 Workbench/2026-12-09 Launch dashboard/Launch dashboard.html", "08 Workbench/2026-12-09 Launch dashboard/Launch dashboard.md", "10 Files/Artifacts/Launch dashboard/Launch dashboard.md",
                ".claude/skills/capture/SKILL.md", ".agents/skills/capture/SKILL.md", ".icor-for-life/scripts/quality.json", "06 AI Team/x.md"]
     for rel in allowed:
         code, msg = hook(str(v / rel), v)

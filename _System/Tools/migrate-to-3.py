@@ -54,6 +54,9 @@ MOVES += [("00 Daily Scratchpad", "01 Daily Notes"), ("06 Outer World", "06 Sour
 FOLDER_ORDER = [("00 Daily Notes", "01 Daily Notes"), ("01 Inbox", "00 Inbox"), ("02 My Life", "03 My Life"),
                 ("03 Journal", "02 Journal")]
 MOVES += FOLDER_ORDER
+# An artifact is a file, not a note (2026-12-09: "if an artifact will become evergreen move it to 10 files/artifacts"):
+# the kept ones, each in its folder with its page, and their base move from 04 Notes to 10 Files; written paths follow.
+MOVES += [("04 Notes/Artifacts", "10 Files/Artifacts")]
 INNER = ("04 Inner World", "02 Inner World")      # what is left in them afterwards goes to 04 Notes/<folder>
 STAGE_FOLDERS = dict(MOVES)                       # old path → new path (at() and the tests read it)
 

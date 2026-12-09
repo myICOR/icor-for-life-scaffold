@@ -59,6 +59,12 @@ def files_of(vault: Path):
     return got or FILES
 
 
+def any_file_kinds(vault: Path):
+    """The folders of 10 Files that take any file (`any_file` in the schema's `files`: Artifacts, 2026-12-09)."""
+    m = schema_of(vault).get("files") or {}
+    return {k for k, v in m.items() if isinstance(v, dict) and v.get("any_file")}
+
+
 def kind_of(name: str, files):
     ext = name.rsplit(".", 1)[-1].lower() if "." in name else ""
     return next((k for k, exts in files.items() if ext in exts), None)
@@ -95,7 +101,8 @@ def verdict(path_text: str, cwd: str):
     rooms = rooms_of(vault)
     files = files_of(vault)
     # a file in the wrong folder of 10 Files: a video in Images/, a PDF in Audio/ … (subfolders like Images/Handwriting count too)
-    if len(parts) >= 3 and parts[0] == assets_of(rooms) and parts[1] in files:
+    # a kind with `any_file` (10 Files/Artifacts: an artifact's note, its page and what the page uses) takes any file
+    if len(parts) >= 3 and parts[0] == assets_of(rooms) and parts[1] in files and parts[1] not in any_file_kinds(vault):
         kind = kind_of(parts[-1], files)
         if kind and kind != parts[1]:
             return (f"Refused: {parts[-1]} is not for {parts[0]}/{parts[1]}/. Put it in {parts[0]}/{kind}/ instead "
