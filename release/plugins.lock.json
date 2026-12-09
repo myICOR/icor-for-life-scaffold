@@ -44,15 +44,15 @@
     },
     {
       "id": "icor-for-life-connect",
-      "version": "2.0.1",
+      "version": "2.0.2",
       "source": {
         "local": "icor-for-life-connect",
         "github": "myICOR/icor-for-life-connect",
-        "tag": "2.0.1"
+        "tag": "2.0.2"
       },
       "files": {
-        "main.js": "95f3fbea6635f03cbaefaa1fb32363950cd3fba583a879cf96229503504bca8d",
-        "manifest.json": "d5e8f386d367419d2cc2df57b07bc7a1d075892375043f5e28454fdf836f7b6b",
+        "main.js": "eebb79ab2d3b16558ae2c03984bcf7f3bece9cf79714f3984afab439504d55bd",
+        "manifest.json": "1c3937b3bd0666cb8a287cb58ec7822aab53190b1af36a898f0756fb6532c235",
         "styles.css": "5aeaddaf082d6f250f6c7db2d6c1e7ccd28edc3484ded8057586fe62e975fd82"
       }
     },
