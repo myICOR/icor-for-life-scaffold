@@ -2,15 +2,15 @@
   "$comment": "What the ICOR for Life download bundles. release/build-zip.py copies exactly these files and refuses any whose sha256 differs. A local source is a build on the maintainer's computer (local testing), named by its folder inside the staging folder (--staging, ICOR_STAGING or \"staging\" in release/vaults.local.json), never by a path; a release uses GitHub releases only. An entry with \"test_build\": true pins a test build (a pre-release version, not for a public release).",
   "theme": {
     "name": "ICOR for Life - INKLINE",
-    "version": "3.0.2",
+    "version": "3.0.3",
     "source": {
       "local": "icor-for-life-inkline",
       "github": "myICOR/icor-for-life-inkline",
-      "tag": "3.0.2"
+      "tag": "3.0.3"
     },
     "files": {
-      "theme.css": "43dd46503a0fd39c0991815cfc513fd1f9a676870a6969f43422fa0912b4141f",
-      "manifest.json": "5879a1c1e04ef7a83cd581b0c0808128032be2ebc80b9b4b0b32a9665c00929b"
+      "theme.css": "905ebf34ee9f4e178f90e5c039d12cb71fc8a00c48d9be79f2557e9f78dcb827",
+      "manifest.json": "0c351c3f08d2467423116f0191dcab343ca1551e6deeb197aa3611e31fb513d2"
     }
   },
   "plugins": [
