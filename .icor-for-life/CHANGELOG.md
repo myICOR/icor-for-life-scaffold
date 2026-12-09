@@ -3,6 +3,10 @@
 One section per version, newest first: what was **added**, what **changed**, and what was **removed or moved**, with
 where it went.
 
+## 3.0.3
+
+**Every plugin and the theme pass the Obsidian directory's checks.** New patch versions of all fourteen plugins and the INKLINE theme, rebuilt so the directory's review finds nothing to fix in them: ICOR Objects, Planner, Agents and SQLite Viewer 2.0.2; ICOR Focus 3.0.1; ICOR Outliner, Scratchpad, Canvases, Journal, PDF Annotation, Handwriting, Terminal, Connect and Interface 2.0.1; ICOR for Life - INKLINE 3.0.1, a smaller theme file (558 KB instead of 690 KB). Each release now carries a signed record of how it was built, and each plugin's public repository builds the same `main.js` from its source. What the plugins and the theme do stays the same, and nothing else in the folder changes.
+
 ## 3.0.2
 
 **Bold and italic work inside an object, and a person you name shows once.** ICOR Objects 2.0.1: ⌘B and ⌘I inside an object opened in a note turn bold and italic on and off again, as in a note, instead of adding more asterisks. A name selected and made a person or company with `#` becomes a link in the sentence, so writing on after it never shows the name twice. ICOR Planner 2.0.1 passes the Obsidian directory's checks again. Nothing else in the folder changes.
