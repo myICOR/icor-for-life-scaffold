@@ -136,6 +136,7 @@ In `09 AI/Skills/`, one folder per skill.
 | `write-journal-entry` | "journal this", "write an entry about…" |
 | `new-object` | "new project / goal / person / topic / habit / key element / note / document / video / source" |
 | `make-artifact` | "make me a dashboard", "build a small app / page for…", "a mockup of…" (files in the Workbench, opened in Obsidian; never a claude.ai artifact or a ChatGPT canvas) |
+| `make-canvas` | "put it on a canvas", "draw the flow", "map this out", "make the canvas readable" |
 | `find-everything-about` | "what do I have about…", "show me everything on…" |
 | `life-snapshot` | "where do I stand?", "what are my goals and focus?" |
 | `weekly-review` | "weekly review", "plan my week" |

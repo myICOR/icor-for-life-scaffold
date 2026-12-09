@@ -5,6 +5,10 @@ where it went.
 
 ## Unreleased
 
+### A skill for canvases (2026-12-09)
+
+- **`make-canvas`** (new skill): a canvas the person reads at a glance. Lanes read left to right, at most four colours with a key, notes as cards instead of pasted text, a grid with equal gaps, short lines, never changing the person's own cards, and a check for overlaps before it is done. It works with ICOR Agents' live canvas tools, and without them by editing the `.canvas` file (JSON Canvas) while the canvas is closed.
+
 ### Artifacts are made in the Workbench and open in Obsidian (2026-12-09)
 
 - **Pages your AI builds are files in your folder, never a chat app's artifact.** A dashboard, a mini app, a small website, a mockup, an explainer or a chart is made in a Workbench folder of its own, `08 Workbench/<YYYY-MM-DD> <Title>/`: its note `<Title>.md` (what it is for, what it serves, its history; it is the folder's brief) and its page beside it, `<Title>.html`, one self-contained page with its data inside, which opens in Obsidian in a tab of its own (ICOR Interface). A Markdown dashboard is the note itself: embedded bases, links and tables. `AGENTS.md`, the skill `make-artifact` and `08 Workbench/README.md` say plainly that an AI never makes one as a claude.ai artifact, a ChatGPT canvas or a file outside the folder.
