@@ -86,15 +86,15 @@
     },
     {
       "id": "icor-for-life-interface",
-      "version": "2.0.1",
+      "version": "2.1.0",
       "source": {
         "local": "icor-for-life-interface",
         "github": "myICOR/icor-for-life-interface",
-        "tag": "2.0.1"
+        "tag": "2.1.0"
       },
       "files": {
-        "main.js": "fd50fcf80108bb793d97d18582508a7a6bbc7ef2b1defbcc0d12e671b46c1da8",
-        "manifest.json": "d95b045644bbcb135a554be412abe12a669cd65e509ba214f376fa7cc7d5f6bb",
+        "main.js": "8eadb02d260d1782dd816e7f9aa15701e99f86dd1dcdad1c85d97396ba6a4c3a",
+        "manifest.json": "d3624dceda87188143095ccd6c79c3207bbae021ef82859f68e68b27d4f369f0",
         "styles.css": "958794bd417cbd951c8584eb983816d176a6e980ba9893b5d092de7d1c83dbdc"
       }
     },
