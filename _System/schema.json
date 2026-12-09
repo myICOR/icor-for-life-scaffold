@@ -24,7 +24,7 @@
     "11 Databases": "Objects.base (every object, a view per type), and data too large or row-shaped for notes; no notes"
   },
   "files": {
-    "$comment": "Where a file goes inside 10 Files, by its extension. An AI, the guard (_System/Tools/guard-paths.py) and the ICOR Objects plugin all follow this map; a file whose extension is not here goes to 00 Inbox. A kind with `notes` may hold notes too, and one with `any_file` takes any file inside it (an artifact's folder: its note, its page and what the page uses).",
+    "$comment": "Where a file goes inside 10 Files, by its extension. An AI, the guard (_System/Tools/guard-paths.py) and the ICOR Objects plugin all follow this map; a file whose extension is not here goes to 00 Inbox. A kind with `notes` may hold notes too, and one with `any_file` takes any file inside it (an artifact's folder: its note, its .html page and what the page uses) without claiming an extension elsewhere: an .html report may still sit in Documents.",
     "Images": {
       "what": "pictures, screenshots, photos, drawings",
       "extensions": [
@@ -92,10 +92,7 @@
     },
     "Artifacts": {
       "what": "the pages your AI built that you keep (evergreen artifacts): one folder each, <Title>/, with its note <Title>.md, its page <Title>.html and any file the page uses",
-      "extensions": [
-        "html",
-        "htm"
-      ],
+      "extensions": [],
       "notes": true,
       "any_file": true
     }
