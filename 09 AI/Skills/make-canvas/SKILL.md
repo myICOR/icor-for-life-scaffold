@@ -13,14 +13,18 @@ A canvas is read, not searched: the person should understand it at a glance. Wor
 
 ## Lay it out
 4. **Lanes for anything with stages.** One row per lane, read left to right: the actor's step in the first column, its trigger in the second, what follows in the next columns. Everything that belongs to one lane stays on its line, so lines stay short and horizontal.
-5. **A grid, not a pile.** Same width for cards of one kind, the same gap everywhere (40 px works), columns that line up. Size each card to its text so no card is half empty; long text belongs in a note, not a card.
-6. **Notes as cards, not copies.** When a card stands for something that has its own note (an email, a lesson, a project), put the note on the board (`add_note`), so editing it on the canvas edits the note. Never paste a note's text into a text card: one fact lives in one note.
-7. **Short lines, few labels.** Connect only neighbours. A line that would cross other cards means the layout is wrong: move the cards instead. Label a line only when the label says something the cards don't ("day 3", "$9", "no").
-8. **Continue the person's style.** When you build on their cards, write like them: the same casing, length and point of view.
+5. **One column per role.** Every card of one kind sits in the same column on the whole board: all the person's steps in one column, all triggers in the next, the emails after them. Never shift a few cards sideways to dodge a line; move the whole column to give the line space instead.
+6. **Centre each lane on one line.** The cards of a lane share a horizontal centre: a small step or trigger card sits at the vertical middle of the taller cards next to it, not at their top edge. Then every arrow in the lane is straight. (Card's y = lane centre − its height ÷ 2.)
+7. **A card that leads into two lanes sits between them.** A choice ("free or $9") or a step that starts two things (the download starts the email track and the work in the vault) goes in the gap between the lanes it feeds, so both arrows are equally short.
+8. **Sections get more air than lanes.** Lanes that belong together are 40 to 60 px apart; a new section (the paid path after the free one) starts after a clearly bigger gap, about 150 to 200 px, so the eye sees the break without a box.
+9. **A grid, not a pile.** Same width for cards of one kind, the same gap everywhere inside a section, columns that line up. Size each card to its text so no card is half empty; long text belongs in a note, not a card.
+10. **Notes as cards, not copies.** When a card stands for something that has its own note (an email, a lesson, a project), put the note on the board (`add_note`), so editing it on the canvas edits the note. Never paste a note's text into a text card: one fact lives in one note.
+11. **Short lines, few labels.** Connect only neighbours. A line that would cross other cards means the layout is wrong: move the cards instead. Label a line only when the label says something the cards don't ("day 3", "$9", "no").
+12. **Continue the person's style.** When you build on their cards, write like them: the same casing, length and point of view.
 
 ## Check before you say it's done
-9. **Read the board back** and check: no two cards overlap (compare x, y, width and height), no line passes through a card, every colour matches the key, nothing the person made has changed except where they asked.
-10. **Show it:** `zoom` to what you made. Say in one or two lines what is where; never say a card was added unless the tool said so.
+13. **Read the board back** and check: no two cards overlap (compare x, y, width and height), no line passes through a card, every colour matches the key, nothing the person made has changed except where they asked.
+14. **Show it:** `zoom` to what you made. Say in one or two lines what is where; never say a card was added unless the tool said so.
 
 ## Without ICOR Agents: the `.canvas` file
 Any AI can follow this skill by editing the file, as long as the canvas is **not open** in Obsidian (an open board saves over the file). A `.canvas` file is JSON Canvas (jsoncanvas.org): `{"nodes": [...], "edges": [...]}`.
