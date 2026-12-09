@@ -2,15 +2,15 @@
   "$comment": "What the ICOR for Life download bundles. release/build-zip.py copies exactly these files and refuses any whose sha256 differs. A local source is a build on the maintainer's computer (local testing), named by its folder inside the staging folder (--staging, ICOR_STAGING or \"staging\" in release/vaults.local.json), never by a path; a release uses GitHub releases only. An entry with \"test_build\": true pins a test build (a pre-release version, not for a public release).",
   "theme": {
     "name": "ICOR for Life - INKLINE",
-    "version": "3.0.1",
+    "version": "3.0.2",
     "source": {
       "local": "icor-for-life-inkline",
       "github": "myICOR/icor-for-life-inkline",
-      "tag": "3.0.1"
+      "tag": "3.0.2"
     },
     "files": {
-      "theme.css": "c12a6611b9081001225591796b07ad02873608e901e67007b38c3a3b2cc74980",
-      "manifest.json": "b1a2e79ea67cfb946969671fe5454b730d207ff57a08b9bd6ef0d4b8c6220731"
+      "theme.css": "43dd46503a0fd39c0991815cfc513fd1f9a676870a6969f43422fa0912b4141f",
+      "manifest.json": "5879a1c1e04ef7a83cd581b0c0808128032be2ebc80b9b4b0b32a9665c00929b"
     }
   },
   "plugins": [
@@ -30,15 +30,15 @@
     },
     {
       "id": "icor-for-life-chat",
-      "version": "2.0.4",
+      "version": "2.0.5",
       "source": {
         "local": "icor-for-life-chat",
         "github": "myICOR/icor-for-life-chat",
-        "tag": "2.0.4"
+        "tag": "2.0.5"
       },
       "files": {
-        "main.js": "9fd1fef6e07dea9288b8d239e13fa43ec8381c66d645e24658e837f744a395e3",
-        "manifest.json": "a8ef0a48d9079be773d56873b1b5fc71d839708489a3d682e09cd3930dcdb174",
+        "main.js": "62bc5d3ade7bf99bb84e343d0a7511c9fffcc71fe756358a477bd781c8849f5c",
+        "manifest.json": "d575ea237ec33ecc453f5d0c89a07ed82239d7276f5501d256a3909e17d8db62",
         "styles.css": "bbf584b91740244b34301f8d20593b19c5312db0e80bb450b7cea747d707f857"
       }
     },
@@ -58,16 +58,16 @@
     },
     {
       "id": "icor-for-life-focus",
-      "version": "3.0.1",
+      "version": "3.0.2",
       "source": {
         "local": "icor-for-life-focus",
         "github": "myICOR/icor-for-life-focus",
-        "tag": "3.0.1"
+        "tag": "3.0.2"
       },
       "files": {
-        "main.js": "c6bfd42c131fad00bcfa0b402d5daa087db5a23c6981282addc10e12192b702c",
-        "manifest.json": "6d4b2ee93156be8dbae4d55f7eb7b286ba50d0428c7006752e1a679e11cc7c7c",
-        "styles.css": "0370b541d936df59a7b9970dc292e6663603e0ee94453b71a031b0af62b55b03"
+        "main.js": "3b17ad6673aaacdc5ae01b35f61da65caceadd925f4a0bcc6149832800ef48e4",
+        "manifest.json": "f5d949b09ff692ce63820ca9a772888a323f33491ccb03dd85c08222a4915835",
+        "styles.css": "cb73277344712a3fae6d4a4dc18fcea015d7e4ad02836e2ac110b51ce703cc0c"
       }
     },
     {
@@ -156,15 +156,15 @@
     },
     {
       "id": "icor-for-life-planner",
-      "version": "2.0.2",
+      "version": "2.0.3",
       "source": {
         "local": "icor-for-life-planner",
         "github": "myICOR/icor-for-life-planner",
-        "tag": "2.0.2"
+        "tag": "2.0.3"
       },
       "files": {
-        "main.js": "af3930474d2bc0c429f9677365f054d56c1ccacb12c33df52fcfebf61edffd46",
-        "manifest.json": "7addac078b07532bc8d67043e1d3987791bdb500ee56a5b6c3c14c4fc8dcbbb9",
+        "main.js": "14be39f9023ffa7b28c11cb5794dcc08e3a2b5803c48564c64a728469ec824ca",
+        "manifest.json": "e88b7ece47b8f48b07bfad21f400253487a6eed191c91597344809b1bb6a15d2",
         "styles.css": "d080e365e2aaacc267993c857ca0b3959248f3d4e2e6f61afa360475e2bf2955"
       }
     },
