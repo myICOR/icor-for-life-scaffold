@@ -5,6 +5,10 @@ where it went.
 
 ## Unreleased
 
+### Two vaults: the free one with the core, the complete one for members (2026-12-10)
+
+- **ICOR Focus and ICOR Connect are core** (`_System/parts.json`, README.md, AGENTS.md): the free vault ships the folder, these six plugins (ICOR Objects, Journal, Planner, Interface, Focus, Connect) and the INKLINE theme. The complete vault for myICOR members adds the eight expansions, installed and set up; each is also free in the Obsidian directory. Released as 3.0.4 from the 3.0.3 build (`build-core-complete.py` in the release work).
+
 ### A journal entry's source is a link (2026-12-09)
 
 - **`source` on a journal entry links to a source** (`_System/schema.json`, journal `links`): ICOR Objects shows it as a link you can click, not as raw `[[…]]` text.

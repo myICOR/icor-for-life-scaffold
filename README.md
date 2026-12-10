@@ -49,9 +49,9 @@ The notes tagged `example` show how each kind of note looks. Keep them as long a
 
 ## What's core, what's optional
 
-Everything comes installed and turned on, the way we use it ourselves. Some of it is the core: the folder needs it to work. The rest is optional: remove any of it and nothing else breaks. `_System/parts.json` lists the same.
+The core comes installed and turned on in every vault: the folder needs it to work. The rest is optional: remove any of it and nothing else breaks. The complete vault for myICOR members has every optional plugin installed and set up; each one is also free in the Obsidian directory (Settings, Community plugins), so you can add it yourself any time. `_System/parts.json` lists the same.
 
-**Core.** The numbered folders, `AGENTS.md` and `_System`; Obsidian's own Daily notes, Templates, Properties and Bases; and four plugins: ICOR Objects (objects, typed links, the type badge, the top folder kept clear), ICOR Journal, ICOR Planner (your week in 07 Planner) and ICOR Interface (the folders in their stage colours). The ICOR for Life - INKLINE theme is how it looks; any other theme works too.
+**Core.** The numbered folders, `AGENTS.md` and `_System`; Obsidian's own Daily notes, Templates, Properties and Bases; and six plugins: ICOR Objects (objects, typed links, the type badge, the top folder kept clear), ICOR Journal, ICOR Planner (your week in 07 Planner), ICOR Interface (the folders in their stage colours), ICOR Focus (where your attention went) and ICOR Connect (your app.myicor.com account in the vault). The ICOR for Life - INKLINE theme is how it looks; any other theme works too.
 
 **Optional.** To remove a plugin: Settings, Community plugins, turn it off, then delete its folder in `.obsidian/plugins/`. To remove a database: delete the file.
 
@@ -59,8 +59,6 @@ Everything comes installed and turned on, the way we use it ourselves. Some of i
 | --- | --- | --- |
 | ICOR Scratchpad | a floating window for today's note or a scratch note | Obsidian's Daily notes still opens today |
 | ICOR Agents | a chat with your AI inside the vault | your AI still works with the folder from outside |
-| ICOR Connect | your app.myicor.com account in the vault | no myICOR dashboards or synced reflections |
-| ICOR Focus | a map of where your attention goes | no Focus map |
 | ICOR Canvases | ink and shapes on canvases | Obsidian's own canvases still open |
 | ICOR Handwriting | handwritten notes in a notebook or on a canvas, landing in your inbox | your handwritten notes stay notes; their ink stays a picture |
 | ICOR Outliner | lists that behave like an outline | plain lists |

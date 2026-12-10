@@ -36,6 +36,18 @@
       "what": "the folders in their stage colours, where properties show, the look"
     },
     {
+      "name": "ICOR Connect",
+      "kind": "plugin",
+      "id": "icor-for-life-connect",
+      "what": "your app.myicor.com account in the vault: dashboards, search, reflections"
+    },
+    {
+      "name": "ICOR Focus",
+      "kind": "plugin",
+      "id": "icor-for-life-focus",
+      "what": "a map of where your attention goes"
+    },
+    {
       "name": "ICOR for Life - INKLINE (theme)",
       "kind": "theme",
       "what": "how it all looks; any other theme works, it only looks different"
@@ -57,22 +69,6 @@
       "what": "a chat with your AI inside the vault, and your bots: a Bots tab, a chat per bot, their faces",
       "remove": "Settings, Community plugins: turn off ICOR Agents, then delete its folder .obsidian/plugins/icor-for-life-chat/.",
       "stops": "the chat panel and the Bots tab; your bots stay as notes in 09 AI/Bots and their conversations in 09 AI/Conversations, and your AI still works with the folder from outside"
-    },
-    {
-      "name": "ICOR Connect",
-      "kind": "plugin",
-      "id": "icor-for-life-connect",
-      "what": "your app.myicor.com account in the vault: dashboards, search, reflections",
-      "remove": "Settings, Community plugins: turn off ICOR Connect, then delete its folder .obsidian/plugins/icor-for-life-connect/.",
-      "stops": "the myICOR dashboards and synced reflections"
-    },
-    {
-      "name": "ICOR Focus",
-      "kind": "plugin",
-      "id": "icor-for-life-focus",
-      "what": "a map of where your attention goes",
-      "remove": "Settings, Community plugins: turn off ICOR Focus, then delete its folder .obsidian/plugins/icor-for-life-focus/.",
-      "stops": "the Focus map"
     },
     {
       "name": "ICOR Canvases",
