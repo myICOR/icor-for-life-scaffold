@@ -114,29 +114,29 @@
     },
     {
       "id": "icor-for-life-objects",
-      "version": "2.0.3",
+      "version": "2.3.0",
       "source": {
         "local": "icor-for-life-objects",
         "github": "myICOR/icor-for-life-objects",
-        "tag": "2.0.3"
+        "tag": "2.3.0"
       },
       "files": {
-        "main.js": "54e083eb5201bf69ba21d8ca9b68976295192ffaa26814009dd74e36be417248",
-        "manifest.json": "4b405975c01dd61454b0423ee4dd0769bd2cfbb65db9ebdf23203354083499b4",
-        "styles.css": "1ee015a74a0e4657f9e0d20efa39fa45254210ef6bcc3f490dbd58163fa78e22"
+        "main.js": "481baa889adff1a9893c25077f65507343e1a946aeca37932ba9f0baebedaf67",
+        "manifest.json": "158b1b5d248b7bd9664a98bf961cb05c36b3138af1c98f41664453ed4e96f303",
+        "styles.css": "bc22309816b27724886f382b4cc120fe75c5b706e2c367c4b7a230abd7e4d739"
       }
     },
     {
       "id": "icor-for-life-outliner",
-      "version": "2.0.1",
+      "version": "2.0.2",
       "source": {
         "local": "icor-for-life-outliner",
         "github": "myICOR/icor-for-life-outliner",
-        "tag": "2.0.1"
+        "tag": "2.0.2"
       },
       "files": {
-        "main.js": "a5bb9b8609880d4f35a5d8237206c8af97c29c2c34b2178862c4fe91c0d9ca77",
-        "manifest.json": "dfa608bcb619b2555ab8dde0bd9fd4d660c4e54e27e57ba3de3061945f852e5b",
+        "main.js": "f5ce1f1144ce565122ce3d359fcb340b868ea056e0fa37a0b68ce4197f5b2bff",
+        "manifest.json": "2d3e7dc011d5254749e7ee491c2dad37cf778545c488fb22169e8dd6f21e688c",
         "styles.css": "dec944055e5e8702129f3aad319519f8f1ba42c7d88ab5ff93bffe35c4079ad0"
       }
     },
