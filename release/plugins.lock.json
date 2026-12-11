@@ -114,16 +114,16 @@
     },
     {
       "id": "icor-for-life-objects",
-      "version": "2.4.0",
+      "version": "2.4.1",
       "source": {
         "local": "icor-for-life-objects",
         "github": "myICOR/icor-for-life-objects",
-        "tag": "2.4.0"
+        "tag": "2.4.1"
       },
       "files": {
-        "main.js": "4fa3389cfba8959798f222bda3c25815a0d10f3d2e3187f7188542de63863b6e",
-        "manifest.json": "0812401287bebb63df08fcfc34615bac34e1f69e6c6425d3d40cd66a6bb48608",
-        "styles.css": "7412c4651545d4ac9a0c93e08f92b67f9bcd65830f8129448f1140832379d8ab"
+        "main.js": "3e6e6bcdfc287fd01f37fbe65264ccb8808744455cbb9e4267a1d9f4619437a4",
+        "manifest.json": "a4ceea3f07239e96bc2a8c4ef69ab31d2182c6201cf9f1c978e32f1c74778d54",
+        "styles.css": "d994fdbec700ac51fe1061624dbadc030f0041361df4320528fafbc70b9878e9"
       }
     },
     {
@@ -156,15 +156,15 @@
     },
     {
       "id": "icor-for-life-planner",
-      "version": "2.0.5",
+      "version": "2.0.6",
       "source": {
         "local": "icor-for-life-planner",
         "github": "myICOR/icor-for-life-planner",
-        "tag": "2.0.5"
+        "tag": "2.0.6"
       },
       "files": {
-        "main.js": "a81ff4f92c00ba055bb0535b7fba79176a1c87233b73b57b3bb2f2807143926f",
-        "manifest.json": "00ef0b1d44945a7a3fe3a203d0cfdb78304ce1ae1536241e78c77b61a7d6de85",
+        "main.js": "759cc5df3d6f752ef11973b0aa044b6007edb94ad9714e42d1dc94138a82b379",
+        "manifest.json": "c37ab665de7438d42f5f2151a924aa3fd3ced6005757ad7ce41161716141e135",
         "styles.css": "40878b15b05ad59ba83d7ae1dc449ba638a16f61ce144203f48784bb53f5706e"
       }
     },
