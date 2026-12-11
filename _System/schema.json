@@ -355,7 +355,6 @@
     "artifact": {
       "label": "Artifact",
       "description": "A page an AI built on request: a dashboard, a mini app, a small website, a mockup, an explainer or a chart. Always files in this folder, opened in Obsidian; never a claude.ai artifact, a ChatGPT canvas or a file outside the folder. While it is work in progress it stays in its Workbench folder, 08 Workbench/<YYYY-MM-DD> <Title>/ (`made_in`): its note, <Title>.md, says what it is for and links to what it serves, and `entry` names the page beside it: <Title>.html, one self-contained page (CSS, JavaScript and data inline, nothing from the web) that ICOR Interface opens in a sandboxed tab, or the note itself for a Markdown dashboard (Bases embeds, links, tables). An artifact is a file, not a note: when the person says it is evergreen, the note and its page move here unchanged, to 10 Files/Artifacts/<Title>/ (file-artifact.py), and the work folder moves to Done; a mockup looked at once stays in the Workbench.",
-
       "folder": "10 Files/Artifacts",
       "template": "artifact.md",
       "icon": "app-window",
@@ -1318,7 +1317,7 @@
     },
     "conversation": {
       "label": "Conversation",
-      "description": "One conversation with the AI: a bot's day (one note a day, linked to the bot) or a saved chat. The bot, the notes it was asked about and the notes it worked on are links. Written by ICOR Agents as the conversation goes. A nested session of a bot has its name in `session` and the conversation it was started from in `parent`; a group session has its bots in `bots`.",
+      "description": "One conversation with the AI: a bot's day (one note a day, linked to the bot) or a saved chat. The bot, the notes it was asked about and the notes it worked on are links. Written by ICOR Agents as the conversation goes. A bot works in Agent Projects (an area of work that lasts weeks) and Agent Tasks (one piece of work with an end, under a project): their notes have the name in `session`, `kind` (project or task), the conversation above them in `parent` (a task's project, else the bot's main chat or the team's chat) and, for a project, the person's Project it serves in `project`. An Agent Team's chat (several bots, one leads) has its bots in `bots`.",
       "folder": "09 AI/Conversations",
       "template": null,
       "icon": "messages-square",
@@ -1336,9 +1335,16 @@
         "session_ids",
         "session",
         "parent",
-        "bots"
+        "bots",
+        "kind",
+        "project"
       ],
-      "values": {},
+      "values": {
+        "kind": [
+          "project",
+          "task"
+        ]
+      },
       "links": {
         "bot": {
           "to": "bot",
@@ -1351,6 +1357,10 @@
         "bots": {
           "to": "bot",
           "many": true
+        },
+        "project": {
+          "to": "project",
+          "many": false
         }
       },
       "path": "YYYY/MM/YYYY-MM-DD <name>.md"
