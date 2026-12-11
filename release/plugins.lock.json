@@ -30,16 +30,16 @@
     },
     {
       "id": "icor-for-life-chat",
-      "version": "2.2.0",
+      "version": "2.2.2",
       "source": {
         "local": "icor-for-life-chat",
         "github": "myICOR/icor-for-life-chat",
-        "tag": "2.2.0"
+        "tag": "2.2.2"
       },
       "files": {
-        "main.js": "30df9a642243a57894f981bb5d83f418a6cfa00d28599388759edc9cd872cc33",
-        "manifest.json": "ec5d508638b93ad9f3566935287b4c3f16d44b9916a25915abfd4a160b54e9f9",
-        "styles.css": "3e374d807fc09d5e2fff7510860f49dc8d7db51cb165ea46edda1326d692eb63"
+        "main.js": "750f064ef3122d473e5752e7557e06d77b4ecb7fcfc6e065148104375c2ce634",
+        "manifest.json": "219957b91e39cc07f75b2048d06c750e8654de4866081b12b87e6fdc58c4667f",
+        "styles.css": "5b8b6e2aecd42b8e5605672ade522bacdcc8de2a9db2463045f40546e32c9c3c"
       }
     },
     {
