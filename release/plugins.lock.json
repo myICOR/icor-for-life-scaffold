@@ -114,15 +114,15 @@
     },
     {
       "id": "icor-for-life-objects",
-      "version": "2.5.0",
+      "version": "2.5.1",
       "source": {
         "local": "icor-for-life-objects",
         "github": "myICOR/icor-for-life-objects",
-        "tag": "2.5.0"
+        "tag": "2.5.1"
       },
       "files": {
-        "main.js": "ca3041ffd532611e7c858f66975f1fc4290e9d80abe38f3c583ae9ffcc0f07f9",
-        "manifest.json": "fff5ceed8ed33032e629aa24b180e05ce0d714aefd93d8fccc3b9ce981940005",
+        "main.js": "6175e013433cb82e1f9dcf7932a968f3920ba011391ee82cc2ae2e3574925bdb",
+        "manifest.json": "50695efdc90055296307369abeac08c9c3ea8c478937116d970a1bc278e53f65",
         "styles.css": "aa03f7f4ebf2bed44d7350c176eb9e9f52a9f8f615505de442d6c8b64668764b"
       }
     },
